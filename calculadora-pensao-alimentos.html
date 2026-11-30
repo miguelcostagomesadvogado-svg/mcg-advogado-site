@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora da atualização da pensão de alimentos | MCG Advogado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Calculadora gratuita da atualização anual da pensão de alimentos pela inflação (IPC do INE): valor atualizado, diferenças em falta e juros de mora.">
+<link rel="canonical" href="https://mcgadvogado.pt/calculadora-pensao-alimentos.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mcgadvogado.pt/calculadora-pensao-alimentos.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="MCG Advogado">
+<meta property="og:title" content="Calculadora da atualização da pensão de alimentos | MCG Advogado">
+<meta property="og:description" content="Calculadora gratuita da atualização anual da pensão de alimentos pela inflação (IPC do INE): valor atualizado, diferenças em falta e juros de mora.">
+<meta property="og:url" content="https://mcgadvogado.pt/calculadora-pensao-alimentos.html">
+<meta property="og:image" content="https://mcgadvogado.pt/img/miguel-costa-gomes-advogado.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14223b">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora da atualização da pensão de alimentos","applicationCategory":"FinanceApplication","inLanguage":"pt-PT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"Attorney","name":"MCG Advogado — Miguel Costa Gomes","telephone":"+351960225890","email":"miguelcostagomes-11209P@adv.oa.pt","areaServed":"PT"}}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="index.html" aria-label="MCG Advogado, página inicial">
+    <span><b>MCG Advogado</b><small>Miguel Costa Gomes · C.P. 11209P</small></span>
+  </a>
+  <nav aria-label="Menu"><a href="index.html#escritorio">O escritório</a><a href="index.html#areas">Áreas</a><a href="o-advogado.html">O advogado</a><a href="index.html#honorarios">Honorários</a><a href="avencas.html">Avenças</a><a href="index.html#contactos">Contactos</a><a class="lang" href="en/familia-e-menores.html" hreflang="en" aria-label="Ver o site em inglês">English</a></nav>
+  <a class="btn btn-sm" href="tel:+351960225890">+351 960 225 890</a>
+  <a class="btn btn-cta" href="index.html#marcar">Marcar consulta</a>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-area"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Início</a> <span aria-hidden="true">/</span> <a href="familia-e-menores.html">Família e menores</a> <span aria-hidden="true">/</span> Calculadora da pensão de alimentos</nav>
+  <p class="h1-kicker">Calculadora gratuita · índices do INE</p>
+  <h1>A pensão de alimentos foi atualizada todos os anos?</h1>
+  <p class="lead">Muitos acordos e sentenças preveem a atualização anual da pensão pela inflação. Quando o valor nunca foi atualizado, as diferenças acumulam-&#8288;se todos os meses. Calcule aqui, de forma gratuita, quanto deveria estar a receber.</p>
+</div></section>
+<section class="band calc"><div class="wrap narrow calc-in">
+
+  <section class="card" id="calculadora">
+    <h2>Calculadora</h2>
+    <p class="sub">Preencha os dados do acordo ou da sentença. Os índices de inflação utilizados são os publicados pelo INE.</p>
+    <div class="grid">
+      <div>
+        <label for="base">Valor mensal fixado (€)<span class="hint">Valor total da pensão no acordo ou sentença</span></label>
+        <input id="base" type="number" inputmode="decimal" min="1" step="0.01" placeholder="ex.: 150">
+      </div>
+      <div>
+        <label for="inicio">Mês e ano em que foi fixada<span class="hint">Data do acordo ou da sentença</span></label>
+        <input id="inicio" type="month" min="2000-01">
+      </div>
+      <div>
+        <label for="pago">Valor que é pago atualmente (€)<span class="hint">Se nunca foi atualizado, é o valor inicial</span></label>
+        <input id="pago" type="number" inputmode="decimal" min="0" step="0.01" placeholder="igual ao valor fixado">
+      </div>
+      <div>
+        <label for="modo">Quando se faz a atualização<span class="hint">Conforme a cláusula do seu acordo</span></label>
+        <select id="modo">
+          <option value="jan">Em janeiro de cada ano</option>
+          <option value="aniv">No mês em que a pensão foi fixada</option>
+        </select>
+      </div>
+      <div>
+        <label for="dia">Dia do mês em que a pensão vence</label>
+        <input id="dia" type="number" min="1" max="31" value="8">
+      </div>
+    </div>
+    <div style="margin-top:16px;display:grid;gap:10px">
+      <label class="check"><input type="checkbox" id="neg" checked> Nos anos de inflação negativa, manter o valor (sem reduzir a pensão)</label>
+      <label class="check"><input type="checkbox" id="juros" checked> Incluir juros de mora à taxa legal de 4% ao ano</label>
+    </div>
+    <div class="err" id="err"></div>
+    <div class="actions">
+      <button class="btn btn-gold" id="calcular" type="button">Calcular</button>
+    </div>
+
+    <div class="result" id="resultado">
+      <div class="sep"></div>
+      <h2>Resultado estimado</h2>
+      <div class="kpis">
+        <div class="kpi"><small>Valor atualizado hoje</small><b id="k-atual">—</b></div>
+        <div class="kpi"><small>Diferença por mês</small><b id="k-mes">—</b></div>
+        <div class="kpi"><small>Diferenças acumuladas</small><b id="k-dif">—</b></div>
+        <div class="kpi"><small>Juros de mora</small><b id="k-jur">—</b></div>
+        <div class="kpi total"><small>Total estimado</small><b id="k-tot">—</b></div>
+      </div>
+      <p class="just" id="r-5anos"></p>
+      <div id="r-aviso"></div>
+      <details style="margin-top:12px">
+        <summary>Ver o cálculo ano a ano</summary>
+        <div class="tablewrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>Ano</th><th>Inflação aplicada</th><th>Valor devido</th><th>Meses</th><th>Diferenças</th></tr></thead>
+            <tbody id="tabela"></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="note just" style="margin-top:14px">Simulação indicativa, que não constitui parecer jurídico. O resultado depende da redação concreta da cláusula de atualização, das datas de pagamento e dos valores efetivamente pagos. Índice utilizado: taxa de variação média anual do Índice de Preços no Consumidor (INE) do ano anterior ao da atualização. Prestações vencidas há mais de cinco anos podem ser discutidas à luz da prescrição, matéria em que a jurisprudência admite a suspensão do prazo durante a menoridade.</p>
+    </div>
+  </section>
+
+  <section class="card" id="contacto-calc">
+    <h2>Contacto</h2>
+    <p class="sub just">Se pretender que o seu caso seja analisado, preencha os dados abaixo. O resultado da calculadora segue em anexo à mensagem.</p>
+    <div class="grid">
+      <div><label for="f-nome">Nome *</label><input id="f-nome" autocomplete="name"></div>
+      <div><label for="f-tel">Telefone / WhatsApp *</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="+351 …"></div>
+      <div><label for="f-email">E-&#8288;mail</label><input id="f-email" type="email" autocomplete="email"></div>
+      <div><label for="f-pais">País onde reside *</label><input id="f-pais" value="Portugal"></div>
+      <div><label for="f-filhos">Filhos abrangidos (n.º e idades) *</label><input id="f-filhos" placeholder="ex.: 2 filhos, 9 e 13 anos"></div>
+      <div>
+        <label for="f-titulo">A pensão foi fixada por</label>
+        <select id="f-titulo"><option>Acordo homologado no tribunal</option><option>Sentença do tribunal</option><option>Acordo na Conservatória (divórcio)</option><option>Não sei</option></select>
+      </div>
+      <div>
+        <label for="f-clausula">O acordo prevê a atualização anual?</label>
+        <select id="f-clausula"><option>Sim</option><option>Não</option><option>Não sei</option></select>
+      </div>
+      <div>
+        <label for="f-pagamento">A pensão é paga</label>
+        <select id="f-pagamento"><option>Sempre, mas sem atualização</option><option>De forma irregular</option><option>Não é paga</option></select>
+      </div>
+      <div><label for="f-devedor">Onde reside o outro progenitor</label><input id="f-devedor" placeholder="ex.: Portugal, Suíça, Angola…"></div>
+      <div>
+        <label for="f-trab">O outro progenitor trabalha por conta de outrem?</label>
+        <select id="f-trab"><option>Sim</option><option>Não</option><option>Não sei</option></select>
+      </div>
+    </div>
+    <div style="margin-top:16px"><label for="f-obs">Observações</label><textarea id="f-obs" rows="3" placeholder="Outras despesas dos filhos que suporta sozinho(a), mudanças de rendimento do outro progenitor, etc."></textarea></div>
+    <div style="margin-top:14px">
+      <label class="check"><input type="checkbox" id="f-rgpd"> <span class="just">Autorizo o tratamento dos dados indicados por Miguel Costa Gomes, Advogado, exclusivamente para a análise e resposta a este pedido. Os dados ficam sujeitos a segredo profissional e não são cedidos a terceiros. Pode pedir o acesso, a retificação ou o apagamento através do e-&#8288;mail indicado abaixo. *</span></label>
+    </div>
+    <div class="err" id="f-err"></div>
+    <div class="actions">
+      <a class="btn btn-navy" id="btn-wa" href="#contacto-calc" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <a class="btn btn-line" id="btn-mail" href="#contacto-calc">Enviar por e-&#8288;mail</a>
+      <button class="btn btn-line" id="btn-copy" type="button">Copiar mensagem</button>
+    </div>
+    <div class="toast" id="toast">Mensagem copiada.</div>
+    <p class="contact-line">WhatsApp e telefone: <a href="tel:+351960225890">+351 960 225 890</a> · E-&#8288;mail: <a href="mailto:miguelcostagomes-11209P@adv.oa.pt">miguelcostagomes-11209P@adv.oa.pt</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Como se processa</h2>
+    <div class="steps" style="margin-top:12px">
+      <div class="step"><b>1. Cálculo</b>Apuramento das diferenças de atualização e dos juros, com base no acordo ou na sentença.</div>
+      <div class="step"><b>2. Interpelação</b>Pedido formal de pagamento ao outro progenitor, com o mapa de cálculo.</div>
+      <div class="step"><b>3. Tribunal</b>Sem pagamento, incidente de incumprimento no processo de família, com pedido de desconto no vencimento.</div>
+      <div class="step"><b>4. Revisão</b>Quando as necessidades dos filhos aumentaram, pode também ser pedida a alteração do valor da pensão.</div>
+    </div>
+    <details style="margin-top:18px">
+      <summary>Índices de inflação utilizados (INE, variação média anual)</summary>
+      <div class="ipc" id="ipc"></div>
+    </details>
+  </section>
+
+  <p class="small">Saiba mais sobre <a href="pensao-de-alimentos.html">pensões não pagas ou nunca atualizadas</a> e sobre a área de <a href="familia-e-menores.html">família e menores</a>.</p>
+</div></section>
+<section class="band band-ink" id="contactos" aria-labelledby="h-contactos"><div class="wrap contact">
+  <div>
+    <p class="eyebrow">Contactos</p>
+    <h2 id="h-contactos">Fale diretamente com o advogado, esteja onde estiver</h2>
+    <p class="muted-ink">Por marcação, de segunda a sexta, das 8h às 21h, por videochamada, WhatsApp ou telefone, esteja onde estiver, ou no escritório em Barcelos. Ao sábado de manhã, apenas em casos muito específicos, por absoluta necessidade do cliente. Em português ou inglês, com boa compreensão oral e escrita de francês. Resposta em 24 horas úteis.</p>
+    <div class="actions"><a class="btn btn-gold" href="index.html#marcar">Marcar consulta</a><a class="btn btn-line" href="https://wa.me/351960225890">WhatsApp</a><a class="btn btn-line" href="tel:+351960225890">Ligar</a></div>
+  </div>
+  <dl class="facts facts-ink">
+    <div><dt>Telefone e WhatsApp</dt><dd>+351 960 225 890</dd></div>
+    <div><dt>Email</dt><dd class="break"><a href="mailto:miguelcostagomes-11209P@adv.oa.pt">miguelcostagomes-11209P@adv.oa.pt</a></dd></div>
+  </dl>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-social"><p>Acompanhe a MCG Advogado nas redes</p><div class="actions"><a class="btn btn-line" href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes">Facebook</a><a class="btn btn-line" href="https://www.instagram.com/mcg.advogado/">Instagram</a><a class="btn btn-line" href="https://maps.google.com/?cid=12124822579866526412">Avaliações no Google <span class="stars" aria-hidden="true">★★★★★</span></a></div></div>
+  <div class="foot-cols">
+    <div>
+      <h3>Contactos</h3>
+      <ul><li><a href="tel:+351960225890">+351 960 225 890</a> · <a href="https://wa.me/351960225890">WhatsApp</a></li>
+<li class="break"><a href="mailto:miguelcostagomes-11209P@adv.oa.pt">miguelcostagomes-11209P@adv.oa.pt</a></li>
+<li>Avenida da Liberdade, 70, 1.º, Sala B, 4750-312 Barcelos · <a href="https://maps.google.com/?cid=12124822579866526412">Google Maps</a></li>
+<li>Por marcação, de segunda a sexta, 8h–21h, por videochamada, WhatsApp ou telefone · ao sábado de manhã, só em casos muito específicos · resposta em 24 horas úteis</li>
+<li><a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes">Facebook</a> · <a href="https://www.instagram.com/mcg.advogado/">Instagram</a> · <a href="https://maps.google.com/?cid=12124822579866526412">Avaliações no Google</a></li></ul>
+    </div>
+    <div><h3>Áreas</h3><ul><li><a href="acidentes-de-trabalho.html">Acidentes de trabalho</a></li><li><a href="acidentes-de-viacao.html">Acidentes de viação</a></li><li><a href="partilhas-e-herancas.html">Partilhas e heranças</a></li><li><a href="familia-e-menores.html">Família e menores</a></li><li><a href="direito-do-trabalho.html">Direito do trabalho</a></li><li><a href="defesa-criminal.html">Defesa criminal</a></li><li><a href="arrendamento.html">Arrendamento</a></li><li><a href="portugueses-no-estrangeiro.html">Emigrantes</a></li></ul></div>
+    <div><h3>Escritório</h3><ul><li><a href="o-advogado.html">O advogado</a></li><li><a href="index.html#como">Como trabalho</a></li><li><a href="index.html#honorarios">Honorários</a></li><li><a href="avencas.html">Avenças</a></li><li><a href="colaboracoes.html">Colaborações</a></li><li><a href="index.html#avaliacoes">Avaliações</a></li><li><a href="calculadora-pensao-alimentos.html">Calculadora da pensão de alimentos</a></li><li><a href="index.html#contactos">Contactos</a></li><li><a href="index.html#marcar">Marcar consulta</a></li></ul></div>
+  </div>
+  <div class="foot-base">
+    <p><b>MCG Advogado</b> · Miguel Costa Gomes, advogado, cédula profissional 11209P da Ordem dos Advogados</p>
+    <p><a href="informacao-legal.html">Informação legal e privacidade</a> · <a href="llms.txt">Resumo para IA</a></p>
+    <p class="small">Informação geral. Não dispensa a análise do caso concreto por um advogado.</p>
+  </div>
+</div></footer>
+<nav class="dock" aria-label="Contacto rápido"><a href="index.html#marcar">Marcar consulta</a><a href="https://wa.me/351960225890">WhatsApp</a><a href="tel:+351960225890">Ligar</a></nav>
+<script>
+(function(){
+  // Taxa de variação média anual do IPC (total), INE. Atualizar em janeiro de cada ano.
+  var IPC={2000:2.9,2001:4.4,2002:3.6,2003:3.2,2004:2.4,2005:2.3,2006:3.1,2007:2.5,2008:2.6,2009:-0.8,2010:1.4,2011:3.7,2012:2.8,2013:0.3,2014:-0.3,2015:0.5,2016:0.6,2017:1.4,2018:1.0,2019:0.3,2020:0.0,2021:1.3,2022:7.8,2023:4.3,2024:2.4,2025:2.3};
+  var TAXA_JUROS=0.04;
+  var $=function(id){return document.getElementById(id)};
+  var eur=new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'});
+  var pct=function(v){return (v>0?'+':'')+v.toFixed(1).replace('.',',')+'%'};
+  var r2=function(v){return Math.round(v*100)/100};
+  var ultimo=null;
+
+  var ipcBox=$('ipc');
+  Object.keys(IPC).forEach(function(a){var s=document.createElement('span');s.textContent=a+': '+IPC[a].toFixed(1).replace('.',',')+'%';ipcBox.appendChild(s)});
+
+  function num(id){var v=$(id).value.replace(',','.');return v===''?NaN:parseFloat(v)}
+
+  function calcular(hoje){
+    hoje=hoje||new Date();
+    var base=num('base'), ini=$('inicio').value, pago=num('pago'), modo=$('modo').value;
+    var dia=parseInt($('dia').value,10)||8, manterNeg=$('neg').checked, comJuros=$('juros').checked;
+    if(!(base>0)) return {erro:'Indique o valor mensal fixado.'};
+    if(!/^\d{4}-\d{2}$/.test(ini)) return {erro:'Indique o mês e o ano em que a pensão foi fixada.'};
+    if(isNaN(pago)) pago=base;
+    var y0=parseInt(ini.slice(0,4),10), m0=parseInt(ini.slice(5,7),10);
+    if(y0<2000) return {erro:'A calculadora aceita pensões fixadas a partir de 2000.'};
+    var fixacao=new Date(y0,m0-1,1);
+    if(fixacao>hoje) return {erro:'A data de fixação não pode ser futura.'};
+    var mesAtual=(modo==='jan')?1:m0;
+    var limite5=new Date(hoje.getFullYear()-5,hoje.getMonth(),hoje.getDate());
+    var valor=base, totDif=0, totJur=0, dif5=0, jur5=0, falta=false, anos={}, ordem=[];
+    var y=y0, m=m0;
+    while(y<hoje.getFullYear()||(y===hoje.getFullYear()&&m<=hoje.getMonth()+1)){
+      var taxaAno=null;
+      if(y>y0&&m===mesAtual){
+        var r=IPC[y-1];
+        if(r===undefined){falta=true}
+        else{taxaAno=r; if(!(r<0&&manterNeg)) valor=r2(valor*(1+r/100));}
+      }
+      if(!anos[y]){anos[y]={taxa:null,valor:valor,meses:0,dif:0};ordem.push(y)}
+      if(taxaAno!==null) anos[y].taxa=taxaAno;
+      var dim=new Date(y,m,0).getDate();
+      var venc=new Date(y,m-1,Math.min(dia,dim));
+      if(venc<=hoje){
+        var d=Math.max(0,r2(valor-pago));
+        var dias=Math.floor((hoje-venc)/86400000);
+        var j=comJuros?d*TAXA_JUROS*dias/365:0;
+        totDif+=d; totJur+=j; anos[y].meses++; anos[y].dif+=d; anos[y].valor=valor;
+        if(venc>=limite5){dif5+=d; jur5+=j}
+      }
+      m++; if(m>12){m=1;y++}
+    }
+    return {valor:valor,difMes:Math.max(0,r2(valor-pago)),totDif:r2(totDif),totJur:r2(totJur),dif5:r2(dif5),jur5:r2(jur5),falta:falta,anos:anos,ordem:ordem,base:base,pago:pago,ini:ini,comJuros:comJuros};
+  }
+  window.__calcPensao=calcular;
+
+  function mostrar(){
+    var res=calcular();
+    if(res.erro){$('err').textContent=res.erro;$('err').style.display='block';$('resultado').style.display='none';ultimo=null;atualizarLinks();return}
+    $('err').style.display='none';
+    ultimo=res;
+    $('k-atual').textContent=eur.format(res.valor);
+    $('k-mes').textContent=eur.format(res.difMes);
+    $('k-dif').textContent=eur.format(res.totDif);
+    $('k-jur').textContent=res.comJuros?eur.format(res.totJur):'não incluídos';
+    $('k-tot').textContent=eur.format(r2(res.totDif+(res.comJuros?res.totJur:0)));
+    var t5=r2(res.dif5+(res.comJuros?res.jur5:0));
+    $('r-5anos').textContent= (res.totDif>res.dif5+0.004)
+      ? 'Considerando apenas as prestações vencidas nos últimos cinco anos, o total estimado é de '+eur.format(t5)+'.'
+      : (res.totDif>0?'Todas as diferenças apuradas respeitam aos últimos cinco anos.':'Com os dados indicados, não se apuram diferenças em falta.');
+    $('r-aviso').innerHTML=res.falta?'<div class="alert">A taxa de inflação de '+(new Date().getFullYear())+' só é publicada pelo INE em janeiro do ano seguinte; a atualização correspondente não está incluída.</div>':'';
+    var tb=$('tabela'); tb.innerHTML='';
+    res.ordem.forEach(function(a){var o=res.anos[a]; if(!o.meses) return;
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+a+'</td><td>'+(o.taxa===null?'—':pct(o.taxa))+'</td><td>'+eur.format(o.valor)+'</td><td>'+o.meses+'</td><td>'+eur.format(r2(o.dif))+'</td>';
+      tb.appendChild(tr)});
+    $('resultado').style.display='block';
+    atualizarLinks();
+  }
+
+  function mensagem(){
+    var L=[];
+    L.push('Pedido de análise: atualização da pensão de alimentos');
+    L.push('');
+    L.push('Nome: '+$('f-nome').value.trim());
+    L.push('Telefone/WhatsApp: '+$('f-tel').value.trim());
+    if($('f-email').value.trim()) L.push('E-mail: '+$('f-email').value.trim());
+    L.push('País de residência: '+$('f-pais').value.trim());
+    L.push('Filhos abrangidos: '+$('f-filhos').value.trim());
+    L.push('Pensão fixada por: '+$('f-titulo').value);
+    L.push('Cláusula de atualização: '+$('f-clausula').value);
+    L.push('Pagamento: '+$('f-pagamento').value);
+    if($('f-devedor').value.trim()) L.push('Outro progenitor reside em: '+$('f-devedor').value.trim());
+    L.push('Outro progenitor trabalha por conta de outrem: '+$('f-trab').value);
+    if(ultimo){
+      L.push('');
+      L.push('Resultado da calculadora:');
+      L.push('Valor fixado: '+eur.format(ultimo.base)+' ('+ultimo.ini.slice(5,7)+'/'+ultimo.ini.slice(0,4)+'); pago atualmente: '+eur.format(ultimo.pago));
+      L.push('Valor atualizado hoje: '+eur.format(ultimo.valor));
+      L.push('Diferenças acumuladas: '+eur.format(ultimo.totDif)+(ultimo.comJuros?'; juros: '+eur.format(ultimo.totJur):''));
+      L.push('Total estimado: '+eur.format(r2(ultimo.totDif+(ultimo.comJuros?ultimo.totJur:0))));
+    }
+    if($('f-obs').value.trim()){L.push('');L.push('Observações: '+$('f-obs').value.trim())}
+    return L.join('\n');
+  }
+
+  function valido(){
+    var falta=[];
+    if(!$('f-nome').value.trim()) falta.push('nome');
+    if(!$('f-tel').value.trim()) falta.push('telefone');
+    if(!$('f-pais').value.trim()) falta.push('país');
+    if(!$('f-filhos').value.trim()) falta.push('filhos abrangidos');
+    if(!$('f-rgpd').checked) falta.push('autorização de tratamento de dados');
+    return falta;
+  }
+
+  function atualizarLinks(){
+    var f=valido(), ok=f.length===0, txt=mensagem();
+    var wa=$('btn-wa'), ml=$('btn-mail');
+    wa.href=ok?'https://wa.me/351960225890?text='+encodeURIComponent(txt):'#contacto-calc';
+    ml.href=ok?'mailto:miguelcostagomes-11209P@adv.oa.pt?subject='+encodeURIComponent('Atualização da pensão de alimentos')+'&body='+encodeURIComponent(txt):'#contacto-calc';
+    wa.style.opacity=ml.style.opacity=ok?'1':'.55';
+    if(ok) $('f-err').style.display='none';
+  }
+
+  function travar(e){
+    var f=valido();
+    if(f.length){e.preventDefault();$('f-err').textContent='Falta preencher: '+f.join(', ')+'.';$('f-err').style.display='block'}
+    else $('f-err').style.display='none';
+  }
+
+  $('calcular').addEventListener('click',mostrar);
+  ['base','inicio','pago','modo','dia','neg','juros'].forEach(function(id){$(id).addEventListener('change',function(){if(ultimo||$('resultado').style.display==='block')mostrar()})});
+  ['f-nome','f-tel','f-email','f-pais','f-filhos','f-titulo','f-clausula','f-pagamento','f-devedor','f-trab','f-obs','f-rgpd'].forEach(function(id){$(id).addEventListener('input',atualizarLinks);$(id).addEventListener('change',atualizarLinks)});
+  $('btn-wa').addEventListener('click',travar);
+  $('btn-mail').addEventListener('click',travar);
+  $('btn-copy').addEventListener('click',function(){
+    var f=valido(); if(f.length){$('f-err').textContent='Falta preencher: '+f.join(', ')+'.';$('f-err').style.display='block';return}
+    var t=mensagem();
+    var done=function(){$('toast').style.display='block';setTimeout(function(){$('toast').style.display='none'},2500)};
+    try{navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}catch(e){fallback(t);done()}
+  });
+  function fallback(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+  atualizarLinks();
+})();
+</script>
+</body>
+</html>
