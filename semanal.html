@@ -81,7 +81,7 @@
   <div>
     <p class="eyebrow">Subscrever</p>
     <h2 id="h-sub">Receba o MCG Semanal todas as sextas-&#8288;feiras.</h2>
-    <p>Deixe o nome e o e-&#8288;mail e carregue em «Subscrever»: abre-&#8288;se uma mensagem de e-&#8288;mail já preenchida, que só tem de enviar. Recebe a edição de cada semana por e-&#8288;mail, gratuitamente. Pode deixar de a receber a qualquer momento, respondendo a um dos e-&#8288;mails com a palavra «Cancelar».</p>
+    <p>Deixe o nome e o e-&#8288;mail e carregue em «Subscrever». A subscrição fica registada logo. Recebe a edição de cada semana por e-&#8288;mail, gratuitamente. Pode deixar de a receber a qualquer momento, respondendo a um dos e-&#8288;mails com a palavra «Cancelar».</p>
     <p class="small">O e-&#8288;mail é usado só para enviar o MCG Semanal e nunca é partilhado com terceiros.</p>
   </div>
   <form class="form" id="sub-form" novalidate>
@@ -91,7 +91,8 @@
     </div>
     <label class="check"><input type="checkbox" name="ok" required><span>Aceito receber o MCG Semanal por e-&#8288;mail e que os meus dados sejam usados apenas para esse fim, nos termos da <a href="informacao-legal.html#privacidade">política de privacidade</a>. Posso cancelar a qualquer momento.</span></label>
     <p class="err" id="sub-err" role="alert"></p>
-    <div class="send"><button class="btn" type="submit" data-via="mail">Subscrever</button></div>
+    <div class="send"><button class="btn" type="submit">Subscrever</button></div>
+    <p class="ok" id="sub-ok" role="status" hidden style="margin-top:14px;font-weight:600">Obrigado. A subscrição ficou registada: o próximo MCG Semanal chega-lhe por e-&#8288;mail na sexta-&#8288;feira.</p>
   </form>
 </div></section>
 
@@ -138,17 +139,23 @@
 </div></footer>
 <nav class="dock" aria-label="Contacto rápido"><a href="index.html#marcar">Marcar consulta</a><a href="https://wa.me/351960225890">WhatsApp</a><a href="tel:+351960225890">Ligar</a></nav>
 <script>(function(){
-  var f=document.getElementById("sub-form"), err=document.getElementById("sub-err"), via="mail";
-  f.querySelectorAll("button[data-via]").forEach(function(b){b.addEventListener("click",function(){via=b.getAttribute("data-via");});});
+  var f=document.getElementById("sub-form"), err=document.getElementById("sub-err"), ok=document.getElementById("sub-ok"), b=f.querySelector("button[type=submit]");
+  var URL="https://docs.google.com/forms/d/e/1FAIpQLScbCtZhqvvGmhZtkhA_NFrQniTSB9ff33UI8IH1sFE3k_EOvw/formResponse";
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var n=f.nome.value.trim(), m=f.email.value.trim();
     if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){err.textContent="Indique o nome e um e-mail válido.";return;}
     if(!f.ok.checked){err.textContent="Para subscrever, aceite receber o MCG Semanal por e-mail.";return;}
-    err.textContent="";
-    var txt="Subscrever MCG Semanal\nNome: "+n+"\nE-mail: "+m+"\nAceito receber o MCG Semanal por e-mail e que os meus dados sejam usados apenas para esse fim.";
-    if(via==="wa"){location.href="https://wa.me/351960225890?text="+encodeURIComponent(txt);}
-    else{location.href="mailto:miguelcostagomes-11209P@adv.oa.pt?subject="+encodeURIComponent("Subscrever MCG Semanal")+"&body="+encodeURIComponent(txt);}
+    err.textContent=""; b.disabled=true; b.textContent="A registar...";
+    var d=new URLSearchParams();
+    d.append("entry.254579953",n); d.append("entry.634666102",m);
+    d.append("entry.1150352426","Aceito receber o MCG Semanal por e-mail e que os meus dados sejam usados apenas para esse fim (formulário do site, "+new Date().toISOString()+").");
+    fetch(URL,{method:"POST",mode:"no-cors",body:d}).then(function(){
+      f.reset(); ok.hidden=false; b.textContent="Subscrito"; 
+    }).catch(function(){
+      b.disabled=false; b.textContent="Subscrever";
+      err.textContent="Não foi possível registar agora. Tente de novo dentro de momentos.";
+    });
   });
 })();</script>
 </body>
