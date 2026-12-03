@@ -577,3 +577,17 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 .plan .ticks li, .choose b, .ret-mini b { text-align: left; }
 @media (min-width: 1000px) { .plans-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card .numl li { text-align: left; }
+
+/* MCG Semanal na página inicial */
+.sem-home { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.5rem 3rem; }
+.sem-home img { display: block; width: 210px; height: auto; border-radius: 3px; box-shadow: 0 14px 34px rgba(11, 22, 48, .28); }
+.sem-home > div { display: grid; gap: .8rem; }
+@media (max-width: 760px) { .sem-home { grid-template-columns: minmax(0, 1fr); } .sem-home img { width: 170px; } }
+
+/* menu com «MCG Semanal»: cabe numa linha em ecrãs largos; em ecrãs médios fica numa linha própria */
+@media (min-width: 761px) {
+  .top-in { column-gap: 1rem; }
+  .top nav { gap: .85rem; font-size: .88rem; }
+  .top nav .lang { padding-left: .85rem; }
+}
+@media (min-width: 761px) and (max-width: 1239px) { .top nav { order: 9; width: 100%; } }
