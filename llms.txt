@@ -27,9 +27,9 @@
 - Essential: 240 € por ano. Titular, cônjuge e filhos que vivem consigo. 12 consultas escritas por ano (uma por mês, acumulam até três), uma questão por consulta, sem anexos, enviada pelo formulário do site. Redução de 10 % nos honorários fixos de ações.
 - Essential Plus Videoconferência: 480 € por ano. Tudo o do Essential, mais 12 análises de documentos por ano (um PDF até 10 páginas, com parecer escrito) e videoconferência até 30 minutos se restarem dúvidas. Redução de 20 %.
 - Certified Translations: 600 € por ano. Traduções certificadas português-inglês, 3 documentos por trimestre, até 10 páginas cada, revistas e certificadas pelo advogado. Redução de 10 %.
-- Personal Lawyer Premium: 1.200 € por ano de uma só vez, ou 12 × 130 €. Só o titular. Cerca de 2 horas por mês, até 4 chamadas agendadas, uma carta ou requerimento por mês, 4 revisões de contratos por ano, até 2 assuntos novos por mês, agenda de prazos e reunião anual. Redução de 30 %.
+- Personal Lawyer Premium: 1.200 € por ano de uma só vez, ou 12 prestações de 130 € (1.560 € no total). Só o titular. Cerca de 2 horas por mês, até 4 chamadas agendadas, uma carta ou requerimento por mês, 4 revisões de contratos por ano, até 2 assuntos novos por mês, agenda de prazos e reunião anual. Redução de 30 %.
 - Personal Lawyer Premium Emigrantes: mesmos valores. Tudo o do Premium, mais representação fiscal e tratamento das notificações das Finanças, com contacto por WhatsApp, e-mail e videochamada. Redução de 30 %.
-- Personal Lawyer Super Premium: 5.000 € por ano. Até 4 horas por mês, contacto direto todos os dias úteis, 8 revisões de contratos por ano e 4 ações em tribunal por ano incluídas para o agregado familiar (família, cível, trabalho e penal, divórcio incluído; exclui cobranças de dívidas). Redução de 40 % nas ações não incluídas.
+- Personal Lawyer Super Premium: 5.000 € por ano. Até 4 horas por mês, contacto direto todos os dias úteis, 8 revisões de contratos por ano e 4 ações em tribunal por ano incluídas (uma por trimestre, não acumuláveis) para o agregado familiar (família, cível, trabalho e penal, divórcio incluído; exclui cobranças de dívidas). Redução de 40 % nas ações não incluídas.
 - Personal Lawyer Super Premium Emigrantes: 5.000 € por ano. Tudo o do Super Premium, mais representação fiscal (sem IRS), representação global em Portugal e deslocações em representação do cliente. Redução de 40 %.
 - Tailor-Made: proposta à medida, sem valor mínimo.
 - Pagamento anual (Premium e Premium Emigrantes também mensal), com possibilidade de prestações no cartão de crédito. A redução nos honorários fixos de ações aplica-se a partir do 4.º mês, a assuntos surgidos depois da adesão, e não abrange a parte dependente do resultado.
@@ -73,6 +73,7 @@
 Barcelos, Braga, Viana do Castelo, Esposende, Vila Nova de Famalicão, Póvoa de Varzim, Vila Verde, Ponte de Lima e todo o país, por videochamada ou presencialmente.
 
 ## Outras ligações
+- [Texto integral das páginas principais, num só ficheiro](https://mcgadvogado.pt/llms-full.txt)
 - [Página inicial](https://mcgadvogado.pt/)
 - [O advogado: percurso e forma de trabalhar](https://mcgadvogado.pt/o-advogado.html)
 - [Colaborações: página para profissionais e entidades que queiram propor uma colaboração](https://mcgadvogado.pt/colaboracoes.html)
