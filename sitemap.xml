@@ -184,19 +184,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mcgadvogado.pt/en/"/>
   </url>
   <url>
-    <loc>https://mcgadvogado.pt/informacao-legal-fr.html</loc>
-  </url>
-  <url>
-    <loc>https://mcgadvogado.pt/informacao-legal.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://mcgadvogado.pt/informacao-legal.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mcgadvogado.pt/en/informacao-legal.html"/>
-  </url>
-  <url>
-    <loc>https://mcgadvogado.pt/en/informacao-legal.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://mcgadvogado.pt/informacao-legal.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mcgadvogado.pt/en/informacao-legal.html"/>
-  </url>
-  <url>
     <loc>https://mcgadvogado.pt/inquilino-nao-paga.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://mcgadvogado.pt/inquilino-nao-paga.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mcgadvogado.pt/en/inquilino-nao-paga.html"/>
