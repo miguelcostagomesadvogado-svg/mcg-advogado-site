@@ -61,6 +61,12 @@
 
 .aviso-legal { background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: var(--r); padding: .7rem .9rem; font-size: .92rem; }
 
+.aviso-destaque, .aviso-destaque p { text-align: left; }
+.aviso-destaque { background: var(--ink); color: var(--on-ink); border-left: 5px solid var(--brass-hi); border-radius: var(--r); padding: 1rem 1.2rem; display: grid; gap: .5rem; max-width: 48rem; font-size: .98rem; }
+.aviso-destaque .aviso-t { font-family: var(--f-display); font-size: 1.25rem; color: var(--brass-hi); }
+.aviso-destaque a { color: var(--brass-hi); font-weight: 600; }
+@media print { .aviso-destaque { display: none; } }
+
 /* conteúdo editorial */
 .prose { display: grid; gap: .9rem; }
 .prose h2 { font-size: 1.6rem; margin-top: .8rem; }
