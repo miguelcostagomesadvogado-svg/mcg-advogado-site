@@ -149,6 +149,15 @@
       '<p class="small">Não usa redes sociais? Receba os novos simuladores no <a href="https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743" target="_blank" rel="noopener">canal da MCG Advogado no WhatsApp</a>.</p></div>';
   };
 
+  /* Enviar o simulador a alguém: só o link da ferramenta, nunca os valores da pessoa */
+  MCG.htmlPartilhar = function (nome) {
+    if (!root.location) return '';
+    var url = root.location.origin + root.location.pathname;
+    var txt = 'Experimenta este simulador gratuito' + (nome ? ' de ' + nome.toLowerCase() : '') + ' da MCG Advogado: ' + url;
+    return '<div class="partilhar no-print"><p><b>Conhece alguém na mesma situação?</b> Envie-lhe este simulador. Vai só o link da ferramenta, nunca os seus dados nem o seu resultado.</p>' +
+      '<div class="actions"><a class="btn btn-line" href="https://wa.me/?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn btn-line" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '" target="_blank" rel="noopener">Partilhar no Facebook</a></div></div>';
+  };
+
   MCG.renderRelatorio = function (el, res, opcoes) {
     opcoes = opcoes || {};
     var h = [];
@@ -176,6 +185,7 @@
         '<li>Pressupostos usados e limitações desta simulação</li><li>Relatório em PDF</li></ul><div id="pedido-relatorio"></div></div>');
       h.push('<div class="aviso-legal"><b>Importante:</b> este resultado serve apenas para uma primeira avaliação e não deve ser apresentado como o valor final a reclamar. Não dispensa a análise do caso concreto por um advogado, e é sempre preferível que o contacto com a seguradora, o empregador ou a outra parte seja feito por advogado.</div>');
       h.push('<div class="actions no-print"><a class="btn btn-line" href="#contacto-calc">Pedir análise sem compromisso</a></div>');
+      h.push(MCG.htmlPartilhar(res.nomeCurto || ''));
       el.innerHTML = h.join('');
       return;
     }

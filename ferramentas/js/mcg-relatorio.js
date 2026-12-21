@@ -74,6 +74,14 @@
         '</div>';
       var $ = function (id) { return el.querySelector('#' + id); };
       function erro(t) { var e = $('pr-err'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }
+      // Página de espera: quem já pediu o relatório do dia fica convidado a seguir-nos entretanto
+      function esperar() {
+        var ok = $('pr-ok'); ok.hidden = false;
+        ok.innerHTML = '<p class="siga-t">Enquanto espera, acompanhe-nos</p><p>Amanhã pode pedir um novo relatório. Até lá, os simuladores novos e a informação jurídica útil saem primeiro nas nossas redes.</p>' + botoesRedes();
+      }
+      function botoesRedes() {
+        return '<div class="actions"><a class="btn btn-navy" href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank" rel="noopener">Seguir no Facebook</a><a class="btn btn-navy" href="https://www.instagram.com/mcg.advogado/" target="_blank" rel="noopener">Seguir no Instagram</a><a class="btn btn-line" href="https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743" target="_blank" rel="noopener">Canal do WhatsApp</a></div>';
+      }
       ['pr-email', 'pr-c1', 'pr-c2'].forEach(function (id) { $(id).addEventListener('input', function () { erro(''); }); $(id).addEventListener('change', function () { erro(''); }); });
 
       $('pr-enviar').addEventListener('click', function () {
@@ -85,7 +93,7 @@
         var estado = null; try { estado = JSON.parse(root.localStorage.getItem(CHAVE)); } catch (x) {}
         var codigo = $('pr-codigo') ? $('pr-codigo').value.trim().toUpperCase() : '';
         var lim = pedido.podePedir(estado, email, Date.now(), envio, codigo);
-        if (!lim.ok) return erro(lim.motivo);
+        if (!lim.ok) { erro(lim.motivo); return esperar(); }
 
         var res = cfg.resultado(), agora = new Date();
         var cod = pedido.codificar({ f: cfg.f, e: email, t: agora.toISOString(), d: cfg.entradas() });
@@ -105,7 +113,7 @@
           var ok = $('pr-ok'); ok.hidden = false;
           ok.innerHTML = demo
             ? '<b>Modo de demonstração:</b> o envio de emails ainda não está ligado, por isso nada foi enviado. Em funcionamento, ' + esc(email) + ' recebia um email com este link: <a href="' + esc(link) + '" target="_blank">abrir o relatório completo</a>.'
-            : '<b>Enviámos o relatório para ' + esc(email) + '.</b> Abra o email e carregue em «Ver o relatório completo». Se não o encontrar, veja a pasta de spam ou de promoções.';
+            : '<p class="siga-t">Obrigado. O relatório vai a caminho.</p><p>Enviámos o relatório para <b>' + esc(email) + '</b>. Abra o email e carregue em «Ver o relatório completo». Se não o encontrar, veja a pasta de spam ou de promoções.</p><p>Enquanto espera, siga a MCG Advogado: os simuladores novos e a informação jurídica útil saem primeiro nas nossas redes.</p>' + botoesRedes();
         }
         if (demo) return sucesso();
         // text/plain evita o pedido prévio de CORS; o Apps Script responde em JSON
@@ -115,6 +123,7 @@
             if (j && j.ok) return sucesso();
             btn.disabled = false; btn.textContent = 'Enviar o relatório para o meu email';
             erro((j && j.motivo) || 'Não foi possível enviar agora. Tente de novo mais tarde ou peça uma análise sem compromisso.');
+            if (j && /Já pediu hoje/.test(j.motivo || '')) esperar();
           })
           .catch(function () {
             btn.disabled = false; btn.textContent = 'Enviar o relatório para o meu email';

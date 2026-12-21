@@ -67,3 +67,8 @@ Aplicada às calculadoras da Etapa 1 (aprovado por ele: «tudo aprovado»):
 - Opção 6: link para o Reel de cada simulador em `MCG.envio.reels` (config-envio.js). Só aparece no relatório e no email quando o link estiver preenchido.
 - Opção 7: canal do WhatsApp no quadro do resultado e no email do relatório.
 - O código do Apps Script mudou (código de seguidor, Reel, convite no email): é preciso colar o novo código no editor e criar nova versão da implementação.
+- Opção 8: páginas de espera (relatório do dia já pedido; link expirado ou inválido) convidam a seguir nas redes.
+- Opção 9: «Conhece alguém na mesma situação?» no fim do resultado: WhatsApp e Facebook, só com o link da ferramenta, nunca os valores.
+- Opção 18: depois do pedido, «Obrigado. O relatório vai a caminho» com convite a seguir.
+- Opção 19: `seguimento()` no Apps Script (acionador diário às 10h, criado por `instalar()`): 3 dias depois, só a quem marcou a 3.ª caixa, um email por endereço (coluna «Seguimento» na folha), com pedido de REMOVER para deixar de receber. Depois de colar o código novo é preciso correr `instalar()` uma vez para criar o acionador.
+- Recusadas ou adiadas: 15 e 20 (mais tarde), 17 (grupos de Facebook: não), 10 (anúncios: depois).

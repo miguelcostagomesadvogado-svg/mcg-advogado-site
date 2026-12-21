@@ -598,4 +598,8 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 .siga-redes p { margin: 0; text-align: left; }
 .siga-redes .siga-t { font-family: var(--f-display); font-size: 1.15rem; }
 .siga-redes .actions { margin-top: .4rem; }
-@media print { .siga-redes { display: none; } }
+.partilhar { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.partilhar p { margin: 0 0 .4rem; text-align: left; }
+.pr-ok .siga-t { font-family: var(--f-display); font-size: 1.15rem; margin: 0 0 .3rem; }
+.pr-ok p { margin: 0 0 .5rem; text-align: left; }
+@media print { .siga-redes, .partilhar { display: none; } }

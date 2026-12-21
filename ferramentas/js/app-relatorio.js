@@ -7,7 +7,7 @@
   var m = /[#&]r=([A-Za-z0-9_-]+)/.exec(location.hash), p = m && MCG.pedido.descodificar(m[1]);
   function falha(t, contactar) {
     $('rel-aviso').hidden = true;
-    $('resultado').innerHTML = '<div class="alert">' + t + '</div>' + (contactar ? '' : '<div class="actions"><a class="btn btn-navy" href="./">Ver as ferramentas</a></div>');
+    $('resultado').innerHTML = '<div class="alert">' + t + '</div>' + (contactar ? '' : '<div class="actions"><a class="btn btn-navy" href="./">Ver as ferramentas</a></div>') + MCG.htmlSigaRedes();
     if (contactar) {
       $('contacto-calc').querySelector('.sub').textContent = 'Se pretender que a sua situação seja analisada, fale connosco por WhatsApp ou por email. Respondemos em 24 horas úteis, sem compromisso.';
       var t2 = 'Olá Dr. Miguel, gostaria de uma análise sem compromisso da minha situação.';

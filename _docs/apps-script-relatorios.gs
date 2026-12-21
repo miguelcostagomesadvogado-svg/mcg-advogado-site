@@ -149,11 +149,46 @@ function obterFolha() {
   var props = PropertiesService.getScriptProperties(), id = props.getProperty('FOLHA');
   if (id) try { return SpreadsheetApp.openById(id).getSheets()[0]; } catch (x) {}
   var ss = SpreadsheetApp.create(NOME_FOLHA), sh = ss.getSheets()[0];
-  sh.appendRow(['Data', 'Email', 'Ferramenta', 'Resumo', 'Autoriza envio', 'Uso pessoal', 'Aceita comunicações', 'Relatório PDF', 'Link enviado']);
+  sh.appendRow(['Data', 'Email', 'Ferramenta', 'Resumo', 'Autoriza envio', 'Uso pessoal', 'Aceita comunicações', 'Relatório PDF', 'Link enviado', 'Seguimento']);
   sh.setFrozenRows(1);
   DriveApp.getFileById(ss.getId()).moveTo(obterPasta());
   props.setProperty('FOLHA', ss.getId());
   return sh;
+}
+
+/* Email de seguimento (acionador diário às 10h, criado por instalar()):
+   3 dias depois do pedido, só a quem aceitou receber informação (3.ª caixa), um email por endereço.
+   Fica registado na coluna «Seguimento» da folha, para nunca ser enviado duas vezes. */
+var DIAS_SEGUIMENTO = 3;
+function seguimento() {
+  var folha = obterFolha(), dados = folha.getDataRange().getValues();
+  if (dados[0].length < 10 || dados[0][9] !== 'Seguimento') folha.getRange(1, 10).setValue('Seguimento');
+  var alvo = Utilities.formatDate(new Date(Date.now() - DIAS_SEGUIMENTO * 86400000), 'Europe/Lisbon', 'yyyy-MM-dd');
+  var feitos = {};
+  dados.forEach(function (l) { if (l[9]) feitos[String(l[1]).toLowerCase()] = true; });
+  for (var i = 1; i < dados.length; i++) {
+    var l = dados[i], email = String(l[1]).toLowerCase();
+    if (Utilities.formatDate(new Date(l[0]), 'Europe/Lisbon', 'yyyy-MM-dd') !== alvo || l[6] !== 'Sim' || l[9] || feitos[email]) continue;
+    if (MailApp.getRemainingDailyQuota() < 5) break; // guarda quota para os relatórios
+    MailApp.sendEmail({ to: email, name: NOME_REMETENTE, subject: 'Conseguiu ver o seu relatório?', htmlBody: emailSeguimento(l[2], l[8]) });
+    folha.getRange(i + 1, 10).setValue('Enviado em ' + Utilities.formatDate(new Date(), 'Europe/Lisbon', 'dd/MM/yyyy'));
+    feitos[email] = true;
+  }
+}
+function emailSeguimento(ferramenta, link) {
+  var P = 'font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#1d2433;margin:0 0 14px';
+  var btn = function (href, t) { return '<td style="padding:0 8px 8px 0"><a href="' + href + '" target="_blank" style="display:inline-block;background:#14223b;color:#ffffff;padding:11px 18px;border-radius:3px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;text-decoration:none">' + t + '</a></td>'; };
+  return '<div style="background:#f4f1ea;padding:0;margin:0"><div style="max-width:620px;margin:0 auto;background:#ffffff">' +
+    (BANNER ? '<img src="' + BANNER + '" width="620" alt="MCG Advogado" style="display:block;width:100%;max-width:620px;height:auto;border:0">' : '') +
+    '<div style="padding:28px 28px 8px">' +
+    '<p style="' + P + '">Exmo.(a) Senhor(a),</p>' +
+    '<p style="' + P + '">Há três dias pediu o relatório da simulação de <b>' + esc(ferramenta) + '</b> nas ferramentas da MCG Advogado. Escrevo apenas para confirmar que o conseguiu abrir: o link continua válido mais alguns dias (<a href="' + esc(link) + '" target="_blank" style="color:#14223b">ver o relatório</a>).</p>' +
+    '<p style="' + P + '">Se tiver dúvidas sobre o resultado, posso analisar a sua situação, sem compromisso. Basta responder a este email ou escrever-me por WhatsApp para o +351 960 225 890.</p>' +
+    '<p style="' + P + '">Os simuladores novos e a informação jurídica útil saem primeiro nas nossas redes:</p>' +
+    '<table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px"><tr>' + btn('https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes', 'Facebook') + btn('https://www.instagram.com/mcg.advogado/', 'Instagram') + btn('https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743', 'Canal WhatsApp') + '</tr></table>' +
+    '<p style="' + P + '">Com os melhores cumprimentos,</p><p style="' + P + '"><b>Miguel Costa Gomes</b><br>Advogado · Cédula profissional 11209P</p>' +
+    '<p style="font-family:Helvetica,Arial,sans-serif;font-size:11px;line-height:1.5;color:#9aa0ab;margin:24px 0 18px">Recebeu este email porque, ao pedir o relatório em mcgadvogado.pt/ferramentas, aceitou receber informação da MCG Advogado. Se não quiser receber mais emails, responda com a palavra REMOVER.</p>' +
+    '</div></div></div>';
 }
 
 /* Resumo diário para o escritório (acionador às 20h, criado por instalar()). */
@@ -180,6 +215,8 @@ function instalar() {
   if (!props.getProperty('CODIGO_SEGUIDOR')) props.setProperty('CODIGO_SEGUIDOR', 'SIGAMCG');
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'resumoDiario') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('resumoDiario').timeBased().everyDays(1).atHour(20).inTimezone('Europe/Lisbon').create();
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'seguimento') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('seguimento').timeBased().everyDays(1).atHour(10).inTimezone('Europe/Lisbon').create();
 }
 
 function resposta(ok, motivo) {

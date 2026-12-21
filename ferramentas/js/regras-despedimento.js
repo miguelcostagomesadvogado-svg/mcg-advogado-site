@@ -109,6 +109,7 @@
     var mod = e.modalidade;
     if (!MOD[mod]) return { erro: 'Escolha a forma de cessação do contrato.' };
     res.titulo = 'Contas finais estimadas — ' + MOD[mod].toLowerCase();
+    res.nomeCurto = 'despedimento e contas finais';
     var adm = D.parse(e.admissao), ces = D.parse(e.cessacao);
     if (!adm) return { erro: 'Indique a data de admissão.' };
     if (!ces) return { erro: 'Indique a data de cessação do contrato (último dia de trabalho).' };

@@ -60,6 +60,7 @@
   function calcular(e) {
     var res = MCG.novoResultado('Calculadora de indemnização por acidente de viação');
     res.titulo = 'Indemnização estimada: acidente de viação';
+    res.nomeCurto = 'acidentes de viação';
     res.versaoRegras = '2026.12';
     var ac = D.parse(e.dataAcidente);
     if (!ac) return { erro: 'Indique a data do acidente.' };
