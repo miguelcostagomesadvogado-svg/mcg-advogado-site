@@ -32,7 +32,7 @@
       subsidioFerias: v('subsidioFerias'), subsidioNatal: v('subsidioNatal'), outrasAnuais: v('outrasAnuais'), retribuicaoDeclaradaAnual: v('retribuicaoDeclaradaAnual'),
       diasITA: v('diasITA'), recebidoIT: v('recebidoIT'),
       itp: [].map.call(document.querySelectorAll('.itp-linha'), function (l) { return { dias: l.querySelector('.itp-dias').value, coef: l.querySelector('.itp-coef').value }; }),
-      tipo: tipo(), coefIPP: v('coefIPP'), bonificacao: $('bonificacao').checked, coefOutras: v('coefOutras'), pessoasACargo: v('pessoasACargo'),
+      tipo: tipo(), coefIPP: v('coefIPP'), bonificacao: v('bonificacao'), pessoasACargo: v('pessoasACargo'),
       morte: { conjuge: v('m-conjuge'), filhos: v('m-filhos'), ascendentes: v('m-ascendentes'), funeral: v('m-funeral'), orfaos: $('m-orfaos').checked, trasladacao: $('m-trasladacao').checked }
     };
   }

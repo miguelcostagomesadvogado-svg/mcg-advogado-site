@@ -16,9 +16,9 @@
     { id: 'AT-ITA', titulo: 'Incapacidade temporária absoluta', norma: 'art. 48.º, n.º 3, al. d), e art. 50.º, n.º 1, ' + LAT, formula: 'RA ÷ 365 × 70% por dia nos primeiros 12 meses; 75% a partir daí', vigenciaInicio: INICIO, validacao: VALIDADA },
     { id: 'AT-ITP', titulo: 'Incapacidade temporária parcial', norma: 'art. 48.º, n.º 3, al. e), ' + LAT, formula: 'RA ÷ 365 × 70% × coeficiente de incapacidade, por dia', vigenciaInicio: INICIO, validacao: VALIDADA },
     { id: 'AT-IPP', titulo: 'Pensão por incapacidade permanente parcial', norma: 'art. 48.º, n.º 3, al. c), ' + LAT, formula: 'RA × 70% × coeficiente de incapacidade (pensão anual, paga em 14 prestações)', vigenciaInicio: INICIO, validacao: VALIDADA },
-    { id: 'AT-IPATH', titulo: 'Pensão por incapacidade permanente absoluta para o trabalho habitual', norma: 'art. 48.º, n.º 3, al. b), ' + LAT, formula: 'Entre 50% e 70% de RA; critério usado: RA × [50% + 20% × (1 − incapacidade para outras profissões)]', vigenciaInicio: INICIO, validacao: VALIDADA },
+    { id: 'AT-IPATH', titulo: 'Pensão por incapacidade permanente absoluta para o trabalho habitual', norma: 'art. 48.º, n.º 3, al. b), ' + LAT, formula: 'Entre 50% e 70% de RA; critério usado (na dúvida, a favor do trabalhador): 70% de RA (100% no caso do art. 18.º)', vigenciaInicio: INICIO, validacao: VALIDADA },
     { id: 'AT-IPA', titulo: 'Pensão por incapacidade permanente absoluta para todo e qualquer trabalho', norma: 'art. 48.º, n.º 3, al. a), ' + LAT, formula: 'RA × 80% + 10% de RA por pessoa a cargo, até 100% de RA', vigenciaInicio: INICIO, validacao: VALIDADA },
-    { id: 'AT-SEIP', titulo: 'Subsídio por situação de elevada incapacidade permanente', norma: 'art. 67.º, ' + LAT, formula: 'IPA: 12 × 1,1 IAS; IPATH: 70% a 100% de 12 × 1,1 IAS; IPP ≥ 70%: 12 × 1,1 IAS × grau (IAS da data do acidente)', vigenciaInicio: INICIO, validacao: VALIDADA },
+    { id: 'AT-SEIP', titulo: 'Subsídio por situação de elevada incapacidade permanente', norma: 'art. 67.º, ' + LAT, formula: 'IPA: 12 × 1,1 IAS; IPATH: 70% a 100% de 12 × 1,1 IAS (critério usado: 100%); IPP ≥ 70%: 12 × 1,1 IAS × grau (IAS da data do acidente)', vigenciaInicio: INICIO, validacao: VALIDADA },
     { id: 'AT-REM', titulo: 'Remição da pensão', norma: 'arts. 75.º e 76.º, ' + LAT + '; Portaria n.º 11/2000', formula: 'Obrigatória se IPP < 30% e pensão ≤ 6 × RMMG (do dia seguinte à alta). Capital = pensão anual × coeficiente da idade', vigenciaInicio: INICIO, validacao: VALIDADA },
     { id: 'AT-RESP', titulo: 'Repartição entre seguradora e empregador', norma: 'art. 79.º, n.os 4 e 5, ' + LAT, formula: 'Seguradora responde na proporção da retribuição declarada ÷ retribuição real; o empregador pela diferença', vigenciaInicio: INICIO, validacao: VALIDADA },
     { id: 'AT-MORTE', titulo: 'Pensões por morte', norma: 'arts. 59.º a 61.º, ' + LAT, formula: 'Cônjuge/unido de facto 30% (40% após idade da reforma ou deficiência); filhos 20%/40%/50% (dobro se órfãos de pai e mãe, até 80%); ascendentes 10% cada, até 30%', vigenciaInicio: INICIO, validacao: VALIDADA },
@@ -36,7 +36,7 @@
    *  retribuicaoDeclaradaAnual (opcional)
    *  diasITA, itp: [{dias, coef}]
    *  tipo: 'nenhuma' | 'IPP' | 'IPATH' | 'IPA' | 'morte'
-   *  coefIPP, coefOutras (IPATH), pessoasACargo, bonificacao (bool), culpa (bool)
+   *  coefIPP, pessoasACargo, bonificacao ('auto' | 'sim' | 'nao'), culpa (bool)
    *  morte: { conjuge: 'nao'|'30'|'40', filhos, orfaos (bool), ascendentes, funeral, trasladacao (bool) }
    *  recebidoIT (opcional)
    */
@@ -93,19 +93,22 @@
     if (tipo === 'IPP') {
       cIPP = coef(e.coefIPP);
       if (!cIPP) return { erro: 'Indique o coeficiente de incapacidade permanente parcial (ex.: 10 para 10%).' };
-      if (e.bonificacao) { cIPP = Math.min(1, cIPP * 1.5); res.pressupostos.push('Aplicado o fator de bonificação 1,5 da Tabela Nacional de Incapacidades (instrução geral 5.ª, al. a)), que depende de decisão médica ou judicial.'); }
+      // Na dúvida, a favor do trabalhador: bonificação aplicada por defeito a partir dos 50 anos (decisão do Dr. Miguel, 21/12/2026).
+      var idadeBon = dNasc ? D.idade(dNasc, dAlta || dAc) : null;
+      var bon = e.bonificacao === true || e.bonificacao === 'sim' || ((e.bonificacao === undefined || e.bonificacao === '' || e.bonificacao === 'auto') && idadeBon !== null && idadeBon >= 50);
+      if (bon) { cIPP = Math.min(1, cIPP * 1.5); res.pressupostos.push('Aplicado o fator de bonificação 1,5 da Tabela Nacional de Incapacidades (instrução geral 5.ª, al. a))' + (e.bonificacao === true || e.bonificacao === 'sim' ? '' : ', por o sinistrado ter 50 ou mais anos') + '. Depende de decisão médica ou judicial.'); }
       pensao = culpa ? RA * cIPP : RA * 0.70 * cIPP;
       MCG.parcela(res, { grupo: 'Incapacidade permanente', regra: 'AT-IPP', titulo: 'Pensão anual por incapacidade permanente parcial de ' + MCG.pct(cIPP, 2), valor: pensao,
         formula: MCG.eur(RA) + (culpa ? '' : ' × 70%') + ' × ' + MCG.pct(cIPP, 2) + ' = ' + MCG.eur(pensao / 14) + ' × 14 prestações', base: culpa ? 'Art. 18.º, n.º 4, al. c)' : 'Art. 48.º, n.º 3, al. c), e art. 72.º' });
       if (cIPP >= 0.70) seip = 12 * 1.1 * iasAc.valor * cIPP;
     } else if (tipo === 'IPATH') {
-      var cOut = coef(e.coefOutras);
-      var fator = culpa ? 0.70 + 0.30 * (1 - cOut) : 0.50 + 0.20 * (1 - cOut);
+      // Na dúvida, a favor do trabalhador: máximo da escala legal (decisão do Dr. Miguel, 21/12/2026).
+      var fator = culpa ? 1 : 0.70;
       pensao = RA * fator;
       MCG.parcela(res, { grupo: 'Incapacidade permanente', regra: 'AT-IPATH', titulo: 'Pensão anual por incapacidade absoluta para o trabalho habitual', valor: pensao,
-        formula: MCG.eur(RA) + ' × ' + MCG.pct(fator, 2) + (culpa ? ' (70% + 30% × ' : ' (50% + 20% × ') + '(1 − ' + MCG.pct(cOut, 2) + '))', base: culpa ? 'Art. 18.º, n.º 4, al. b)' : 'Art. 48.º, n.º 3, al. b)' });
-      res.pressupostos.push('IPATH: a lei fixa a pensão entre ' + (culpa ? '70% e 100%' : '50% e 70%') + ' da retribuição, conforme a capacidade residual para outra profissão. Usou-se o critério proporcional habitual nos tribunais, com a incapacidade para outras profissões de ' + MCG.pct(cOut, 2) + '.');
-      seip = 12 * 1.1 * iasAc.valor * (0.70 + 0.30 * (1 - cOut));
+        formula: MCG.eur(RA) + ' × ' + MCG.pct(fator, 0) + (culpa ? ' (máximo da escala de 70% a 100%)' : ' (máximo da escala de 50% a 70%)'), base: culpa ? 'Art. 18.º, n.º 4, al. b)' : 'Art. 48.º, n.º 3, al. b)' });
+      res.pressupostos.push('IPATH: a lei fixa a pensão entre ' + (culpa ? '70% e 100%' : '50% e 70%') + ' da retribuição, conforme a capacidade que resta para outra profissão. Usou-se o máximo da escala, o mais favorável ao trabalhador; o tribunal pode fixar uma percentagem menor.');
+      seip = 12 * 1.1 * iasAc.valor;
     } else if (tipo === 'IPA') {
       var pac = Math.max(0, Math.round(n(e.pessoasACargo)));
       var f2 = culpa ? 1 : Math.min(1, 0.80 + 0.10 * pac);
@@ -117,7 +120,7 @@
     }
     if (seip > 0) {
       MCG.parcela(res, { grupo: 'Incapacidade permanente', regra: 'AT-SEIP', titulo: 'Subsídio por elevada incapacidade permanente (pago uma vez)', valor: seip,
-        formula: tipo === 'IPATH' ? '12 × 1,1 × IAS ' + MCG.eur(iasAc.valor) + ' × ' + MCG.pct(0.70 + 0.30 * (1 - coef(e.coefOutras)), 2) + ' (lei: entre 70% e 100%)' : '12 × 1,1 × IAS ' + MCG.eur(iasAc.valor) + (tipo === 'IPP' ? ' × ' + MCG.pct(cIPP, 2) : ''),
+        formula: tipo === 'IPATH' ? '12 × 1,1 × IAS ' + MCG.eur(iasAc.valor) + ' × ' + '100%' + ' (lei: entre 70% e 100%)' : '12 × 1,1 × IAS ' + MCG.eur(iasAc.valor) + (tipo === 'IPP' ? ' × ' + MCG.pct(cIPP, 2) : ''),
         base: 'Art. 67.º (IAS de ' + iasAc.desde.slice(0, 4) + ', em vigor à data do acidente)' });
     }
 
