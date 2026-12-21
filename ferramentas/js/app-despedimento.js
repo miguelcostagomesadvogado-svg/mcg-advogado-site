@@ -20,7 +20,7 @@
       modalidade: m, admissao: v('admissao'), cessacao: v('cessacao'), avisoDias: v('avisoDias'),
       termoPrevisto: v('termoPrevisto'), contratoTermo: $('contratoTermo').checked && (m === 'ilicito' || m === 'resolucao' || m === 'denuncia'),
       rb: v('rb'), diuturnidades: v('diuturnidades'), outras: v('outras'), horasSemanais: v('horasSemanais'),
-      diasFeriasNaoGozados: v('diasFeriasNaoGozados'), natalRecebido: v('natalRecebido'), horasFormacao: v('horasFormacao'), outrosCreditos: v('outrosCreditos'), subFeriasEmFalta: $('subFeriasEmFalta').checked,
+      diasFeriasNaoGozados: v('diasFeriasNaoGozados'), natalRecebido: v('natalRecebido'), horasFormacao: v('horasFormacao'), outrosCreditos: v('outrosCreditos'), subFeriasPago: $('subFeriasPago').checked,
       recibo: { compensacao: v('r-compensacao'), ferias: v('r-ferias'), subFerias: v('r-subFerias'), propFerias: v('r-propFerias'), propSubFerias: v('r-propSubFerias'), natal: v('r-natal'), formacao: v('r-formacao'), aviso: v('r-aviso') }
     };
   }

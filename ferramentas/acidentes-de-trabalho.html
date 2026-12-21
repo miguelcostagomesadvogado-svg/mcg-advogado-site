@@ -98,9 +98,9 @@
         </div>
         <div class="so-se" data-se="IPP"><div class="grid">
           <div><label for="coefIPP">Grau de incapacidade (%) *<span class="hint">Ex.: 12,5 para 12,5%</span></label><input id="coefIPP" type="number" inputmode="decimal" min="0" max="100" step="0.0001"></div>
-        </div><label class="check"><input type="checkbox" id="bonificacao"> <span>Aplicar o fator 1,5 da Tabela Nacional de Incapacidades (por exemplo, com 50 ou mais anos, ou sem reconversão para o posto de trabalho)</span></label></div>
+        </div><div class="grid"><div><label for="bonificacao">Fator 1,5 da Tabela Nacional de Incapacidades<span class="hint">Por exemplo, com 50 ou mais anos, ou sem reconversão para o posto de trabalho</span></label><select id="bonificacao"><option value="auto">Aplicar se tiver 50 ou mais anos</option><option value="sim">Aplicar sempre</option><option value="nao">Não aplicar</option></select></div></div></div>
         <div class="so-se" data-se="IPATH"><div class="grid">
-          <div><label for="coefOutras">Incapacidade para outras profissões (%)<span class="hint">Grau de IPP fixado para o restante trabalho</span></label><input id="coefOutras" type="number" inputmode="decimal" min="0" max="100" step="0.0001" placeholder="0"></div>
+          <p class="small">A pensão é calculada pelo máximo da escala legal (70% da retribuição), o valor mais favorável ao trabalhador. O tribunal pode fixar uma percentagem menor, conforme a capacidade que resta para outra profissão.</p>
         </div></div>
         <div class="so-se" data-se="IPA"><div class="grid">
           <div><label for="pessoasACargo">Pessoas a cargo</label><input id="pessoasACargo" type="number" min="0" step="1" placeholder="0"></div>

@@ -27,9 +27,14 @@ igual('AT ITA 400 dias', parc(r, /temporária absoluta/), 14000 / 365 * (0.7 * 3
 r = MCG.regras.acidentesTrabalho.calcular({ dataAcidente: '2024-03-01', salarioBase: 1000, tipo: 'IPA', pessoasACargo: 2 });
 igual('AT IPA 2 pessoas a cargo', parc(r, /Pensão anual/), 14000);
 igual('AT subsídio elevada incapacidade IPA (IAS 2024)', parc(r, /elevada incapacidade/), 12 * 1.1 * 509.26);
-// Caso 4: IPATH com 40% para outras profissões → 50% + 20%×0,6 = 62%
-r = MCG.regras.acidentesTrabalho.calcular({ dataAcidente: '2026-02-01', salarioBase: 1000, tipo: 'IPATH', coefOutras: 40 });
-igual('AT IPATH 62%', parc(r, /Pensão anual/), 14000 * 0.62);
+// Caso 4: IPATH → máximo da escala, 70% (na dúvida, a favor do trabalhador)
+r = MCG.regras.acidentesTrabalho.calcular({ dataAcidente: '2026-02-01', salarioBase: 1000, tipo: 'IPATH' });
+igual('AT IPATH 70% (máximo da escala)', parc(r, /Pensão anual/), 14000 * 0.70);
+// Bonificação 1,5 automática a partir dos 50 anos
+r = MCG.regras.acidentesTrabalho.calcular({ dataAcidente: '2026-02-01', dataAlta: '2026-08-01', dataNascimento: '1970-01-01', salarioBase: 1000, tipo: 'IPP', coefIPP: 10 });
+igual('AT bonificação automática aos 56 anos (10% × 1,5)', parc(r, /Pensão anual/), 14000 * 0.7 * 0.15);
+r = MCG.regras.acidentesTrabalho.calcular({ dataAcidente: '2026-02-01', dataAlta: '2026-08-01', dataNascimento: '1970-01-01', salarioBase: 1000, tipo: 'IPP', coefIPP: 10, bonificacao: 'nao' });
+igual('AT bonificação desligada pelo utilizador', parc(r, /Pensão anual/), 14000 * 0.7 * 0.10);
 // Caso 5: IPP 35% → não há remição obrigatória
 r = MCG.regras.acidentesTrabalho.calcular({ dataAcidente: '2026-02-01', dataAlta: '2026-08-01', dataNascimento: '1980-01-01', salarioBase: 1500, tipo: 'IPP', coefIPP: 35 });
 igual('AT IPP 35% sem capital obrigatório', parc(r, /Capital de remição/), 0);
@@ -55,41 +60,47 @@ igual('Idade aniversário mais próximo (49a 4m → 49)', D.idadeAniversarioMais
 /* ---------- Despedimento ---------- */
 const desp = MCG.regras.despedimento;
 // Caso A: contrato de 2024-01-01 a 2025-12-31, 1000 €, extinção → 14 dias × 2 anos = 933,33
-r = desp.calcular({ modalidade: 'extincao', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, avisoDias: 30, diasFeriasNaoGozados: 0, subFeriasEmFalta: false });
+r = desp.calcular({ modalidade: 'extincao', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, avisoDias: 30, diasFeriasNaoGozados: 0, subFeriasPago: true });
 igual('DESP compensação 2 anos a 14 dias', r.kpis[0].valor, 1000 / 30 * 14 * 2);
 // Caso B: contrato de 2015-01-01 a 2025-12-31 → 12 dias até 30/4/2023 + 14 dias depois
-r = desp.calcular({ modalidade: 'coletivo', admissao: '2015-01-01', cessacao: '2025-12-31', rb: 1500, avisoDias: 75, diasFeriasNaoGozados: 0, subFeriasEmFalta: false });
+r = desp.calcular({ modalidade: 'coletivo', admissao: '2015-01-01', cessacao: '2025-12-31', rb: 1500, avisoDias: 75, diasFeriasNaoGozados: 0, subFeriasPago: true });
 const anos12 = D.anosEntre(D.parse('2015-01-01'), D.parse('2023-04-30')), anos14 = D.anosEntre(D.parse('2023-05-01'), D.parse('2025-12-31'));
 igual('DESP 12+14 dias (2015–2025)', r.kpis[0].valor, 1500 / 30 * (12 * anos12 + 14 * anos14));
 // Caso C: contrato antigo de 2005-01-01 a 2025-12-31, 1000 € → 30 dias até 31/10/2012 = 7,83 anos × 1000 = 7833 < 12000; + 20 dias 11 meses; + 12 dias até abr/2023; + 14 dias depois; limite 12 000
-r = desp.calcular({ modalidade: 'extincao', admissao: '2005-01-01', cessacao: '2025-12-31', rb: 1000, diasFeriasNaoGozados: 0, subFeriasEmFalta: false });
+r = desp.calcular({ modalidade: 'extincao', admissao: '2005-01-01', cessacao: '2025-12-31', rb: 1000, diasFeriasNaoGozados: 0, subFeriasPago: true });
 const segC = desp.compensacao(D.parse('2005-01-01'), D.parse('2025-12-31'), 1000, 920, 'sem_termo');
 const esperadoC = Math.min(12000, 1000 * D.anosEntre(D.parse('2005-01-01'), D.parse('2012-10-31')) + 1000 / 30 * 20 * D.anosEntre(D.parse('2012-11-01'), D.parse('2013-09-30')) + 1000 / 30 * 12 * D.anosEntre(D.parse('2013-10-01'), D.parse('2023-04-30')) + 1000 / 30 * 14 * D.anosEntre(D.parse('2023-05-01'), D.parse('2025-12-31')));
 igual('DESP contrato antigo (2005–2025) com limite', r.kpis[0].valor, esperadoC);
 igual('DESP contrato antigo: 4 segmentos', segC.segmentos.length, 4, 0);
 // Caso D: contrato antigo enorme: 1990-01-01 → período até 2012 = 22,8 anos × 1000 ≥ 12 000 → mantém o valor do 1.º período
-r = desp.calcular({ modalidade: 'extincao', admissao: '1990-01-01', cessacao: '2025-12-31', rb: 1000, diasFeriasNaoGozados: 0, subFeriasEmFalta: false });
+r = desp.calcular({ modalidade: 'extincao', admissao: '1990-01-01', cessacao: '2025-12-31', rb: 1000, diasFeriasNaoGozados: 0, subFeriasPago: true });
 igual('DESP 1990: mantém 1.º período acima do limite', r.kpis[0].valor, 1000 * D.anosEntre(D.parse('1990-01-01'), D.parse('2012-10-31')));
 // Caso E: transitório 18 dias — contrato de 2012-01-01 (tinha <3 anos a 1/10/2013): 20 dias até 30/9/2013; 18 dias até 31/12/2014; 12 dias até 30/4/2023; 14 depois
 const segE = desp.segmentos(D.parse('2012-01-01'), D.parse('2025-12-31'), 'sem_termo');
 igual('DESP transitório 2012: 18 dias até 31/12/2014', segE.find(s => s.dias === 18).anos, D.anosEntre(D.parse('2013-10-01'), D.parse('2014-12-31')), 1e-9);
 // Caso F: caducidade termo certo 2024-01-01 a 2025-12-31 → 24 dias × 2 anos
-r = desp.calcular({ modalidade: 'termo_certo', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, diasFeriasNaoGozados: 0, subFeriasEmFalta: false });
+r = desp.calcular({ modalidade: 'termo_certo', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, diasFeriasNaoGozados: 0, subFeriasPago: true });
 igual('DESP termo certo 24 dias × 2 anos', r.kpis[0].valor, 1000 / 30 * 24 * 2);
 // Caso G: ilícito 2 anos e 3 meses → 3 anos (fração conta como ano) × 30 dias = 3000; mínimo 3 meses = 3000
-r = desp.calcular({ modalidade: 'ilicito', admissao: '2023-01-01', cessacao: '2025-03-31', rb: 1200, diasFeriasNaoGozados: 0, subFeriasEmFalta: false });
-igual('DESP ilícito 3 anos × 30 dias (1200 €)', r.kpis[0].valor, 3600);
+r = desp.calcular({ modalidade: 'ilicito', admissao: '2023-01-01', cessacao: '2025-03-31', rb: 1200, diasFeriasNaoGozados: 0, subFeriasPago: true });
+igual('DESP ilícito 3 anos × 45 dias (1200 €)', r.kpis[0].valor, 5400);
+// Termo iniciado antes de 1/5/2023: 24 dias por todo o contrato
+r = desp.calcular({ modalidade: 'termo_certo', admissao: '2021-01-01', cessacao: '2025-12-31', rb: 1000, diasFeriasNaoGozados: 0, subFeriasPago: true });
+igual('DESP termo anterior a 2023: 24 dias × 5 anos', r.kpis[0].valor, 1000 / 30 * 24 * 5);
+// Subsídio de férias vencido presume-se em falta
+r = desp.calcular({ modalidade: 'denuncia', admissao: '2020-01-01', cessacao: '2025-06-30', rb: 1000, diasFeriasNaoGozados: 0 });
+igual('DESP subsídio de férias vencido em falta por defeito', parc(r, /Subsídio de férias vencido/), 1000);
 // Caso H: proporcionais — cessação a 30/6/2025, admissão 2020, 1000 €: férias prop = 1000×181/365, Natal idem
-r = desp.calcular({ modalidade: 'denuncia', admissao: '2020-01-01', cessacao: '2025-06-30', rb: 1000, diasFeriasNaoGozados: 22, subFeriasEmFalta: true });
+r = desp.calcular({ modalidade: 'denuncia', admissao: '2020-01-01', cessacao: '2025-06-30', rb: 1000, diasFeriasNaoGozados: 22, subFeriasPago: false });
 igual('DESP férias proporcionais (181/365)', parc(r, /^Férias proporcionais/), 1000 * 181 / 365);
 igual('DESP Natal proporcional', parc(r, /Natal/), 1000 * 181 / 365);
 igual('DESP férias vencidas 22 dias', parc(r, /vencidas/), 1000);
 igual('DESP subsídio de férias vencido', parc(r, /Subsídio de férias vencido/), 1000);
 // Caso I: limite 20 RMMG e 240 RMMG: salário 25 000 €, 2015-2025, RMMG 920 → base limitada a 18 400
-r = desp.calcular({ modalidade: 'coletivo', admissao: '2015-01-01', cessacao: '2025-12-31', rb: 25000, diasFeriasNaoGozados: 0, subFeriasEmFalta: false });
+r = desp.calcular({ modalidade: 'coletivo', admissao: '2015-01-01', cessacao: '2025-12-31', rb: 25000, diasFeriasNaoGozados: 0, subFeriasPago: true });
 igual('DESP base limitada a 20 RMMG (2025: 870)', r.kpis[0].valor, Math.min(240 * 870, 20 * 870 / 30 * (12 * anos12 + 14 * anos14)));
 // Caso J: conferência do recibo
-r = desp.calcular({ modalidade: 'extincao', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, avisoDias: 30, diasFeriasNaoGozados: 0, subFeriasEmFalta: false, recibo: { compensacao: 500, propFerias: 1000, propSubFerias: 1000, natal: 1000 } });
+r = desp.calcular({ modalidade: 'extincao', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, avisoDias: 30, diasFeriasNaoGozados: 0, subFeriasPago: true, recibo: { compensacao: 500, propFerias: 1000, propSubFerias: 1000, natal: 1000 } });
 igual('DESP conferência: falta 433,33 de compensação', r.conferencia.diferenca, 1000 / 30 * 14 * 2 - 500);
 
 /* ---------- Acidentes de viação ---------- */

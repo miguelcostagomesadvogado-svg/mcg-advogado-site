@@ -99,7 +99,7 @@
   };
 
   /*
-   * e: { modalidade, admissao, cessacao, rb, diuturnidades, outras, horasSemanais, diasFeriasNaoGozados, subFeriasEmFalta,
+   * e: { modalidade, admissao, cessacao, rb, diuturnidades, outras, horasSemanais, diasFeriasNaoGozados, subFeriasPago,
    *      natalRecebido, horasFormacao, avisoDias, outrosCreditos, termoPrevisto, contratoTermo (bool, p/ ilícito/resolução/denúncia),
    *      recibo: { compensacao, ferias, subFerias, propFerias, propSubFerias, natal, formacao, aviso, outros } }
    */
@@ -143,18 +143,23 @@
       } else comp = c.total;
       if (mod === 'termo_certo' || mod === 'termo_incerto') {
         if (adm < MARCOS.mai2023) {
-          var tot24 = Math.min(Math.min(rbd, 20 * rmmg) / 30 * 24 * antig, c.limite);
-          res.alertas.push({ tipo: 'info', texto: 'Contrato iniciado antes de 1/5/2023: a calculadora aplica 24 dias só ao período posterior a essa data. Há quem defenda que os 24 dias se aplicam a todo o contrato, o que daria ' + MCG.eur(tot24) + '. A questão merece análise.' });
+          var tot24 = MCG.r2(Math.min(Math.min(rbd, 20 * rmmg) / 30 * 24 * antig, c.limite));
+          if (tot24 > c.total) {
+            // Na dúvida, a favor do trabalhador (decisão do Dr. Miguel, 21/12/2026): 24 dias por todo o contrato.
+            MCG.parcela(res, { grupo: 'Compensação legal', regra: 'TR-TERMO-24', titulo: 'Acréscimo: 24 dias por ano aplicados a todo o contrato', valor: tot24 - c.total, formula: MCG.eur(Math.min(rbd, 20 * rmmg)) + ' ÷ 30 × 24 dias × ' + MCG.num(antig, 4) + ' anos = ' + MCG.eur(tot24) + ', menos ' + MCG.eur(c.total) + ' dos períodos acima', base: 'Arts. 344.º, n.º 2, e 345.º, n.º 4, CT (red. Lei n.º 13/2023): tese mais favorável ao trabalhador' });
+            comp = tot24;
+            res.alertas.push({ tipo: 'info', texto: 'Contrato iniciado antes de 1/5/2023: a calculadora aplica os 24 dias por ano a todo o contrato, a tese mais favorável ao trabalhador. Há quem entenda que os 24 dias só valem para o período posterior a 1/5/2023, o que daria ' + MCG.eur(c.total) + '. A questão merece análise.' });
+          }
         }
         res.pressupostos.push('Não há compensação se a caducidade resultar de declaração do próprio trabalhador (art. 344.º, n.º 2).');
       }
     } else if (mod === 'ilicito' || mod === 'resolucao') {
       var anosI = mod === 'ilicito' ? Math.max(1, Math.ceil(antig - 1e-9)) : antig;
       var vals = [15, 30, 45].map(function (d) { return Math.max(rbd / 30 * d * anosI, 3 * rbd); });
-      comp = vals[1];
+      comp = vals[2]; // na dúvida, a favor do trabalhador: 45 dias (decisão do Dr. Miguel, 21/12/2026)
       intervalo = { min: vals[0], max: vals[2] };
-      MCG.parcela(res, { grupo: 'Indemnização', regra: mod === 'ilicito' ? 'TR-ILICITO' : 'TR-RESOL', titulo: 'Indemnização (valor médio de 30 dias por ano)', valor: comp,
-        formula: MCG.eur(rbd) + ' ÷ 30 × 30 dias × ' + MCG.num(anosI, mod === 'ilicito' ? 0 : 4) + ' anos' + (mod === 'ilicito' ? ' (ano completo ou fração)' : '') + '; o tribunal fixa entre 15 e 45 dias: ' + MCG.eur(vals[0]) + ' a ' + MCG.eur(vals[2]) + '; mínimo 3 meses = ' + MCG.eur(3 * rbd),
+      MCG.parcela(res, { grupo: 'Indemnização', regra: mod === 'ilicito' ? 'TR-ILICITO' : 'TR-RESOL', titulo: 'Indemnização (45 dias por ano, o máximo da escala legal)', valor: comp,
+        formula: MCG.eur(rbd) + ' ÷ 30 × 45 dias × ' + MCG.num(anosI, mod === 'ilicito' ? 0 : 4) + ' anos' + (mod === 'ilicito' ? ' (ano completo ou fração)' : '') + '; o tribunal fixa entre 15 e 45 dias: ' + MCG.eur(vals[0]) + ' a ' + MCG.eur(vals[2]) + '; mínimo 3 meses = ' + MCG.eur(3 * rbd),
         base: mod === 'ilicito' ? 'Art. 391.º ' + CT : 'Art. 396.º ' + CT });
       var dTermo = D.parse(e.termoPrevisto);
       if (termo && dTermo && dTermo > ces) {
@@ -192,7 +197,9 @@
     var dv = Math.max(0, n(e.diasFeriasNaoGozados));
     if (!admAnterior) dv = 0;
     var fVenc = rm / 22 * dv;
-    var sfVenc = (admAnterior && e.subFeriasEmFalta) ? rm : 0;
+    // Na dúvida, a favor do trabalhador: presume-se em falta, salvo indicação de que foi pago.
+    var subPago = e.subFeriasPago === true || e.subFeriasPago === 'true';
+    var sfVenc = (admAnterior && !subPago) ? rm : 0;
     var fProp = rm * p, sfProp = rm * p;
     // art. 245.º, n.º 3: cessação no ano seguinte ao da admissão ou contrato até 12 meses
     var lim245 = (anoC === adm.getUTCFullYear() + 1) || antig <= 1;
@@ -215,7 +222,7 @@
     var natal = rbd * p - n(e.natalRecebido);
     MCG.parcela(res, { grupo: G, regra: 'TR-NATAL', titulo: 'Subsídio de Natal proporcional', valor: Math.max(0, natal), formula: MCG.eur(rbd) + ' × ' + D.diasInclusivos(iniAno, ces) + '/' + diasAno + ' dias' + (n(e.natalRecebido) ? ' − ' + MCG.eur(n(e.natalRecebido)) + ' já recebidos em duodécimos' : ''), base: 'Art. 263.º, n.º 2, al. b)' });
     res.pressupostos.push('Retribuição de férias e subsídio de férias calculados com a retribuição base, diuturnidades e outras prestações regulares (' + MCG.eur(rm) + '); subsídio de Natal e compensação com a retribuição base e diuturnidades (' + MCG.eur(rbd) + ').');
-    if (admAnterior && !e.subFeriasEmFalta) res.pressupostos.push('Considerou-se que o subsídio de férias vencido em 1/1/' + anoC + ' já foi pago.');
+    if (admAnterior && !subPago) res.pressupostos.push('Considerou-se que o subsídio de férias vencido em 1/1/' + anoC + ' ainda não foi pago. Se já o recebeu, assinale-o no passo 3.');
 
     /* 4. Formação */
     var hf = n(e.horasFormacao), hs = n(e.horasSemanais) || 40, form = 0;

@@ -49,3 +49,12 @@ Os dados do pedido (email, relatório, consentimentos) ficam no Google Drive do 
 - Danos não patrimoniais: não têm valor automático (equidade, art. 496.º CC); o relatório lista os elementos.
 - Conferência da proposta: parcela a parcela ou valor global, com perguntas a fazer antes de responder (arts. 37.º a 40.º DL 291/2007).
 - Regras AV-* validadas pelo Dr. Miguel a 21/12/2026.
+
+## Regra «na dúvida, a favor do trabalhador / sinistrado» (Dr. Miguel, 21/12/2026)
+
+Aplicada às calculadoras da Etapa 1 (aprovado por ele: «tudo aprovado»):
+- Despedimento ilícito e resolução com justa causa: valor principal com 45 dias por ano (intervalo 15 a 45 à vista).
+- Caducidade de contrato a termo iniciado antes de 1/5/2023: 24 dias por todo o contrato; a tese dos 24 dias só desde 1/5/2023 fica no alerta.
+- Subsídio de férias vencido a 1 de janeiro: presume-se em falta, salvo se a pessoa indicar que o recebeu.
+- IPATH: 70% de RA (100% no art. 18.º) e subsídio de elevada incapacidade a 100%.
+- Bonificação 1,5 da TNI: aplicada por defeito a partir dos 50 anos (pode ser desligada).
