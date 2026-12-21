@@ -5,7 +5,7 @@ Ferramentas jurídicas em `/ferramentas/` (HTML estático, sem servidor). Os cá
 ## Estrutura
 - `ferramentas/js/mcg-engine.js` — motor comum: datas, valores em euros, parâmetros com vigência (IAS, RMMG), registo de regras, relatório (com impressão em PDF), contacto por WhatsApp/e-mail e assistente por passos.
 - `ferramentas/js/tabela-remicao.js` — coeficientes da Portaria n.º 11/2000.
-- `ferramentas/js/regras-*.js` — regras de cada área. Cada regra tem id, norma, fórmula, vigência e estado de validação (`validacao: null` = pendente; preencher com `{ por: 'Miguel Costa Gomes', data: 'AAAA-MM-DD' }` depois de revista).
+- `ferramentas/js/regras-*.js` — regras de cada área. Cada regra tem id, norma, fórmula, vigência e estado de validação (`validacao: null` = pendente). Todas validadas pelo Dr. Miguel a 21/12/2026 (constante `VALIDADA`); uma regra nova ou alterada fica com `null` até ele a rever.
 - `ferramentas/js/app-*.js` — ligação de cada página ao formulário.
 - `ferramentas/ferramentas.css` — estilos próprios e folha de impressão do relatório.
 
