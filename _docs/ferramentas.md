@@ -38,3 +38,13 @@ O envio é feito pela conta Google do escritório, sem custos nem subscrições.
 4. Colar esse URL em `urlServico`, em `ferramentas/js/config-envio.js`.
 
 Os dados do pedido (email, relatório, consentimentos) ficam no Google Drive do escritório; a Google atua como subcontratante.
+
+## Etapa 2: acidentes de viação e proposta da seguradora (dez. 2026)
+
+- Página `ferramentas/acidentes-de-viacao.html`, regras em `js/regras-acidentes-viacao.js`, interface em `js/app-acidentes-viacao.js`; código `av` no relatório por email.
+- Método do escritório: valores futuros = custo anual × anos de esperança de vida (INE 2023-2025, interpolação entre a esperança à nascença e aos 65 anos) − 20 % (STJ 13.03.2025, proc. 1388/17.0T8OVR.P1.S1); ajuda de terceira pessoa ao valor/hora da RMMG × 14 ÷ 2080 (TRC 21.10.2014).
+- Dano biológico patrimonial: rendimento anual (mínimo 14 × RMMG) × pontos ÷ 100 × anos de esperança de vida − 20 %.
+- Morte: rendimento × 2/3 × anos de dependência − 20 % + funeral (art. 495.º CC).
+- Danos não patrimoniais: não têm valor automático (equidade, art. 496.º CC); o relatório lista os elementos.
+- Conferência da proposta: parcela a parcela ou valor global, com perguntas a fazer antes de responder (arts. 37.º a 40.º DL 291/2007).
+- Todas as regras AV-* com validação pendente até revisão do Dr. Miguel.
