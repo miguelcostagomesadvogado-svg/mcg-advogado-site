@@ -58,3 +58,17 @@ Aplicada às calculadoras da Etapa 1 (aprovado por ele: «tudo aprovado»):
 - Subsídio de férias vencido a 1 de janeiro: presume-se em falta, salvo se a pessoa indicar que o recebeu.
 - IPATH: 70% de RA (100% no art. 18.º) e subsídio de elevada incapacidade a 100%.
 - Bonificação 1,5 da TNI: aplicada por defeito a partir dos 50 anos (pode ser desligada).
+
+## Seguidores nas redes (decisões do Dr. Miguel, 21/12/2026)
+
+- Opção 1: quadro «Siga a MCG Advogado» logo a seguir ao resultado (Facebook, Instagram e canal do WhatsApp), sem bloquear nada; fora da impressão e do PDF.
+- Opção 3: cada simulador novo é anunciado primeiro nas redes, uma ou duas semanas antes de aparecer no menu do site.
+- Opção 4: código de seguidor dá direito a MAIS UM relatório por dia. O código está nas Propriedades do script do Apps Script (`CODIGO_SEGUIDOR`; se não existir, vale `SIGAMCG`). Para o mudar todos os meses: Apps Script → Configurações do projeto → Propriedades do script → editar `CODIGO_SEGUIDOR` (não precisa de nova versão) e atualizar a publicação fixada do Facebook e do Instagram. No site, `MCG.envio.extraSeguidor` (config-envio.js).
+- Opção 6: link para o Reel de cada simulador em `MCG.envio.reels` (config-envio.js). Só aparece no relatório e no email quando o link estiver preenchido.
+- Opção 7: canal do WhatsApp no quadro do resultado e no email do relatório.
+- O código do Apps Script mudou (código de seguidor, Reel, convite no email): é preciso colar o novo código no editor e criar nova versão da implementação.
+- Opção 8: páginas de espera (relatório do dia já pedido; link expirado ou inválido) convidam a seguir nas redes.
+- Opção 9: «Conhece alguém na mesma situação?» no fim do resultado: WhatsApp e Facebook, só com o link da ferramenta, nunca os valores.
+- Opção 18: depois do pedido, «Obrigado. O relatório vai a caminho» com convite a seguir.
+- Opção 19: `seguimento()` no Apps Script (acionador diário às 10h, criado por `instalar()`): 3 dias depois, só a quem marcou a 3.ª caixa, um email por endereço (coluna «Seguimento» na folha), com pedido de REMOVER para deixar de receber. Depois de colar o código novo é preciso correr `instalar()` uma vez para criar o acionador.
+- Recusadas ou adiadas: 15 e 20 (mais tarde), 17 (grupos de Facebook: não), 10 (anúncios: depois).

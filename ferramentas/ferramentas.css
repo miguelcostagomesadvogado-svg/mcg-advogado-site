@@ -87,6 +87,8 @@
   body::before, .top, .dock, .foot, .hero, .no-print, #contacto-calc, .band-ink, .prose, .faq, .passos-nav, [data-passo]:not(:has(.result)), .calc .actions, .card > h2, .card > .sub, .skip { display: none !important; }
   [data-passo]:has(.result) { display: block !important; }
   .so-impressao { display: block; margin-bottom: 8mm; border-bottom: 1px solid #999; padding-bottom: 4mm; }
+  .so-impressao.rodape-qr { display: flex; gap: 4mm; align-items: center; margin: 8mm 0 0; border-bottom: 0; border-top: 1px solid #999; padding: 4mm 0 0; break-inside: avoid; }
+  .rodape-qr p { margin: 0; font-size: 9pt; text-align: left; }
   .band { padding: 0 !important; }
   .calc .card { border: 0; padding: 0; background: #fff; }
   .calc .result, .calc .result.on { display: block !important; }

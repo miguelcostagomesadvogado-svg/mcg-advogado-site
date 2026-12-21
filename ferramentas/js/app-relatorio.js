@@ -7,7 +7,7 @@
   var m = /[#&]r=([A-Za-z0-9_-]+)/.exec(location.hash), p = m && MCG.pedido.descodificar(m[1]);
   function falha(t, contactar) {
     $('rel-aviso').hidden = true;
-    $('resultado').innerHTML = '<div class="alert">' + t + '</div>' + (contactar ? '' : '<div class="actions"><a class="btn btn-navy" href="./">Ver as ferramentas</a></div>');
+    $('resultado').innerHTML = '<div class="alert">' + t + '</div>' + (contactar ? '' : '<div class="actions"><a class="btn btn-navy" href="./">Ver as ferramentas</a></div>') + MCG.htmlSigaRedes();
     if (contactar) {
       $('contacto-calc').querySelector('.sub').textContent = 'Se pretender que a sua situação seja analisada, fale connosco por WhatsApp ou por email. Respondemos em 24 horas úteis, sem compromisso.';
       var t2 = 'Olá Dr. Miguel, gostaria de uma análise sem compromisso da minha situação.';
@@ -26,6 +26,12 @@
   $('rel-aviso').innerHTML = AVISO[p.f];
   $('rel-impressao').textContent = 'Relatório pessoal de ' + p.e + ' · pedido em ' + dataPedido;
   MCG.renderRelatorio($('resultado'), res, { extra: res.conferencia ? res.conferencia.html : '', marca: { email: p.e, data: dataPedido } });
+  var reel = MCG.envio.reels && MCG.envio.reels[p.f];
+  if (reel) {
+    var bx = document.createElement('div'); bx.className = 'siga-redes no-print';
+    bx.innerHTML = '<p class="siga-t">Como ler este cálculo</p><p>Explicamos este simulador, passo a passo, num vídeo curto no nosso Instagram.</p><div class="actions"><a class="btn btn-navy" href="' + MCG.esc(reel) + '" target="_blank" rel="noopener">Ver o vídeo no Instagram</a></div>';
+    $('resultado').insertBefore(bx, $('resultado').firstChild.nextSibling);
+  }
   var texto = 'Olá Dr. Miguel, gostaria de uma análise sem compromisso.\n\n' + MCG.resumoTexto(res);
   $('rel-wa').href = 'https://wa.me/351960225890?text=' + encodeURIComponent(texto);
   $('rel-mail').href = 'mailto:miguelcostagomes-11209P@adv.oa.pt?subject=' + encodeURIComponent(fer.nome + ' — pedido de análise') + '&body=' + encodeURIComponent(texto);

@@ -142,6 +142,11 @@ igual('AV DNP morte: vida + sofrimento + cônjuge + 2 filhos (pais excluídos)',
 r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '2004-01-01', progenitores: 2 });
 igual('AV DNP morte sem cônjuge nem filhos: vida + 2 pais', r.dnpMaxTotal, 110000 + 100000);
 
+// Aviso de atualização anual: só com os valores do ano carregados e só de janeiro a março
+ok0('Valores do ano: 2026 carregado, mostrado em fevereiro de 2026', MCG.valoresDoAno(D.parse('2026-02-10')).rmmg === 920);
+ok0('Valores do ano: não mostra em dezembro', MCG.valoresDoAno(D.parse('2026-12-21')) === null);
+ok0('Valores do ano: 2027 ainda não publicado, não mostra em janeiro de 2027', MCG.valoresDoAno(D.parse('2027-01-05')) === null);
+
 /* ---------- Relatório por email: link e limites ---------- */
 function ok(nome, cond) { n++; if (!cond) { falhas++; console.log('FALHA  ' + nome); } else console.log('ok     ' + nome); }
 const P = MCG.pedido, CFG = MCG.envio;
@@ -158,6 +163,12 @@ let t0 = Date.parse('2026-12-21T09:00:00Z'), e = null, rr;
 for (let i = 0; i < CFG.limiteDiario; i++) { rr = P.podePedir(e, 'a@b.pt', t0 + i * 60000, CFG); ok('Limite: pedido ' + (i + 1) + ' aceite', rr.ok); e = rr.estado; }
 ok('Limite: pedido acima do limite diário recusado', !P.podePedir(e, 'outro@b.pt', t0 + 300000, CFG).ok);
 ok('Limite: pedido com menos de 30 s recusado', !P.podePedir(P.podePedir(null, 'a@b.pt', t0, CFG).estado, 'a@b.pt', t0 + 5000, CFG).ok);
+// Código de seguidor: mais um relatório por dia
+{ let s1 = P.podePedir(null, 'c@d.pt', t0, CFG, '').estado;
+  ok('Seguidor: sem código, o segundo pedido é recusado e explica o código', !P.podePedir(s1, 'c@d.pt', t0 + 60000, CFG, '').ok && /código de seguidor/.test(P.podePedir(s1, 'c@d.pt', t0 + 60000, CFG, '').motivo));
+  let r2 = P.podePedir(s1, 'c@d.pt', t0 + 60000, CFG, 'SIGAMCG');
+  ok('Seguidor: com código, o segundo pedido é aceite', r2.ok);
+  ok('Seguidor: o terceiro pedido é recusado mesmo com código', !P.podePedir(r2.estado, 'c@d.pt', t0 + 120000, CFG, 'SIGAMCG').ok); }
 ok('Limite: no dia seguinte volta a aceitar', P.podePedir(e, 'a@b.pt', t0 + 86400000, CFG).ok);
 
 console.log('\n' + (n - falhas) + '/' + n + ' testes passaram.');

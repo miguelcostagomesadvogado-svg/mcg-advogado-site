@@ -44,6 +44,7 @@
     var res = MCG.novoResultado('Calculadora de acidentes de trabalho');
     res.versaoRegras = '2026.12';
     res.titulo = 'Estimativa das prestações do acidente de trabalho';
+    res.nomeCurto = 'acidentes de trabalho';
     var dAc = D.parse(e.dataAcidente);
     if (!dAc) return { erro: 'Indique a data do acidente.' };
     if (dAc < D.parse(INICIO)) return { erro: 'Para acidentes anteriores a 1 de janeiro de 2010 aplica-se a Lei n.º 100/97, que esta calculadora não trata. Peça uma análise do seu caso.' };
