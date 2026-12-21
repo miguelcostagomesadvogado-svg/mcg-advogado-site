@@ -180,8 +180,9 @@
       h.push('</tbody></table></div></details>');
     }
     if (res.limitacoes.length) { h.push('<div class="rel-lim"><b>Limitações desta simulação</b><ul>'); res.limitacoes.forEach(function (x) { h.push('<li>' + esc(x) + '</li>'); }); h.push('</ul></div>'); }
+    h.push('<div class="aviso-legal"><b>Importante:</b> esta ferramenta dá uma estimativa e não dispensa a análise do caso concreto por um advogado.</div>');
     h.push('<p class="note just">Simulação indicativa, gerada no seu navegador. Não constitui parecer jurídico nem promessa de resultado. Os dados introduzidos não são enviados nem guardados pelo site. Miguel Costa Gomes, advogado, C.P. 11209P.</p>');
-    h.push('<div class="actions no-print"><button type="button" class="btn btn-navy" data-mcg-imprimir>Guardar relatório em PDF</button><a class="btn btn-line" href="#contacto-calc">Pedir análise do meu caso</a></div>');
+    h.push('<div class="actions no-print"><button type="button" class="btn btn-navy" data-mcg-imprimir>Guardar relatório em PDF</button><a class="btn btn-line" href="#contacto-calc">Pedir análise sem compromisso</a></div>');
     el.innerHTML = h.join('');
     var b = el.querySelector('[data-mcg-imprimir]');
     if (b) b.addEventListener('click', function () { root.print(); });

@@ -59,6 +59,8 @@
 .calc .alert-info { border-left: 4px solid var(--brass); }
 .calc .result.on { display: block; }
 
+.aviso-legal { background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: var(--r); padding: .7rem .9rem; font-size: .92rem; }
+
 /* conteúdo editorial */
 .prose { display: grid; gap: .9rem; }
 .prose h2 { font-size: 1.6rem; margin-top: .8rem; }
