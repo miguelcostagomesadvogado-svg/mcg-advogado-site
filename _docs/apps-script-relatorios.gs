@@ -134,8 +134,14 @@ function paginaPdf(p) {
   return '<html><head><meta charset="utf-8"><style>' + css + '</style></head><body>' +
     '<p><b>MCG Advogado</b> · Miguel Costa Gomes, advogado, C.P. 11209P · cópia do escritório</p>' +
     '<p>Pedido de ' + esc(p.email) + ' em ' + esc(p.data) + ' · comunicações: ' + (p.consentimentoComunicacoes ? 'Sim' : 'Não') + '</p>' +
-    String(p.relatorioHtml || '').replace(/<script[\s\S]*?<\/script>/gi, '') + '</body></html>';
+    String(p.relatorioHtml || '').replace(/<script[\s\S]*?<\/script>/gi, '') +
+    '<table style="margin-top:14px;border-top:1px solid #999"><tr><td style="width:80px;border:0"><img src="' + QR_INSTAGRAM + '" width="72" height="72" alt="QR Instagram"></td>' +
+    '<td style="border:0;font-size:9pt;text-align:left"><b>Acompanhe as atualizações da lei e os novos simuladores</b><br>Instagram: instagram.com/mcg.advogado · Facebook: MCG Advogado · mcgadvogado.pt/ferramentas</td></tr></table>' +
+    '</body></html>';
 }
+
+// Código QR para o Instagram da MCG (instagram.com/mcg.advogado), embutido para o PDF não depender de imagens externas.
+var QR_INSTAGRAM = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEICAIAAAAslP2oAAAE9UlEQVR4nO3dwW1sJwBA0Tj6LaSCtJHy00YqSBGTTTaRLgsiEPB9ztqe92bGV0gPA1+fz+cX4L9+PX0DcCNhQBAGBGFAEAYEYUAQBgRhQBAGBGFAEAYEYUAQBgRhQBAGhB+zv/Db73/suI/l/v7rzyWvM/t+V113ZHQ/o+uu+r52v/5us9+LEQOCMCAIA4IwIAgDgjAgCAPC9DzGyO7n9yO7n6PPvq9T8wy3zbe8/vdgxIAgDAjCgCAMCMKAIAwIwoCwbB5jZPd6gFm3zXvMzm+8vs7ktr+HESMGBGFAEAYEYUAQBgRhQBAGhO3zGK84tR/U7tdfNa/y3RgxIAgDgjAgCAOCMCAIA4IwIJjH+Ndt506MzF73lfMrbmPEgCAMCMKAIAwIwoAgDAjCgLB9HuO7/X//7LzHbftc7d7P6pW/ByMGBGFAEAYEYUAQBgRhQBAGhGXzGK//3/+qcype//lVXv97MGJAEAYEYUAQBgRhQBAGBGFAmJ7HeOX/6Vd5/XyJ3fdz2/tdxYgBQRgQhAFBGBCEAUEYEIQB4evz+Uz9wqlzJGater6+aj3Dbesudr+v3XbPnxgxIAgDgjAgCAOCMCAIA4IwIEzPY4ycet4/65V5idnrvu6279eIAUEYEIQBQRgQhAFBGBCEAWHZeoyR285hOLUP0m3neY+sus/X95syYkAQBgRhQBAGBGFAEAYEYUA4th7j1PnTI7etr3jlcxt5ZV+sESMGBGFAEAYEYUAQBgRhQBAGhO3rMU5ZdV7HbfMDI6+/r9vu34gBQRgQhAFBGBCEAUEYEIQBYdl6jFm7n1uvev3dr/Ozno9xah2F8zFgI2FAEAYEYUAQBgRhQBAGhO3zGK88t1513d1u22/qtvmiVYwYEIQBQRgQhAFBGBCEAUEYEH7M/sKp59arXn/3PMBt52msep1V39dtn8OIEQOCMCAIA4IwIAgDgjAgCAPC9nO+R3avx1jltvUMs37WeRLrMeAAYUAQBgRhQBAGBGFAEAaE7ed837YeY/Z1Zp3aR2u3277H3etejBgQhAFBGBCEAUEYEIQBQRgQpveVGjl1Tvap5/rf7dyPU/MJs+wrBRsJA4IwIAgDgjAgCAOCMCAsm8c4Zfc6gd1m73P3vk8jqz7n2fs/NU9ixIAgDAjCgCAMCMKAIAwIwoCwbF+pV86ROHXOw+vX3e3UvlUjRgwIwoAgDAjCgCAMCMKAIAwIy875fsVt53usuu5t50uM3DZPMmLEgCAMCMKAIAwIwoAgDAjCgLD9nO9TXlkf8ord8ySr7mcVIwYEYUAQBgRhQBAGBGFAEAaE7ed877bqfIZTXl8Xsep+bjsf3YgBQRgQhAFBGBCEAUEYEIQBYfs537c9L1913dv2p9p9fvap+Z9V72uWEQOCMCAIA4IwIAgDgjAgCAPC9nmMV5xaV3Dq/O9V9zOy+z53vy8jBgRhQBAGBGFAEAYEYUAQBgTzGP/TqfmHU/tQjdy2r5f1GLCRMCAIA4IwIAgDgjAgCAPC9nmMU/tBjeze32nVdW87N2PV/lS3nRc+YsSAIAwIwoAgDAjCgCAMCMKA8PX5fKZ+4bZzskdue75+27qIkVfmGXZ/nkYMCMKAIAwIwoAgDAjCgCAMCNPzGPAdGDEgCAOCMCAIA4IwIAgDgjAgCAOCMCAIA4IwIAgDgjAgCAOCMCD8AzHeQP/aYnHQAAAAAElFTkSuQmCC';
 
 function obterPasta() {
   var props = PropertiesService.getScriptProperties(), id = props.getProperty('PASTA');

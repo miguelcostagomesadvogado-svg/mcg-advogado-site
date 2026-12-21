@@ -142,6 +142,11 @@ igual('AV DNP morte: vida + sofrimento + cônjuge + 2 filhos (pais excluídos)',
 r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '2004-01-01', progenitores: 2 });
 igual('AV DNP morte sem cônjuge nem filhos: vida + 2 pais', r.dnpMaxTotal, 110000 + 100000);
 
+// Aviso de atualização anual: só com os valores do ano carregados e só de janeiro a março
+ok0('Valores do ano: 2026 carregado, mostrado em fevereiro de 2026', MCG.valoresDoAno(D.parse('2026-02-10')).rmmg === 920);
+ok0('Valores do ano: não mostra em dezembro', MCG.valoresDoAno(D.parse('2026-12-21')) === null);
+ok0('Valores do ano: 2027 ainda não publicado, não mostra em janeiro de 2027', MCG.valoresDoAno(D.parse('2027-01-05')) === null);
+
 /* ---------- Relatório por email: link e limites ---------- */
 function ok(nome, cond) { n++; if (!cond) { falhas++; console.log('FALHA  ' + nome); } else console.log('ok     ' + nome); }
 const P = MCG.pedido, CFG = MCG.envio;

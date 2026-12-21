@@ -143,8 +143,20 @@
   MCG.esc = esc;
 
   /* Convite a seguir a MCG nas redes, logo a seguir ao resultado (não bloqueia nada) */
+  /* Aviso de atualização anual: só aparece de janeiro a março e só se os valores do ano já estiverem carregados
+     nas tabelas oficiais acima (RMMG e IAS). Enquanto não forem publicados, nada é anunciado. */
+  MCG.valoresDoAno = function (hojeD) {
+    var d = hojeD || data.hoje(), ano = d.getUTCFullYear();
+    if (d.getUTCMonth() > 2) return null;
+    var r = RMMG[RMMG.length - 1], i = IAS[IAS.length - 1];
+    if (data.parse(r[0]).getUTCFullYear() !== ano || data.parse(i[0]).getUTCFullYear() !== ano) return null;
+    return { ano: ano, rmmg: r[1], ias: i[1] };
+  };
   MCG.htmlSigaRedes = function () {
-    return '<div class="siga-redes no-print"><p class="siga-t">Siga a MCG Advogado</p><p>Os simuladores novos e a informação jurídica útil saem primeiro no Facebook e no Instagram. Siga-nos para ser dos primeiros a usar e para acompanhar os seus direitos.</p>' +
+    var v = MCG.valoresDoAno();
+    return '<div class="siga-redes no-print">' + (v
+      ? '<p class="siga-t">Os valores de ' + v.ano + ' já estão no simulador</p><p>Salário mínimo de ' + MCG.eur(v.rmmg) + ' e indexante dos apoios sociais de ' + MCG.eur(v.ias) + '. Siga a MCG Advogado no Facebook e no Instagram para saber das próximas atualizações da lei e dos simuladores novos.</p>'
+      : '<p class="siga-t">Siga a MCG Advogado</p><p>Os simuladores novos e a informação jurídica útil saem primeiro no Facebook e no Instagram. Siga-nos para ser dos primeiros a usar e para acompanhar os seus direitos.</p>') +
       '<div class="actions"><a class="btn btn-navy" href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank" rel="noopener">Seguir no Facebook</a><a class="btn btn-navy" href="https://www.instagram.com/mcg.advogado/" target="_blank" rel="noopener">Seguir no Instagram</a></div>' +
       '<p class="small">Não usa redes sociais? Receba os novos simuladores no <a href="https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743" target="_blank" rel="noopener">canal da MCG Advogado no WhatsApp</a>.</p></div>';
   };
