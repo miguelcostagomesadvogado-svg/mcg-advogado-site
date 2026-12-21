@@ -53,14 +53,14 @@
     /* Caixa "Receber o relatório completo por email", mostrada por baixo do resumo */
     formulario: function (el, cfg) {
       // cfg: { f: 'at'|'desp', entradas: function(), resultado: function() }
-      var esc = MCG.esc, envio = MCG.envio, demo = !(envio.emailjs.publicKey && envio.emailjs.serviceId && envio.emailjs.templateId);
+      var esc = MCG.esc, envio = MCG.envio, demo = !envio.urlServico;
       el.innerHTML =
         '<div class="pedido-rel no-print">' +
         '<h3>Receber o relatório completo por email</h3>' +
         '<p class="small">Gratuito. Inclui cada parcela com a fórmula e o artigo da lei aplicável, os pressupostos usados e o relatório em PDF. Enviamos um link para o seu email: o relatório abre a partir desse link.</p>' +
         '<div><label for="pr-email">O seu email *</label><input id="pr-email" type="email" autocomplete="email" inputmode="email" placeholder="nome@exemplo.pt"></div>' +
         '<div class="pr-armadilha" aria-hidden="true"><label for="pr-site">Não preencher</label><input id="pr-site" tabindex="-1" autocomplete="off"></div>' +
-        '<label class="check"><input type="checkbox" id="pr-c1"> <span class="just">Peço o envio do relatório para este email e autorizo Miguel Costa Gomes, Advogado, a guardar o email e o resumo do cálculo para responder a este pedido, nos termos da <a href="../informacao-legal.html#privacidade" target="_blank">política de privacidade</a>. *</span></label>' +
+        '<label class="check"><input type="checkbox" id="pr-c1"> <span class="just">Peço o envio do relatório para este email e autorizo Miguel Costa Gomes, Advogado, a guardar o email e o relatório do cálculo para responder a este pedido, nos termos da <a href="../informacao-legal.html#privacidade" target="_blank">política de privacidade</a>. *</span></label>' +
         '<label class="check"><input type="checkbox" id="pr-c2"> <span class="just">Declaro que uso a ferramenta para a minha situação pessoal, e não no exercício de uma profissão, e aceito as <a href="condicoes-de-utilizacao.html" target="_blank">condições de utilização</a>. *</span></label>' +
         '<label class="check"><input type="checkbox" id="pr-c3"> <span class="just">Aceito receber, ocasionalmente, informação jurídica útil da MCG Advogado por email. É opcional e posso retirar este consentimento a qualquer momento.</span></label>' +
         '<div class="err" id="pr-err"></div>' +
@@ -85,10 +85,13 @@
         var res = cfg.resultado(), agora = new Date();
         var cod = pedido.codificar({ f: cfg.f, e: email, t: agora.toISOString(), d: cfg.entradas() });
         var link = new URL('relatorio.html#r=' + cod, root.location.href).href;
+        var completo = document.createElement('div');
+        MCG.renderRelatorio(completo, res, { extra: res.conferencia ? res.conferencia.html : '', marca: { email: email, data: MCG.data.pt(MCG.data.hoje()) } });
         var params = {
-          email: email, ferramenta: pedido.FERRAMENTAS[cfg.f].nome, link: link,
-          resumo: MCG.resumoTexto(res), data: MCG.data.pt(MCG.data.hoje()),
-          consentimento_envio: 'Sim', consentimento_comunicacoes: $('pr-c3').checked ? 'Sim' : 'Não', uso_pessoal: 'Sim'
+          email: email, f: cfg.f, ferramenta: pedido.FERRAMENTAS[cfg.f].nome, link: link,
+          resumo: MCG.resumoTexto(res), data: MCG.data.pt(MCG.data.hoje()), validadeDias: envio.validadeDias,
+          consentimentoEnvio: true, usoPessoal: true, consentimentoComunicacoes: $('pr-c3').checked,
+          relatorioHtml: completo.innerHTML
         };
         var btn = $('pr-enviar'); btn.disabled = true; btn.textContent = 'A enviar…';
         function guardar() { try { root.localStorage.setItem(CHAVE, JSON.stringify(lim.estado)); } catch (x) {} }
@@ -100,16 +103,18 @@
             : '<b>Enviámos o relatório para ' + esc(email) + '.</b> Abra o email e carregue em «Ver o relatório completo». Se não o encontrar, veja a pasta de spam ou de promoções.';
         }
         if (demo) return sucesso();
-        fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ service_id: envio.emailjs.serviceId, template_id: envio.emailjs.templateId, user_id: envio.emailjs.publicKey, template_params: params })
-        }).then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          sucesso();
-        }).catch(function () {
-          btn.disabled = false; btn.textContent = 'Enviar o relatório para o meu email';
-          erro('Não foi possível enviar agora. Tente de novo dentro de alguns minutos ou peça uma análise sem compromisso.');
-        });
+        // text/plain evita o pedido prévio de CORS; o Apps Script responde em JSON
+        fetch(envio.urlServico, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(params) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.ok) return sucesso();
+            btn.disabled = false; btn.textContent = 'Enviar o relatório para o meu email';
+            erro((j && j.motivo) || 'Não foi possível enviar agora. Tente de novo mais tarde ou peça uma análise sem compromisso.');
+          })
+          .catch(function () {
+            btn.disabled = false; btn.textContent = 'Enviar o relatório para o meu email';
+            erro('Não foi possível enviar agora. Tente de novo dentro de alguns minutos ou peça uma análise sem compromisso.');
+          });
       });
     }
   };

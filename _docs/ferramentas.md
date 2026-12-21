@@ -24,24 +24,17 @@ Decisão do Dr. Miguel: os cálculos continuam no navegador (sem servidor). Para
 
 - **Resumo livre, relatório completo por email.** Na calculadora aparecem só os totais. O relatório completo (parcelas, fórmulas, artigos, pressupostos, PDF) abre em `ferramentas/relatorio.html#r=…`, por um link que só chega ao email indicado. Os dados vão no fragmento `#`, que o navegador não envia a servidor nenhum; o cálculo é refeito no navegador (`js/app-relatorio.js`).
 - **Consentimentos separados** (`js/mcg-relatorio.js`): envio do relatório (obrigatório), uso pessoal + condições de utilização (obrigatório), comunicações informativas (opcional, desmarcado).
-- **Limites** (decisão do Dr. Miguel): 1 relatório por dia por navegador e por email, 30 s entre pedidos, campo-armadilha para robôs, link válido 7 dias; depois disso a página do relatório encaminha para o contacto com o escritório. Não pôr no email frases a pedir para guardar o PDF: se a pessoa o perder, deve contactar o escritório (`js/config-envio.js`). São barreiras do lado do navegador: dissuadem, não impedem quem saiba programar. Complementar com os limites do EmailJS (abaixo).
+- **Limites** (decisão do Dr. Miguel): 1 relatório por dia por navegador e por email, 30 s entre pedidos, campo-armadilha para robôs, link válido 7 dias; depois disso a página do relatório encaminha para o contacto com o escritório. Não pôr no email frases a pedir para guardar o PDF: se a pessoa o perder, deve contactar o escritório (`js/config-envio.js`). No navegador são barreiras que dissuadem; o limite de 1 por dia por email é também verificado no Apps Script (abaixo).
 - **Marca de água** no ecrã e em todas as páginas do PDF: «MCG Advogado · estimativa para uso pessoal · email · data do pedido».
 - **Condições de utilização**: `ferramentas/condicoes-de-utilizacao.html`. Política de privacidade: parágrafo «Ferramentas jurídicas e relatório por email» em `informacao-legal.html`.
 
-### Ligar o envio (EmailJS)
+### Ligar o envio (Google Apps Script, gratuito)
 
-Enquanto `js/config-envio.js` tiver os campos vazios, funciona em modo de demonstração (não envia; mostra o link).
+O envio é feito pela conta Google do escritório, sem custos nem subscrições. O código está em `_docs/apps-script-relatorios.gs`. Em cada pedido: verifica o limite (1 por dia por email, controlado na folha de cálculo, ou seja, do lado do servidor), guarda o relatório completo em PDF no Google Drive (pasta «MCG Ferramentas — relatórios»), regista o pedido numa folha de cálculo com os consentimentos, envia o email à pessoa (com o link, válido 7 dias; se o perder ou expirar, deve contactar o escritório) e envia ao escritório um aviso com o PDF em anexo. Quota de emails de uma conta Gmail gratuita: cerca de 100 destinatários por dia (2 por pedido); o script tem um teto de 40 pedidos por dia.
 
-1. Criar conta em emailjs.com e ligar a caixa de email do escritório (Email Services → Add service). Copiar o *Service ID*.
-2. Email Templates → Create. Campos: **To** `{{email}}`; **Bcc** o email do escritório (fica com cópia de cada pedido = registo do contacto); **Reply-To** o email do escritório; **Subject** `O seu relatório: {{ferramenta}}`. Corpo sugerido:
+1. Em script.google.com, com a conta Google do escritório: Novo projeto, colar o conteúdo de `_docs/apps-script-relatorios.gs`, guardar.
+2. Escolher a função `instalar` e carregar em Executar. Autorizar (Gmail, Drive, Folhas de cálculo). Cria a pasta e a folha de cálculo.
+3. Implementar → Nova implementação → tipo «Aplicação Web». Executar como: «Eu». Quem tem acesso: «Qualquer pessoa». Implementar e copiar o URL que termina em `/exec`.
+4. Colar esse URL em `urlServico`, em `ferramentas/js/config-envio.js`.
 
-   > Olá,
-   > Obrigado por usar as ferramentas da MCG Advogado. O relatório completo da sua simulação está aqui: {{link}} (válido durante 7 dias). Depois disso, ou se perder este email, contacte o escritório.
-   > Resumo: {{resumo}}
-   > Este resultado serve apenas para uma primeira avaliação e não deve ser apresentado como o valor final a reclamar. É sempre preferível que o contacto com a outra parte seja feito por advogado. Se quiser, responda a este email para pedir uma análise sem compromisso.
-   > Miguel Costa Gomes, advogado, C.P. 11209P
-   > (Pedido em {{data}} · comunicações informativas: {{consentimento_comunicacoes}})
-
-   Copiar o *Template ID*.
-3. Account → *Public Key*. Em Account → Security: restringir aos domínios `mcgadvogado.pt`, ativar o limite de pedidos e, se possível, desativar o histórico de conteúdos.
-4. Pôr os três valores em `js/config-envio.js`.
+Os dados do pedido (email, relatório, consentimentos) ficam no Google Drive do escritório; a Google atua como subcontratante.
