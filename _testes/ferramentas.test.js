@@ -115,7 +115,7 @@ ok0('AV conferência: alerta de proposta abaixo da estimativa', /abaixo da estim
 ok0('AV conferência: perguntas incluem danos não patrimoniais', /não atribui valor aos danos não patrimoniais/.test(r.conferencia.html));
 // Caso AV5: morte — alimentos 1000×14×2/3×20×0,8 + funeral; proposta global sem discriminação
 r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '1980-01-01', rendimento: 1000, anosDependencia: 20, funeral: 3000, proposta: { global: 50000 } });
-igual('AV morte: perda de alimentos', parc(r, /alimentos/), 14000 * 2 / 3 * 20 * 0.8);
+igual('AV morte: perda de alimentos (sem dedução de 1/3)', parc(r, /alimentos/), 14000 * 20 * 0.8);
 ok0('AV morte: proposta global pede discriminação', /discriminação/.test(r.conferencia.html));
 // Erros e prescrição
 ok0('AV recusa sem data de nascimento', !!av.calcular({ dataAcidente: '2026-01-01' }).erro);
@@ -123,9 +123,9 @@ ok0('AV alerta de prescrição passada', /prescrição/.test(av.calcular({ dataA
 
 // DNP: máximos da jurisprudência
 r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', dataConsolidacao: '2026-01-15', pontosDFP: 8 });
-igual('AV DNP máximo, 6 a 15 pontos (TRE 3210/23.9)', r.dnpMaxTotal, 80000);
+igual('AV DNP referência, 6 a 15 pontos (TRE 3210/23.9)', r.dnpMaxTotal, 80000);
 r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', pontosDFP: 31 });
-igual('AV DNP máximo, 16 a 40 pontos (TRP 1662/19.0)', r.dnpMaxTotal, 150000);
+igual('AV DNP referência, 16 a 40 pontos (TRP 1662/19.0)', r.dnpMaxTotal, 150000);
 r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '1980-01-01', conjuge: true, filhos: 2, progenitores: 2, sofrimento: true });
 igual('AV DNP morte: vida + sofrimento + cônjuge + 2 filhos (pais excluídos)', r.dnpMaxTotal, 110000 + 20000 + 50000 + 100000);
 r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '2004-01-01', progenitores: 2 });

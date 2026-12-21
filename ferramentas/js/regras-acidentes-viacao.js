@@ -22,12 +22,12 @@
     { id: 'AV-DED', titulo: 'Dedução pelo recebimento antecipado do capital', norma: 'STJ 13.03.2025, proc. 1388/17.0T8OVR.P1.S1', formula: '20 % sobre os valores futuros (o dobro da taxa mínima, na ordem dos 10 %)', vigenciaInicio: '2025-03-13', validacao: PENDENTE },
     { id: 'AV-ESPV', titulo: 'Anos de esperança de vida', norma: 'INE, Tábuas de Mortalidade 2023-2025 (publicadas em outubro de 2026)', formula: 'Esperança de vida à nascença (H 79,22; M 84,26) e aos 65 anos (H 18,49; M 21,55), com interpolação linear entre as duas idades', vigenciaInicio: '2026-10-30', validacao: PENDENTE },
     { id: 'AV-DNP', titulo: 'Danos não patrimoniais', norma: 'arts. 494.º e 496.º, ' + CC, formula: 'Fixados por equidade: dores (quantum doloris), dano estético, internamento, repercussão nas atividades de lazer e na vida sexual, sofrimento psíquico', vigenciaInicio: '1967-06-01', validacao: PENDENTE },
-    { id: 'AV-DNP-MAX', titulo: 'Danos não patrimoniais: valor máximo encontrado na jurisprudência (2021-2026)', norma: 'Acórdãos do STJ e das Relações publicados no DGSI, conferidos no texto integral', formula: 'Valor máximo fixado em acórdão para o escalão de gravidade; não é a estimativa do caso concreto', vigenciaInicio: '2026-12-21', validacao: PENDENTE },
-    { id: 'AV-MORTE', titulo: 'Morte: perda de alimentos e despesas de funeral', norma: 'art. 495.º, n.os 1 e 3, ' + CC, formula: 'Rendimento anual da vítima × (1 − 1/3 que gastaria consigo) × anos de dependência × (1 − 20 %) + funeral', vigenciaInicio: '1967-06-01', validacao: PENDENTE },
+    { id: 'AV-DNP-MAX', titulo: 'Danos não patrimoniais: valor de referência mais alto encontrado na jurisprudência (2021-2026)', norma: 'Acórdãos do STJ e das Relações publicados no DGSI, conferidos no texto integral', formula: 'Valor mais alto fixado em acórdão para o escalão de gravidade; é uma referência e não um limite', vigenciaInicio: '2026-12-21', validacao: PENDENTE },
+    { id: 'AV-MORTE', titulo: 'Morte: perda de alimentos e despesas de funeral', norma: 'art. 495.º, n.os 1 e 3, ' + CC, formula: 'Rendimento anual da vítima × anos de dependência × (1 − 20 %) + funeral (sem dedução da parte que a vítima gastaria consigo)', vigenciaInicio: '1967-06-01', validacao: PENDENTE },
     { id: 'AV-PROP', titulo: 'Proposta razoável da seguradora', norma: 'arts. 37.º, 38.º, 39.º e 40.º, DL n.º 291/2007', formula: 'Proposta que não gere um desequilíbrio significativo em desfavor do lesado; sem ela, juros no dobro da taxa legal', vigenciaInicio: '2007-10-20', validacao: PENDENTE }
   ]);
 
-  /* Valores máximos de danos não patrimoniais fixados em acórdãos (2021-2026), conferidos no texto integral (pesquisa de 21/12/2026) */
+  /* Valores de referência (os mais altos encontrados, não limites) de danos não patrimoniais fixados em acórdãos (2021-2026), conferidos no texto integral (pesquisa de 21/12/2026) */
   var DNP_MAX = {
     ligeiro: { ate: 5, valor: 27500, rotulo: 'défice funcional até 5 pontos', acordao: 'TRG 28.05.2026, proc. 6850/21.7T8GMR.G1 (5 pontos, quantum doloris 5/7)' },
     moderado: { ate: 15, valor: 80000, rotulo: 'défice funcional de 6 a 15 pontos', acordao: 'TRE 21.05.2026, proc. 3210/23.9T8FAR.E1 (29 anos, 8 pontos, quantum doloris 6/7, perdeu a profissão)' },
@@ -99,10 +99,10 @@
       var rendV = anual;
       var G0 = 'Danos patrimoniais dos familiares';
       if (rendV > 0 && anosDep > 0) {
-        var alim = rendV * (2 / 3) * anosDep, alimLiq = alim * (1 - DEDUCAO);
+        var alim = rendV * anosDep, alimLiq = alim * (1 - DEDUCAO);
         futuros += alimLiq;
         parc.futuras = alimLiq;
-        MCG.parcela(res, { grupo: G0, regra: 'AV-MORTE', titulo: 'Perda dos alimentos que a vítima prestava (' + MCG.num(anosDep, 1) + ' anos)', valor: alimLiq, formula: MCG.eur(rendV) + ' × 2/3 × ' + MCG.num(anosDep, 1) + ' anos = ' + MCG.eur(alim) + ' − 20 % = ' + MCG.eur(alimLiq), base: 'Art. 495.º, n.º 3, CC; dedução de 20 % pelo recebimento antecipado (STJ 13.03.2025)' });
+        MCG.parcela(res, { grupo: G0, regra: 'AV-MORTE', titulo: 'Perda dos alimentos que a vítima prestava (' + MCG.num(anosDep, 1) + ' anos)', valor: alimLiq, formula: MCG.eur(rendV) + ' × ' + MCG.num(anosDep, 1) + ' anos = ' + MCG.eur(alim) + ' − 20 % = ' + MCG.eur(alimLiq), base: 'Art. 495.º, n.º 3, CC; dedução de 20 % pelo recebimento antecipado (STJ 13.03.2025)' });
       }
       var fun = n(e.funeral);
       if (fun) { passados += fun; parc.despesas = fun; MCG.parcela(res, { grupo: G0, regra: 'AV-MORTE', titulo: 'Despesas de funeral', valor: fun, formula: 'Valor indicado', base: 'Art. 495.º, n.º 1, CC' }); }
@@ -120,7 +120,7 @@
       if (nPais) mx.push(['Desgosto de cada progenitor (× ' + nPais + ')', DNP_MAX.progenitor.valor * nPais, DNP_MAX.progenitor.acordao]);
       if (n(e.progenitores) && !nPais) res.pressupostos.push('Os pais só têm direito à compensação pelo próprio desgosto na falta de cônjuge e de filhos (art. 496.º, n.º 2, CC).');
       res.dnpMax = mx;
-      res.pressupostos.push('Considerou-se que a vítima gastaria consigo um terço do rendimento e que os outros dois terços aproveitavam aos familiares, durante ' + MCG.num(anosDep, 1) + ' anos de dependência.');
+      res.pressupostos.push('Considerou-se o rendimento total da vítima durante ' + MCG.num(anosDep, 1) + ' anos de dependência, sem deduzir a parte que a vítima gastaria consigo.');
       res.entradas.push(['Situação', 'Morte da vítima']);
       res.entradas.push(['Idade da vítima no acidente', idadeMorte + ' anos']);
     } else {
@@ -216,7 +216,7 @@
     if (res.dnpMax) {
       MCG.usarRegra(res, 'AV-DNP-MAX');
       res.dnpMaxTotal = res.dnpMax.reduce(function (t, x) { return t + x[1]; }, 0);
-      res.kpis.push({ titulo: 'Danos não patrimoniais: máximo nos tribunais', valor: res.dnpMaxTotal, nota: 'valor mais alto fixado em acórdão, 2021-2026; não é a estimativa do seu caso' });
+      res.kpis.push({ titulo: 'Danos não patrimoniais: referência dos tribunais', valor: res.dnpMaxTotal, nota: 'valor mais alto fixado em acórdão, 2021-2026; não é um limite' });
     } else res.kpis.push({ titulo: 'Danos não patrimoniais', texto: 'a fixar por equidade', nota: 'acrescem ao valor acima' });
 
     if (futuros) res.pressupostos.push('Aos valores futuros foi deduzido 20 % por serem recebidos de uma só vez e antecipadamente (o STJ admite deduções entre 10 % e 33 %).');
@@ -229,11 +229,11 @@
     if (temProp) conferir(res, prop, parc, !!res.naoPatrimoniais, morte);
     var dnpHtml = '<h3 class="rel-h">Danos não patrimoniais a indemnizar</h3><p class="small">Acrescem ao valor estimado. São fixados por equidade, tendo em conta, entre outros, estes elementos:</p><ul class="rel-lista">' +
       res.naoPatrimoniais.map(function (x) { return '<li>' + MCG.esc(x) + '</li>'; }).join('') + '</ul>' +
-      (res.dnpMax ? '<p class="small">Valor mais alto que os tribunais fixaram em casos deste tipo, entre 2021 e 2026. É um teto de referência, não a estimativa do seu caso: o valor concreto depende das lesões, da idade, das sequelas e da prova.</p><div class="tablewrap"><table class="rel-tab"><thead><tr><th>Dano</th><th>Máximo encontrado</th></tr></thead><tbody>' +
+      (res.dnpMax ? '<p class="small">Valor mais alto que os tribunais fixaram em casos deste tipo, entre 2021 e 2026. É uma referência e não um limite: o valor do seu caso depende das lesões, da idade, das sequelas e da prova, e pode ser superior.</p><div class="tablewrap"><table class="rel-tab"><thead><tr><th>Dano</th><th>Referência</th></tr></thead><tbody>' +
         res.dnpMax.map(function (x) { return '<tr><td><b>' + MCG.esc(x[0]) + '</b><span class="base">' + MCG.esc(x[2]) + '</span></td><td>' + MCG.eur(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '');
     res.conferencia = { html: dnpHtml + (res.conferencia ? res.conferencia.html : ''), diferenca: res.conferencia ? res.conferencia.diferenca : 0 };
 
-    res.limitacoes.push('Os danos não patrimoniais (dores, dano estético, perda de qualidade de vida, desgosto dos familiares) são fixados pelo tribunal por equidade, a partir de decisões em casos semelhantes, e acrescem ao valor estimado. O valor máximo indicado é o mais alto encontrado em acórdãos de 2021 a 2026 para o mesmo escalão de gravidade; a maioria das decisões fica abaixo dele.');
+    res.limitacoes.push('Os danos não patrimoniais (dores, dano estético, perda de qualidade de vida, desgosto dos familiares) são fixados pelo tribunal por equidade, a partir de decisões em casos semelhantes, e acrescem ao valor estimado. O valor de referência é o mais alto encontrado em acórdãos de 2021 a 2026 para o mesmo escalão de gravidade; não é um limite.');
     res.limitacoes.push('O défice funcional permanente, o quantum doloris e o dano estético resultam da avaliação médico-legal; os valores indicados por si podem não coincidir com os do relatório da seguradora ou da perícia judicial.');
     res.limitacoes.push('Não calcula a perda de capacidade de ganho específica da profissão habitual, a perda de chance, a privação do uso do veículo nem os juros de mora.');
     res.limitacoes.push('A esperança de vida é uma aproximação às tábuas do INE; no caso concreto usa-se a tábua completa para a idade e o sexo.');
@@ -267,7 +267,7 @@
       linhas.push('<tr' + (dif > 1 ? ' class="falta"' : '') + '><td>' + MCG.esc(m[0]) + '</td><td>' + MCG.eur(est) + '</td><td>' + (oferta ? MCG.eur(oferta) : 'não proposto') + '</td><td>' + (dif > 1 ? MCG.eur(dif) : dif < -1 ? '+' + MCG.eur(-dif) : 'ok') + '</td></tr>');
     });
     var dnpOf = n(prop.naoPatrimoniais), global = n(prop.global);
-    linhas.push('<tr><td>Danos não patrimoniais' + (morte ? ' (vida, sofrimento e desgosto)' : '') + '</td><td>' + (res.dnpMax ? 'até ' + MCG.eur(res.dnpMax.reduce(function (t, x) { return t + x[1]; }, 0)) + ' (máximo nos tribunais)' : 'por equidade') + '</td><td>' + (dnpOf ? MCG.eur(dnpOf) : 'não proposto') + '</td><td>a avaliar</td></tr>');
+    linhas.push('<tr><td>Danos não patrimoniais' + (morte ? ' (vida, sofrimento e desgosto)' : '') + '</td><td>' + (res.dnpMax ? MCG.eur(res.dnpMax.reduce(function (t, x) { return t + x[1]; }, 0)) + ' (referência dos tribunais)' : 'por equidade') + '</td><td>' + (dnpOf ? MCG.eur(dnpOf) : 'não proposto') + '</td><td>a avaliar</td></tr>');
     propTotal += dnpOf;
     var semDiscriminar = global > 0 && propTotal === 0;
     if (semDiscriminar) propTotal = global;
