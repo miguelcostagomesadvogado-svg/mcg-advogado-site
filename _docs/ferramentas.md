@@ -48,4 +48,4 @@ Os dados do pedido (email, relatório, consentimentos) ficam no Google Drive do 
 - Danos não patrimoniais: valor mais alto encontrado em acórdãos 2021-2026 por escalão, mostrado como referência e NUNCA como teto (decisão dele: «não há tetos máximos»). Regra geral dele: na dúvida, sempre a favor do sinistrado.
 - Danos não patrimoniais: não têm valor automático (equidade, art. 496.º CC); o relatório lista os elementos.
 - Conferência da proposta: parcela a parcela ou valor global, com perguntas a fazer antes de responder (arts. 37.º a 40.º DL 291/2007).
-- Todas as regras AV-* com validação pendente até revisão do Dr. Miguel.
+- Regras AV-* validadas pelo Dr. Miguel a 21/12/2026.
