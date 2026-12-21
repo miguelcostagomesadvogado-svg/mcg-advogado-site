@@ -83,7 +83,7 @@ function emailPessoa(p) {
   };
   var remetente = Session.getEffectiveUser().getEmail();
   return '<div style="background:#f4f1ea;padding:0;margin:0"><div style="max-width:620px;margin:0 auto;background:#ffffff">' +
-    (BANNER ? '<a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank"><img src="' + BANNER + '" width="620" alt="MCG Advogado" style="display:block;width:100%;max-width:620px;height:auto;border:0"></a>' : CABECALHO) +
+    (BANNER ? '<img src="' + BANNER + '" width="620" alt="MCG Advogado" style="display:block;width:100%;max-width:620px;height:auto;border:0">' : CABECALHO) +
     '<div style="padding:28px 28px 8px">' +
     '<p style="' + P + '">Exmo.(a) Senhor(a),</p>' +
     '<p style="' + P + '">Agradeço a utilização das ferramentas jurídicas da MCG Advogado. O relatório completo da sua simulação de <b>' + esc(p.ferramenta) + '</b> já está disponível, com cada parcela, a fórmula usada e o artigo da lei aplicável.</p>' +
