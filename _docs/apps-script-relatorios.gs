@@ -61,6 +61,13 @@ function doPost(e) {
 
 /* Email à pessoa, no modelo dos emails do escritório (cabeçalho MCG ADVOGADO, texto em Georgia, assinatura com redes sociais). */
 function emailPessoa(p) {
+  var CABECALHO = '' +
+    '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:0"><tr><td bgcolor="#14223b" align="center" style="background-color:#14223b;padding:40px 16px 36px;text-align:center">' +
+    '<div style="font-family:Didot,\'Bodoni 72\',\'Bodoni MT\',Georgia,\'Times New Roman\',serif;font-size:32px;line-height:38px;letter-spacing:10px;color:#f4f1ea;padding-left:8px">MCG ADVOGADO</div>' +
+    '<div style="width:40px;height:1px;line-height:1px;font-size:0;background-color:#b8975a;margin:16px auto 14px">&nbsp;</div>' +
+    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;letter-spacing:5px;text-transform:uppercase;color:#a9b0bf;padding-left:4px">Miguel Costa Gomes</div>' +
+    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;letter-spacing:4px;text-transform:uppercase;color:#7f889b;padding:8px 0 0 4px">C.P. 11209P</div>' +
+    '</td></tr></table>';
   var P = 'font-family:Georgia,serif;font-size:16px;color:#1d2433;line-height:1.5;margin:0 0 14px';
   var linhas = String(p.resumo || '').split('\n'), titulo = linhas.shift() || '';
   var tabela = linhas.map(function (l) {
@@ -76,13 +83,7 @@ function emailPessoa(p) {
   };
   var remetente = Session.getEffectiveUser().getEmail();
   return '<div style="background:#f4f1ea;padding:0;margin:0"><div style="max-width:620px;margin:0 auto;background:#ffffff">' +
-    '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:0"><tr><td bgcolor="#14223b" align="center" style="background-color:#14223b;padding:40px 16px 36px;text-align:center">' +
-    '<div style="font-family:Didot,\'Bodoni 72\',\'Bodoni MT\',Georgia,\'Times New Roman\',serif;font-size:32px;line-height:38px;letter-spacing:10px;color:#f4f1ea;padding-left:8px">MCG ADVOGADO</div>' +
-    '<div style="width:40px;height:1px;line-height:1px;font-size:0;background-color:#b8975a;margin:16px auto 14px">&nbsp;</div>' +
-    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;letter-spacing:5px;text-transform:uppercase;color:#a9b0bf;padding-left:4px">Miguel Costa Gomes</div>' +
-    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;letter-spacing:4px;text-transform:uppercase;color:#7f889b;padding:8px 0 0 4px">C.P. 11209P</div>' +
-    '</td></tr></table>' +
-    (BANNER ? '<a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank"><img src="' + BANNER + '" width="620" alt="MCG Advogado" style="display:block;width:100%;max-width:620px;height:auto;border:0"></a>' : '') +
+    (BANNER ? '<a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank"><img src="' + BANNER + '" width="620" alt="MCG Advogado" style="display:block;width:100%;max-width:620px;height:auto;border:0"></a>' : CABECALHO) +
     '<div style="padding:28px 28px 8px">' +
     '<p style="' + P + '">Exmo.(a) Senhor(a),</p>' +
     '<p style="' + P + '">Agradeço a utilização das ferramentas jurídicas da MCG Advogado. O relatório completo da sua simulação de <b>' + esc(p.ferramenta) + '</b> já está disponível, com cada parcela, a fórmula usada e o artigo da lei aplicável.</p>' +
