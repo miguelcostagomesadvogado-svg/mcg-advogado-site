@@ -2,7 +2,7 @@
 'use strict';
 const path = require('path');
 const js = (f) => require(path.join(__dirname, '..', 'ferramentas', 'js', f));
-js('mcg-engine.js'); js('tabela-remicao.js'); js('regras-acidentes-trabalho.js'); js('regras-despedimento.js'); js('config-envio.js'); js('mcg-relatorio.js');
+js('mcg-engine.js'); js('tabela-remicao.js'); js('regras-acidentes-trabalho.js'); js('regras-despedimento.js'); js('regras-acidentes-viacao.js'); js('config-envio.js'); js('mcg-relatorio.js');
 const MCG = globalThis.MCG;
 let falhas = 0, n = 0;
 function igual(nome, obtido, esperado, tol = 0.01) {
@@ -10,6 +10,7 @@ function igual(nome, obtido, esperado, tol = 0.01) {
   if (Math.abs(obtido - esperado) > tol) { falhas++; console.log('FALHA  ' + nome + ': obtido ' + obtido + ', esperado ' + esperado); }
   else console.log('ok     ' + nome);
 }
+function ok0(nome, cond) { n++; if (!cond) { falhas++; console.log('FALHA  ' + nome); } else console.log('ok     ' + nome); }
 const parc = (r, re) => r.parcelas.filter(p => re.test(p.titulo)).reduce((s, p) => s + p.valor, 0);
 
 /* ---------- Acidentes de trabalho ---------- */
@@ -90,6 +91,45 @@ igual('DESP base limitada a 20 RMMG (2025: 870)', r.kpis[0].valor, Math.min(240 
 // Caso J: conferência do recibo
 r = desp.calcular({ modalidade: 'extincao', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, avisoDias: 30, diasFeriasNaoGozados: 0, subFeriasEmFalta: false, recibo: { compensacao: 500, propFerias: 1000, propSubFerias: 1000, natal: 1000 } });
 igual('DESP conferência: falta 433,33 de compensação', r.conferencia.diferenca, 1000 / 30 * 14 * 2 - 500);
+
+/* ---------- Acidentes de viação ---------- */
+const av = MCG.regras.acidentesViacao;
+ok0('AV esperança de vida: mulher à nascença = 84,26', Math.abs(av.anosRestantes(0, 'F') - 84.26) < 1e-9);
+ok0('AV esperança de vida: homem aos 65 = 18,49', Math.abs(av.anosRestantes(65, 'M') - 18.49) < 1e-9);
+// Caso AV1: homem, 40 anos na consolidação, 1200 € × 14, ITA 120 + ITP 60 a 50 %, 8 pontos, fisioterapia 20×25 + 2 consultas × 50
+const anos40 = Math.round(av.anosRestantes(40, 'M') * 100) / 100;
+r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', sexo: 'M', dataConsolidacao: '2026-01-15', rendimento: 1200, meses: 14, diasITA: 120, diasITP: 60, pctITP: 50, pontosDFP: 8, fisioSessoes: 20, fisioPreco: 25, consultasAno: 2, consultaPreco: 50, danosMateriais: 3000 });
+igual('AV rendimentos perdidos (16800/365 × 150)', parc(r, /Rendimentos perdidos/), 16800 / 365 * 150);
+igual('AV dano biológico (16800 × 8% × anos × 0,8)', parc(r, /défice funcional/), 16800 * 0.08 * anos40 * 0.8);
+igual('AV tratamentos futuros (600 × anos × 0,8)', parc(r, /futuras/), 600 * anos40 * 0.8);
+// Caso AV2: sem rendimento → dano biológico com 14 × RMMG 2026 (920)
+r = av.calcular({ dataAcidente: '2026-01-10', dataNascimento: '2006-01-01', sexo: 'F', dataConsolidacao: '2026-06-01', pontosDFP: 5 });
+igual('AV sem rendimento: base 14 × RMMG', parc(r, /défice funcional/), 920 * 14 * 0.05 * Math.round(av.anosRestantes(20, 'F') * 100) / 100 * 0.8);
+// Caso AV3: ajuda de terceira pessoa futura 10 h/semana, valor/hora = 920×14/2080
+r = av.calcular({ dataAcidente: '2026-01-10', dataNascimento: '1956-01-01', sexo: 'M', dataConsolidacao: '2026-06-01', ajudaHorasFuturo: 10 });
+igual('AV ajuda futura', parc(r, /no futuro/), 10 * 52 * 920 * 14 / 2080 * Math.round(av.anosRestantes(70, 'M') * 100) / 100 * 0.8);
+// Caso AV4: proposta parcial → diferença e alerta
+r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', sexo: 'M', dataConsolidacao: '2026-01-15', rendimento: 1200, diasITA: 100, pontosDFP: 4, proposta: { perdas: 4602.74, dfp: 5000 } });
+igual('AV conferência: diferença só no dano biológico', r.conferencia.diferenca, parc(r, /défice funcional/) - 5000);
+ok0('AV conferência: alerta de proposta abaixo da estimativa', /abaixo da estimativa/.test(r.alertas[0].texto));
+ok0('AV conferência: perguntas incluem danos não patrimoniais', /não atribui valor aos danos não patrimoniais/.test(r.conferencia.html));
+// Caso AV5: morte — alimentos 1000×14×2/3×20×0,8 + funeral; proposta global sem discriminação
+r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '1980-01-01', rendimento: 1000, anosDependencia: 20, funeral: 3000, proposta: { global: 50000 } });
+igual('AV morte: perda de alimentos (sem dedução de 1/3)', parc(r, /alimentos/), 14000 * 20 * 0.8);
+ok0('AV morte: proposta global pede discriminação', /discriminação/.test(r.conferencia.html));
+// Erros e prescrição
+ok0('AV recusa sem data de nascimento', !!av.calcular({ dataAcidente: '2026-01-01' }).erro);
+ok0('AV alerta de prescrição passada', /prescrição/.test(av.calcular({ dataAcidente: '2020-01-01', dataNascimento: '1980-01-01' }).alertas[0].texto));
+
+// DNP: máximos da jurisprudência
+r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', dataConsolidacao: '2026-01-15', pontosDFP: 8 });
+igual('AV DNP referência, 6 a 15 pontos (TRE 3210/23.9)', r.dnpMaxTotal, 80000);
+r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', pontosDFP: 31 });
+igual('AV DNP referência, 16 a 40 pontos (TRP 1662/19.0)', r.dnpMaxTotal, 150000);
+r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '1980-01-01', conjuge: true, filhos: 2, progenitores: 2, sofrimento: true });
+igual('AV DNP morte: vida + sofrimento + cônjuge + 2 filhos (pais excluídos)', r.dnpMaxTotal, 110000 + 20000 + 50000 + 100000);
+r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '2004-01-01', progenitores: 2 });
+igual('AV DNP morte sem cônjuge nem filhos: vida + 2 pais', r.dnpMaxTotal, 110000 + 100000);
 
 /* ---------- Relatório por email: link e limites ---------- */
 function ok(nome, cond) { n++; if (!cond) { falhas++; console.log('FALHA  ' + nome); } else console.log('ok     ' + nome); }
