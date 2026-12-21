@@ -142,6 +142,12 @@
   function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   MCG.esc = esc;
 
+  /* Convite a seguir a MCG nas redes, logo a seguir ao resultado (não bloqueia nada) */
+  MCG.htmlSigaRedes = function () {
+    return '<div class="siga-redes no-print"><p class="siga-t">Siga a MCG Advogado</p><p>Os simuladores novos e a informação jurídica útil saem primeiro no Facebook e no Instagram. Siga-nos para ser dos primeiros a usar e para acompanhar os seus direitos.</p>' +
+      '<div class="actions"><a class="btn btn-navy" href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank" rel="noopener">Seguir no Facebook</a><a class="btn btn-navy" href="https://www.instagram.com/mcg.advogado/" target="_blank" rel="noopener">Seguir no Instagram</a></div></div>';
+  };
+
   MCG.renderRelatorio = function (el, res, opcoes) {
     opcoes = opcoes || {};
     var h = [];
@@ -160,6 +166,7 @@
       h.push('</div>');
     }
     if (res.alertas.length) res.alertas.forEach(function (a) { h.push('<div class="alert' + (a.tipo ? ' alert-' + a.tipo : '') + '">' + esc(a.texto || a) + '</div>'); });
+    if (!opcoes.semRedes) h.push(MCG.htmlSigaRedes());
 
     if (opcoes.resumo) {
       h.push('<div class="rel-bloqueado"><b>O relatório completo segue por email</b><ul>' +

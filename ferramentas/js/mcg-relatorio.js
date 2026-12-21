@@ -88,7 +88,7 @@
         var cod = pedido.codificar({ f: cfg.f, e: email, t: agora.toISOString(), d: cfg.entradas() });
         var link = new URL('relatorio.html#r=' + cod, root.location.href).href;
         var completo = document.createElement('div');
-        MCG.renderRelatorio(completo, res, { extra: res.conferencia ? res.conferencia.html : '', marca: { email: email, data: MCG.data.pt(MCG.data.hoje()) } });
+        MCG.renderRelatorio(completo, res, { extra: res.conferencia ? res.conferencia.html : '', marca: { email: email, data: MCG.data.pt(MCG.data.hoje()) }, semRedes: true });
         var params = {
           email: email, f: cfg.f, ferramenta: pedido.FERRAMENTAS[cfg.f].nome, link: link,
           resumo: MCG.resumoTexto(res), data: MCG.data.pt(MCG.data.hoje()), validadeDias: envio.validadeDias,

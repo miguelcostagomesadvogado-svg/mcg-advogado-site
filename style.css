@@ -592,3 +592,10 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 }
 @media (min-width: 761px) and (max-width: 1239px) { .top nav { order: 9; width: 100%; } }
 @media (min-width: 1240px) { .top-in { max-width: 1210px; } }
+
+/* Convite a seguir nas redes (calculadoras) */
+.siga-redes { border: 1px solid var(--brass); border-radius: var(--r); padding: 1rem 1.1rem; margin: 1rem 0; background: var(--paper); display: grid; gap: .4rem; }
+.siga-redes p { margin: 0; text-align: left; }
+.siga-redes .siga-t { font-family: var(--f-display); font-size: 1.15rem; }
+.siga-redes .actions { margin-top: .4rem; }
+@media print { .siga-redes { display: none; } }
