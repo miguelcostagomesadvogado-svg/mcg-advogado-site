@@ -2,7 +2,7 @@
  * MCG Legal Tools — envio do relatório por email e arquivo automático (Google Apps Script, gratuito).
  *
  * Corre na conta Google do escritório. Em cada pedido feito numa ferramenta do site:
- *   1. confirma o limite (1 relatório por dia por email, com teto diário global);
+ *   1. confirma o limite (1 relatório por dia por email);
  *   2. guarda o relatório completo em PDF numa pasta do Google Drive;
  *   3. regista o pedido numa folha de cálculo (data, email, ferramenta, resumo, consentimentos, PDF);
  *   4. envia à pessoa o email com o link do relatório;
@@ -13,7 +13,8 @@
  * Instalação (uma vez): ver _docs/ferramentas.md, secção «Ligar o envio».
  */
 
-var EMAIL_ESCRITORIO = 'miguelcostagomes-11209P@adv.oa.pt'; // recebe o aviso de cada pedido e as respostas das pessoas
+// O email do escritório é o da conta Google onde o script corre (Gmail): envia os relatórios, recebe as respostas e o resumo diário.
+function emailEscritorio() { return Session.getEffectiveUser().getEmail(); }
 var NOME_REMETENTE = 'Miguel Costa Gomes · MCG Advogado';
 var BANNER = 'https://mcgadvogado.pt/img/banner-email.jpg'; // capa da página de Facebook, mostrada no topo do email ('' para não mostrar)
 var LIMITE_POR_EMAIL_DIA = 1;
@@ -46,7 +47,7 @@ function doPost(e) {
     folha.appendRow([new Date(), email, p.ferramenta, p.resumo, p.consentimentoEnvio ? 'Sim' : 'Não', p.usoPessoal ? 'Sim' : 'Não', p.consentimentoComunicacoes ? 'Sim' : 'Não', ficheiro.getUrl(), p.link]);
 
     MailApp.sendEmail({
-      to: email, name: NOME_REMETENTE, replyTo: EMAIL_ESCRITORIO,
+      to: email, name: NOME_REMETENTE,
       subject: 'O seu relatório: ' + p.ferramenta,
       htmlBody: emailPessoa(p)
     });
@@ -81,7 +82,7 @@ function emailPessoa(p) {
       '<span style="display:inline-block;width:16px;text-align:center;vertical-align:middle;font-size:14px;font-weight:bold;color:#c9a961">' + icone + '</span>' +
       '<span style="vertical-align:middle;padding-left:9px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-family:Helvetica,Arial,sans-serif">' + texto + '</span></a></td>';
   };
-  var remetente = Session.getEffectiveUser().getEmail();
+  var remetente = emailEscritorio();
   return '<div style="background:#f4f1ea;padding:0;margin:0"><div style="max-width:620px;margin:0 auto;background:#ffffff">' +
     (BANNER ? '<img src="' + BANNER + '" width="620" alt="MCG Advogado" style="display:block;width:100%;max-width:620px;height:auto;border:0">' : CABECALHO) +
     '<div style="padding:28px 28px 8px">' +
@@ -152,7 +153,7 @@ function resumoDiario() {
     return '<tr><td>' + esc(Utilities.formatDate(new Date(l[0]), 'Europe/Lisbon', 'HH:mm')) + '</td><td>' + esc(l[1]) + '</td><td>' + esc(l[2]) + '</td><td>' + esc(l[6]) + '</td><td><a href="' + esc(l[7]) + '">PDF</a></td></tr>';
   }).join('');
   MailApp.sendEmail({
-    to: EMAIL_ESCRITORIO, name: 'MCG Ferramentas', subject: 'Ferramentas: ' + linhas.length + ' pedido(s) de relatório hoje',
+    to: emailEscritorio(), name: 'MCG Ferramentas', subject: 'Ferramentas: ' + linhas.length + ' pedido(s) de relatório hoje',
     htmlBody: '<p>Pedidos de relatório de hoje (todos guardados na pasta «' + NOME_PASTA + '» do Google Drive):</p><table border="1" cellpadding="5" style="border-collapse:collapse"><tr><th>Hora</th><th>Email</th><th>Ferramenta</th><th>Aceita comunicações</th><th>Relatório</th></tr>' + corpo + '</table>',
     attachments: anexos
   });
