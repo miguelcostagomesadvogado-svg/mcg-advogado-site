@@ -584,10 +584,11 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 .sem-home > div { display: grid; gap: .8rem; }
 @media (max-width: 760px) { .sem-home { grid-template-columns: minmax(0, 1fr); } .sem-home img { width: 170px; } }
 
-/* menu com «MCG Semanal»: cabe numa linha em ecrãs largos; em ecrãs médios fica numa linha própria */
+/* menu com «Calculadoras» e «MCG Semanal»: cabe numa linha em ecrãs largos; em ecrãs médios fica numa linha própria */
 @media (min-width: 761px) {
   .top-in { column-gap: 1rem; }
   .top nav { gap: .85rem; font-size: .88rem; }
   .top nav .lang { padding-left: .85rem; }
 }
 @media (min-width: 761px) and (max-width: 1239px) { .top nav { order: 9; width: 100%; } }
+@media (min-width: 1240px) { .top-in { max-width: 1210px; } }
