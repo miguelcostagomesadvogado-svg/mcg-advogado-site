@@ -603,3 +603,10 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 .pr-ok .siga-t { font-family: var(--f-display); font-size: 1.15rem; margin: 0 0 .3rem; }
 .pr-ok p { margin: 0 0 .5rem; text-align: left; }
 @media print { .siga-redes, .partilhar { display: none; } }
+/* Simuladores em fundo azul no ecrã; na impressão e no PDF voltam ao papel claro */
+@media print {
+  :root[data-theme="dark"] {
+    --paper: #f6f2e8; --paper-2: #ece6d6; --ink: #14223b; --ink-2: #1d2f4f; --text: #1b2333; --muted: #545c6b;
+    --line: #d7cfbc; --brass: #86601c; --brass-hi: #c9a24f; --card: #fbf8f1; color-scheme: light;
+  }
+}
