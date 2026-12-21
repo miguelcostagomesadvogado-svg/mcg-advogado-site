@@ -145,7 +145,8 @@
   /* Convite a seguir a MCG nas redes, logo a seguir ao resultado (não bloqueia nada) */
   MCG.htmlSigaRedes = function () {
     return '<div class="siga-redes no-print"><p class="siga-t">Siga a MCG Advogado</p><p>Os simuladores novos e a informação jurídica útil saem primeiro no Facebook e no Instagram. Siga-nos para ser dos primeiros a usar e para acompanhar os seus direitos.</p>' +
-      '<div class="actions"><a class="btn btn-navy" href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank" rel="noopener">Seguir no Facebook</a><a class="btn btn-navy" href="https://www.instagram.com/mcg.advogado/" target="_blank" rel="noopener">Seguir no Instagram</a></div></div>';
+      '<div class="actions"><a class="btn btn-navy" href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank" rel="noopener">Seguir no Facebook</a><a class="btn btn-navy" href="https://www.instagram.com/mcg.advogado/" target="_blank" rel="noopener">Seguir no Instagram</a></div>' +
+      '<p class="small">Não usa redes sociais? Receba os novos simuladores no <a href="https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743" target="_blank" rel="noopener">canal da MCG Advogado no WhatsApp</a>.</p></div>';
   };
 
   MCG.renderRelatorio = function (el, res, opcoes) {

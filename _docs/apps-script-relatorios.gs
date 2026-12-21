@@ -18,6 +18,10 @@ function emailEscritorio() { return Session.getEffectiveUser().getEmail(); }
 var NOME_REMETENTE = 'Miguel Costa Gomes · MCG Advogado';
 var BANNER = 'https://mcgadvogado.pt/img/banner-email.jpg'; // capa da página de Facebook, mostrada no topo do email ('' para não mostrar)
 var LIMITE_POR_EMAIL_DIA = 1;
+var EXTRA_SEGUIDOR = 1; // relatórios a mais por dia com o código de seguidor
+// O código de seguidor fica nas Propriedades do script (Configurações do projeto → Propriedades do script → CODIGO_SEGUIDOR).
+// Pode mudá-lo todos os meses sem criar nova versão: basta publicá-lo na publicação fixada do Facebook e do Instagram.
+function codigoSeguidor() { return String(PropertiesService.getScriptProperties().getProperty('CODIGO_SEGUIDOR') || 'SIGAMCG').trim().toUpperCase(); }
 var NOME_PASTA = 'MCG Ferramentas — relatórios';
 var NOME_FOLHA = 'MCG Ferramentas — pedidos de relatório';
 
@@ -35,8 +39,16 @@ function doPost(e) {
     var hoje = Utilities.formatDate(new Date(), 'Europe/Lisbon', 'yyyy-MM-dd');
     var linhas = folha.getDataRange().getValues().slice(1);
     var deHoje = linhas.filter(function (l) { return Utilities.formatDate(new Date(l[0]), 'Europe/Lisbon', 'yyyy-MM-dd') === hoje; });
-    if (deHoje.filter(function (l) { return String(l[1]).toLowerCase() === email; }).length >= LIMITE_POR_EMAIL_DIA)
-      return resposta(false, 'Já pediu hoje um relatório para este email. Para outra simulação, peça uma análise sem compromisso ou volte amanhã.');
+    var feitos = deHoje.filter(function (l) { return String(l[1]).toLowerCase() === email; }).length;
+    var codigo = String(p.codigo || '').trim().toUpperCase(), cs = codigoSeguidor();
+    var seguidor = !!codigo && !!cs && codigo === cs;
+    if (feitos >= LIMITE_POR_EMAIL_DIA + (seguidor ? EXTRA_SEGUIDOR : 0)) {
+      if (codigo && !seguidor && feitos < LIMITE_POR_EMAIL_DIA + EXTRA_SEGUIDOR)
+        return resposta(false, 'O código de seguidor não está certo. Encontra o código deste mês na publicação fixada do nosso Facebook e Instagram.');
+      return resposta(false, feitos >= LIMITE_POR_EMAIL_DIA + EXTRA_SEGUIDOR
+        ? 'Já pediu hoje os relatórios possíveis para este email. Para outra simulação, peça uma análise sem compromisso ou volte amanhã.'
+        : 'Já pediu hoje um relatório para este email. Se nos segue no Facebook ou no Instagram, indique o código de seguidor da publicação fixada para pedir mais um.');
+    }
     if (MailApp.getRemainingDailyQuota() < 1)
       return resposta(false, 'Hoje já não é possível enviar mais relatórios. Tente amanhã ou peça uma análise sem compromisso.');
 
@@ -90,12 +102,14 @@ function emailPessoa(p) {
     '<p style="' + P + '">Agradeço a utilização das ferramentas jurídicas da MCG Advogado. O relatório completo da sua simulação de <b>' + esc(p.ferramenta) + '</b> já está disponível, com cada parcela, a fórmula usada e o artigo da lei aplicável.</p>' +
     '<table cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 10px"><tr><td bgcolor="#14223b" style="background-color:#14223b;border-radius:3px">' +
     '<a href="' + esc(p.link) + '" target="_blank" style="display:inline-block;padding:14px 26px;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#ffffff;text-decoration:none">Ver o relatório completo</a></td></tr></table>' +
-    '<p style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#7f889b;margin:0 0 22px">O link é pessoal e válido durante ' + Number(p.validadeDias || 7) + ' dias. Só é possível pedir um relatório por dia.</p>' +
+    '<p style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#7f889b;margin:0 0 22px">O link é pessoal e válido durante ' + Number(p.validadeDias || 7) + ' dias. Só é possível pedir um relatório por dia (dois com o código de seguidor).</p>' +
+    (p.reel ? '<p style="' + P + '">Explicamos como ler este cálculo num vídeo curto no nosso Instagram: <a href="' + esc(p.reel) + '" target="_blank" style="color:#14223b">ver o vídeo</a>.</p>' : '') +
     '<div style="font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a8853f;font-weight:bold;margin:0 0 6px">' + esc(titulo) + '</div>' +
     '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border-top:2px solid #a8853f;margin:0 0 22px">' + tabela + '</table>' +
     '<div style="background:#f4f1ea;border-left:4px solid #b8975a;padding:14px 16px;margin:0 0 20px;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#1d2433">' +
     'Este resultado serve apenas para uma <b>primeira avaliação</b> e não deve ser apresentado como o valor final a reclamar. Por razões de transparência e segurança jurídica, é sempre preferível que o contacto com a seguradora, o empregador ou a outra parte seja feito por advogado.</div>' +
     '<p style="' + P + '">Se pretender que analise a sua situação, sem compromisso, basta responder a este email ou escrever-me por WhatsApp.</p>' +
+    '<p style="' + P + '">Para receber os novos simuladores e informação jurídica útil, siga a MCG Advogado no <a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank" style="color:#14223b">Facebook</a> e no <a href="https://www.instagram.com/mcg.advogado/" target="_blank" style="color:#14223b">Instagram</a>, ou junte-se ao <a href="https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743" target="_blank" style="color:#14223b">canal no WhatsApp</a>.</p>' +
     '<p style="' + P + '">Com os melhores cumprimentos,</p>' +
     '<div style="border-top:2px solid #a8853f;padding-top:14px;margin-top:22px">' +
     '<div style="font-family:Didot,\'Bodoni 72\',\'Bodoni MT\',Georgia,serif;font-size:19px;font-style:italic;color:#14223b">Miguel Costa Gomes</div>' +
@@ -162,6 +176,8 @@ function resumoDiario() {
 /* Executar uma vez no editor: autoriza, cria a pasta, a folha e o acionador do resumo diário. */
 function instalar() {
   obterPasta(); obterFolha();
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('CODIGO_SEGUIDOR')) props.setProperty('CODIGO_SEGUIDOR', 'SIGAMCG');
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'resumoDiario') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('resumoDiario').timeBased().everyDays(1).atHour(20).inTimezone('Europe/Lisbon').create();
 }

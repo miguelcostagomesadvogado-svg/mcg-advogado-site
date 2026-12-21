@@ -41,10 +41,11 @@
     expirado: function (o, agoraMs, validadeDias) { return agoraMs - Date.parse(o.t) > validadeDias * 86400000; },
 
     /* Regra do limite: estado guardado no navegador {dia, n, ultimo, emails:{email:n}} */
-    podePedir: function (estado, email, agoraMs, cfg) {
+    podePedir: function (estado, email, agoraMs, cfg, codigo) {
       var hoje = dia(agoraMs), e = String(email).trim().toLowerCase();
       var s = estado && estado.dia === hoje ? estado : { dia: hoje, n: 0, ultimo: 0, emails: {} };
-      if (s.n >= cfg.limiteDiario || (s.emails[e] || 0) >= cfg.limiteDiario) return { ok: false, motivo: (cfg.limiteDiario === 1 ? 'Já pediu hoje um relatório.' : 'Atingiu o limite de ' + cfg.limiteDiario + ' relatórios por dia.') + ' Para outra simulação, peça uma análise sem compromisso ou volte amanhã.', estado: s };
+      var lim = cfg.limiteDiario + (codigo ? (cfg.extraSeguidor || 0) : 0);
+      if (s.n >= lim || (s.emails[e] || 0) >= lim) return { ok: false, motivo: (codigo || !cfg.extraSeguidor ? (lim === 1 ? 'Já pediu hoje um relatório.' : 'Atingiu o limite de ' + lim + ' relatórios por dia.') + ' Para outra simulação, peça uma análise sem compromisso ou volte amanhã.' : 'Já pediu hoje um relatório. Se nos segue no Facebook ou no Instagram, indique o código de seguidor, que está na publicação fixada do nosso perfil, para pedir mais um relatório hoje.'), estado: s };
       if (s.ultimo && agoraMs - s.ultimo < cfg.intervaloSegundos * 1000) return { ok: false, motivo: 'Aguarde alguns segundos antes de pedir outro relatório.', estado: s };
       var novo = { dia: hoje, n: s.n + 1, ultimo: agoraMs, emails: Object.assign({}, s.emails) };
       novo.emails[e] = (novo.emails[e] || 0) + 1;
@@ -64,7 +65,8 @@
         '<label class="check"><input type="checkbox" id="pr-c1"> <span class="just">Peço o envio do relatório para este email e autorizo Miguel Costa Gomes, Advogado, a guardar o email e o relatório do cálculo para responder a este pedido, nos termos da <a href="../informacao-legal.html#privacidade" target="_blank">política de privacidade</a>. *</span></label>' +
         '<label class="check"><input type="checkbox" id="pr-c2"> <span class="just">Declaro que uso a ferramenta para a minha situação pessoal, e não no exercício de uma profissão, e aceito as <a href="condicoes-de-utilizacao.html" target="_blank">condições de utilização</a>. *</span></label>' +
         '<label class="check"><input type="checkbox" id="pr-c3"> <span class="just">Aceito receber, ocasionalmente, informação jurídica útil da MCG Advogado por email. É opcional e posso retirar este consentimento a qualquer momento.</span></label>' +
-        '<p class="pr-limite"><b>Atenção: só é possível pedir um relatório por dia.</b> Confirme os dados da simulação antes de enviar.</p>' +
+        '<p class="pr-limite"><b>Atenção: só é possível pedir um relatório por dia.</b> Confirme os dados da simulação antes de enviar.' + (envio.extraSeguidor ? ' Quem segue a MCG Advogado no <a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank" rel="noopener">Facebook</a> ou no <a href="https://www.instagram.com/mcg.advogado/" target="_blank" rel="noopener">Instagram</a> pode pedir mais um, com o código de seguidor publicado na publicação fixada do perfil.' : '') + '</p>' +
+        (envio.extraSeguidor ? '<div><label for="pr-codigo">Código de seguidor (opcional)<span class="hint">Dá direito a mais um relatório hoje</span></label><input id="pr-codigo" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>' : '') +
         '<div class="err" id="pr-err"></div>' +
         '<div class="actions"><button type="button" class="btn btn-gold" id="pr-enviar">Enviar o relatório para o meu email</button></div>' +
         '<div id="pr-ok" class="pr-ok" hidden></div>' +
@@ -81,7 +83,8 @@
         if (!$('pr-c1').checked) return erro('Para enviarmos o relatório precisamos da sua autorização para o envio.');
         if (!$('pr-c2').checked) return erro('Confirme que a utilização é pessoal e que aceita as condições de utilização.');
         var estado = null; try { estado = JSON.parse(root.localStorage.getItem(CHAVE)); } catch (x) {}
-        var lim = pedido.podePedir(estado, email, Date.now(), envio);
+        var codigo = $('pr-codigo') ? $('pr-codigo').value.trim().toUpperCase() : '';
+        var lim = pedido.podePedir(estado, email, Date.now(), envio, codigo);
         if (!lim.ok) return erro(lim.motivo);
 
         var res = cfg.resultado(), agora = new Date();
@@ -93,7 +96,7 @@
           email: email, f: cfg.f, ferramenta: pedido.FERRAMENTAS[cfg.f].nome, link: link,
           resumo: MCG.resumoTexto(res), data: MCG.data.pt(MCG.data.hoje()), validadeDias: envio.validadeDias,
           consentimentoEnvio: true, usoPessoal: true, consentimentoComunicacoes: $('pr-c3').checked,
-          relatorioHtml: completo.innerHTML
+          relatorioHtml: completo.innerHTML, codigo: codigo, reel: (envio.reels && envio.reels[cfg.f]) || ''
         };
         var btn = $('pr-enviar'); btn.disabled = true; btn.textContent = 'A enviar…';
         function guardar() { try { root.localStorage.setItem(CHAVE, JSON.stringify(lim.estado)); } catch (x) {} }

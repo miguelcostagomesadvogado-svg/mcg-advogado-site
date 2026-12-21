@@ -158,6 +158,12 @@ let t0 = Date.parse('2026-12-21T09:00:00Z'), e = null, rr;
 for (let i = 0; i < CFG.limiteDiario; i++) { rr = P.podePedir(e, 'a@b.pt', t0 + i * 60000, CFG); ok('Limite: pedido ' + (i + 1) + ' aceite', rr.ok); e = rr.estado; }
 ok('Limite: pedido acima do limite diário recusado', !P.podePedir(e, 'outro@b.pt', t0 + 300000, CFG).ok);
 ok('Limite: pedido com menos de 30 s recusado', !P.podePedir(P.podePedir(null, 'a@b.pt', t0, CFG).estado, 'a@b.pt', t0 + 5000, CFG).ok);
+// Código de seguidor: mais um relatório por dia
+{ let s1 = P.podePedir(null, 'c@d.pt', t0, CFG, '').estado;
+  ok('Seguidor: sem código, o segundo pedido é recusado e explica o código', !P.podePedir(s1, 'c@d.pt', t0 + 60000, CFG, '').ok && /código de seguidor/.test(P.podePedir(s1, 'c@d.pt', t0 + 60000, CFG, '').motivo));
+  let r2 = P.podePedir(s1, 'c@d.pt', t0 + 60000, CFG, 'SIGAMCG');
+  ok('Seguidor: com código, o segundo pedido é aceite', r2.ok);
+  ok('Seguidor: o terceiro pedido é recusado mesmo com código', !P.podePedir(r2.estado, 'c@d.pt', t0 + 120000, CFG, 'SIGAMCG').ok); }
 ok('Limite: no dia seguinte volta a aceitar', P.podePedir(e, 'a@b.pt', t0 + 86400000, CFG).ok);
 
 console.log('\n' + (n - falhas) + '/' + n + ' testes passaram.');
