@@ -148,6 +148,12 @@
     h.push('<div class="rel-cab"><p class="eyebrow">MCG Legal Tools · Relatório de simulação</p>');
     h.push('<h2>' + esc(res.titulo || 'Resultado estimado') + '</h2>');
     h.push('<p class="small">' + esc(res.ferramenta) + ' · simulação de ' + data.pt(res.dataSimulacao) + ' · motor v' + esc(res.versaoMotor) + (res.versaoRegras ? ' · regras v' + esc(res.versaoRegras) : '') + '</p></div>');
+    if (opcoes.marca) {
+      h.push('<p class="rel-pessoal">Relatório pessoal pedido por <b>' + esc(opcoes.marca.email) + '</b> em ' + esc(opcoes.marca.data) + '. Estimativa para uso pessoal: não pode ser usado no exercício de uma profissão nem entregue a terceiros como trabalho próprio.</p>');
+      var m = esc('MCG Advogado · estimativa para uso pessoal · ' + opcoes.marca.email + ' · ' + opcoes.marca.data), linhas = [];
+      for (var i = 0; i < 14; i++) linhas.push('<span>' + m + '</span>');
+      h.push('<div class="marca-agua" aria-hidden="true"><div>' + linhas.join('') + '</div></div>');
+    }
     if (res.kpis.length) {
       h.push('<div class="kpis">');
       res.kpis.forEach(function (k) { h.push('<div class="kpi' + (k.total ? ' total' : '') + '"><small>' + esc(k.titulo) + '</small><b>' + esc(k.texto || MCG.eur(k.valor)) + '</b>' + (k.nota ? '<span class="kpi-nota">' + esc(k.nota) + '</span>' : '') + '</div>'); });
@@ -155,6 +161,16 @@
     }
     if (res.alertas.length) res.alertas.forEach(function (a) { h.push('<div class="alert' + (a.tipo ? ' alert-' + a.tipo : '') + '">' + esc(a.texto || a) + '</div>'); });
 
+    if (opcoes.resumo) {
+      h.push('<div class="rel-bloqueado"><b>O relatório completo segue por email</b><ul>' +
+        (res.parcelas.length ? '<li>' + res.parcelas.length + ' parcelas, cada uma com a fórmula e o artigo da lei</li>' : '') +
+        (res.regrasUsadas.length ? '<li>' + res.regrasUsadas.length + ' regras jurídicas aplicadas, com a data de entrada em vigor</li>' : '') +
+        '<li>Pressupostos usados e limitações desta simulação</li><li>Relatório em PDF para guardar</li></ul><div id="pedido-relatorio"></div></div>');
+      h.push('<div class="aviso-legal"><b>Importante:</b> este resultado serve apenas para uma primeira avaliação e não deve ser apresentado como o valor final a reclamar. Não dispensa a análise do caso concreto por um advogado, e é sempre preferível que o contacto com a seguradora, o empregador ou a outra parte seja feito por advogado.</div>');
+      h.push('<div class="actions no-print"><a class="btn btn-line" href="#contacto-calc">Pedir análise sem compromisso</a></div>');
+      el.innerHTML = h.join('');
+      return;
+    }
     if (res.parcelas.length) {
       h.push('<h3 class="rel-h">Parcelas e como foram calculadas</h3><div class="tablewrap"><table class="rel-tab"><thead><tr><th>Parcela</th><th>Valor</th></tr></thead><tbody>');
       var grupo = null;
@@ -181,8 +197,8 @@
     }
     if (res.limitacoes.length) { h.push('<div class="rel-lim"><b>Limitações desta simulação</b><ul>'); res.limitacoes.forEach(function (x) { h.push('<li>' + esc(x) + '</li>'); }); h.push('</ul></div>'); }
     h.push('<div class="aviso-legal"><b>Importante:</b> este resultado serve apenas para uma primeira avaliação e não deve ser apresentado como o valor final a reclamar. Não dispensa a análise do caso concreto por um advogado, e é sempre preferível que o contacto com a seguradora, o empregador ou a outra parte seja feito por advogado.</div>');
-    h.push('<p class="note just">Simulação indicativa, gerada no seu navegador. Não constitui parecer jurídico nem promessa de resultado. Os dados introduzidos não são enviados nem guardados pelo site. Miguel Costa Gomes, advogado, C.P. 11209P.</p>');
-    h.push('<div class="actions no-print"><button type="button" class="btn btn-navy" data-mcg-imprimir>Guardar relatório em PDF</button><a class="btn btn-line" href="#contacto-calc">Pedir análise sem compromisso</a></div>');
+    h.push('<p class="note just">Simulação indicativa, gerada no seu navegador. Não constitui parecer jurídico nem promessa de resultado. O cálculo é refeito no navegador a partir do link enviado por email. Miguel Costa Gomes, advogado, C.P. 11209P.</p>');
+    h.push('<div class="actions no-print"><button type="button" class="btn btn-navy" data-mcg-imprimir>Guardar relatório em PDF</button><a class="btn btn-line" href="' + esc(opcoes.contactoHref || '#contacto-calc') + '">Pedir análise sem compromisso</a></div>');
     el.innerHTML = h.join('');
     var b = el.querySelector('[data-mcg-imprimir]');
     if (b) b.addEventListener('click', function () { root.print(); });

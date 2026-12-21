@@ -48,7 +48,8 @@
         return;
       }
       ultimo = res;
-      MCG.renderRelatorio($('resultado'), res);
+      MCG.renderRelatorio($('resultado'), res, { resumo: true });
+      MCG.pedido.formulario($('pedido-relatorio'), { f: 'at', entradas: entradas, resultado: function () { return ultimo; } });
       $('resultado').classList.add('on');
       contacto.atualizar();
     }

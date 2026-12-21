@@ -37,7 +37,8 @@
         return;
       }
       ultimo = res;
-      MCG.renderRelatorio($('resultado'), res, { extra: res.conferencia ? res.conferencia.html : '' });
+      MCG.renderRelatorio($('resultado'), res, { resumo: true });
+      MCG.pedido.formulario($('pedido-relatorio'), { f: 'desp', entradas: entradas, resultado: function () { return ultimo; } });
       $('resultado').classList.add('on');
       contacto.atualizar();
     }
