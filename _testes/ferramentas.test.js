@@ -121,6 +121,16 @@ ok0('AV morte: proposta global pede discriminação', /discriminação/.test(r.c
 ok0('AV recusa sem data de nascimento', !!av.calcular({ dataAcidente: '2026-01-01' }).erro);
 ok0('AV alerta de prescrição passada', /prescrição/.test(av.calcular({ dataAcidente: '2020-01-01', dataNascimento: '1980-01-01' }).alertas[0].texto));
 
+// DNP: máximos da jurisprudência
+r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', dataConsolidacao: '2026-01-15', pontosDFP: 8 });
+igual('AV DNP máximo, 6 a 15 pontos (TRE 3210/23.9)', r.dnpMaxTotal, 80000);
+r = av.calcular({ dataAcidente: '2025-03-10', dataNascimento: '1985-05-01', pontosDFP: 31 });
+igual('AV DNP máximo, 16 a 40 pontos (TRP 1662/19.0)', r.dnpMaxTotal, 150000);
+r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '1980-01-01', conjuge: true, filhos: 2, progenitores: 2, sofrimento: true });
+igual('AV DNP morte: vida + sofrimento + cônjuge + 2 filhos (pais excluídos)', r.dnpMaxTotal, 110000 + 20000 + 50000 + 100000);
+r = av.calcular({ morte: true, dataAcidente: '2026-02-01', dataNascimento: '2004-01-01', progenitores: 2 });
+igual('AV DNP morte sem cônjuge nem filhos: vida + 2 pais', r.dnpMaxTotal, 110000 + 100000);
+
 /* ---------- Relatório por email: link e limites ---------- */
 function ok(nome, cond) { n++; if (!cond) { falhas++; console.log('FALHA  ' + nome); } else console.log('ok     ' + nome); }
 const P = MCG.pedido, CFG = MCG.envio;

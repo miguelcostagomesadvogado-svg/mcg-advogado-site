@@ -23,6 +23,7 @@
       despesasMedicas: v('despesasMedicas'), despesasDeslocacoes: v('despesasDeslocacoes'), despesasOutras: v('despesasOutras'), danosMateriais: v('danosMateriais'),
       fisioSessoes: v('fisioSessoes'), fisioPreco: v('fisioPreco'), consultasAno: v('consultasAno'), consultaPreco: v('consultaPreco'), medicacaoAno: v('medicacaoAno'), outrasAno: v('outrasAno'),
       ajudaHorasPassado: v('ajudaHorasPassado'), ajudaHorasFuturo: v('ajudaHorasFuturo'),
+      filhos: v('filhos'), progenitores: v('progenitores'), conjuge: $('conjuge').checked, sofrimento: $('sofrimento').checked,
       qd: v('qd'), danoEstetico: v('danoEstetico'), diasInternamento: v('diasInternamento'), cirurgias: v('cirurgias'), lazer: v('lazer'), sexual: $('sexual').checked,
       proposta: { perdas: v('p-perdas'), dfp: v('p-dfp'), naoPatrimoniais: v('p-dnp'), despesas: v('p-despesas'), materiais: v('p-materiais'), futuras: v('p-futuras'), ajuda: v('p-ajuda'), global: v('p-global') }
     };
