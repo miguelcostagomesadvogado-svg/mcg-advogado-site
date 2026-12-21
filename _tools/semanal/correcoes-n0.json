@@ -1,0 +1,4 @@
+{"ops":[{"at":12,"n":1,"start":"T: Inspeção periódica","with":["TH: Inspeção periódica | Tarifa | Com IVA (23%)"]},
+{"at":25,"n":6,"start":"P: 150 €","with":["T: O que recebe | 150 €","T: O que devia receber | 180 €","T: Em falta por ano | 360 €"]},
+{"at":32,"n":1,"start":"T: O que verificar","with":["#### O que verificar"]},
+{"at":37,"n":1,"keep":true,"start":"P: A pensão não fica congelada","with":["#### E se não houver cláusula?"]}]}
