@@ -63,10 +63,11 @@
         '<label class="check"><input type="checkbox" id="pr-c1"> <span class="just">Peço o envio do relatório para este email e autorizo Miguel Costa Gomes, Advogado, a guardar o email e o relatório do cálculo para responder a este pedido, nos termos da <a href="../informacao-legal.html#privacidade" target="_blank">política de privacidade</a>. *</span></label>' +
         '<label class="check"><input type="checkbox" id="pr-c2"> <span class="just">Declaro que uso a ferramenta para a minha situação pessoal, e não no exercício de uma profissão, e aceito as <a href="condicoes-de-utilizacao.html" target="_blank">condições de utilização</a>. *</span></label>' +
         '<label class="check"><input type="checkbox" id="pr-c3"> <span class="just">Aceito receber, ocasionalmente, informação jurídica útil da MCG Advogado por email. É opcional e posso retirar este consentimento a qualquer momento.</span></label>' +
+        '<p class="pr-limite"><b>Atenção: só é possível pedir um relatório por dia.</b> Confirme os dados da simulação antes de enviar.</p>' +
         '<div class="err" id="pr-err"></div>' +
         '<div class="actions"><button type="button" class="btn btn-gold" id="pr-enviar">Enviar o relatório para o meu email</button></div>' +
         '<div id="pr-ok" class="pr-ok" hidden></div>' +
-        '<p class="small">' + (envio.limiteDiario === 1 ? 'Um relatório por dia' : 'Limite de ' + envio.limiteDiario + ' relatórios por dia') + ', com link válido durante ' + envio.validadeDias + ' dias. O relatório é pessoal e leva o seu email e a data em marca de água.</p>' +
+        '<p class="small">O link do relatório é válido durante ' + envio.validadeDias + ' dias. O relatório é pessoal e leva o seu email e a data em marca de água.</p>' +
         '</div>';
       var $ = function (id) { return el.querySelector('#' + id); };
       function erro(t) { var e = $('pr-err'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }

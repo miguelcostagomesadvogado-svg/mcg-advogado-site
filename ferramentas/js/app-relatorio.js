@@ -9,15 +9,15 @@
     $('rel-aviso').hidden = true;
     $('resultado').innerHTML = '<div class="alert">' + t + '</div>' + (contactar ? '' : '<div class="actions"><a class="btn btn-navy" href="./">Ver as ferramentas</a></div>');
     if (contactar) {
-      $('contacto-calc').querySelector('.sub').textContent = 'Fale connosco por WhatsApp ou por email. Analisamos a sua situação sem compromisso e respondemos em 24 horas úteis.';
-      var t2 = 'Olá Dr. Miguel, o link do meu relatório expirou e gostaria de falar sobre a minha situação.';
+      $('contacto-calc').querySelector('.sub').textContent = 'Se pretender que a sua situação seja analisada, fale connosco por WhatsApp ou por email. Respondemos em 24 horas úteis, sem compromisso.';
+      var t2 = 'Olá Dr. Miguel, gostaria de uma análise sem compromisso da minha situação.';
       $('rel-wa').textContent = 'Falar por WhatsApp';
       $('rel-wa').href = 'https://wa.me/351960225890?text=' + encodeURIComponent(t2);
-      $('rel-mail').href = 'mailto:miguelcostagomes-11209P@adv.oa.pt?subject=' + encodeURIComponent('Relatório expirado — pedido de análise') + '&body=' + encodeURIComponent(t2);
+      $('rel-mail').href = 'mailto:miguelcostagomes-11209P@adv.oa.pt?subject=' + encodeURIComponent('Pedido de análise sem compromisso') + '&body=' + encodeURIComponent(t2);
     } else $('contacto-calc').hidden = true;
   }
   if (!p) return falha('Este link de relatório não é válido. Confirme que abriu o link completo enviado por email, ou faça uma nova simulação.');
-  if (MCG.pedido.expirado(p, Date.now(), MCG.envio.validadeDias)) return falha('Este link de relatório expirou: é válido durante ' + MCG.envio.validadeDias + ' dias. Para rever o relatório e a sua situação, contacte o escritório.', true);
+  if (MCG.pedido.expirado(p, Date.now(), MCG.envio.validadeDias)) return falha('Este link de relatório expirou: os relatórios ficam disponíveis durante ' + MCG.envio.validadeDias + ' dias. Se quiser que a sua situação seja analisada por um advogado, peça uma análise sem compromisso.', true);
   var fer = MCG.pedido.FERRAMENTAS[p.f];
   var res = MCG.regras[fer.regras].calcular(p.d);
   if (res.erro) return falha('Não foi possível refazer o cálculo: ' + MCG.esc(res.erro));

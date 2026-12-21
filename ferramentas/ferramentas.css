@@ -124,3 +124,4 @@
 }
 .rel-pessoal { text-align: left; }
 @media print { .rel-regras td:first-child { width: 55%; } .rel-regras td:last-child { width: 45%; } }
+.pr-limite { text-align: left; background: var(--card); border: 1px solid var(--brass); border-radius: var(--r); padding: .6rem .8rem; font-size: .93rem; }
