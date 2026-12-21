@@ -2,7 +2,7 @@
 'use strict';
 const path = require('path');
 const js = (f) => require(path.join(__dirname, '..', 'ferramentas', 'js', f));
-js('mcg-engine.js'); js('tabela-remicao.js'); js('regras-acidentes-trabalho.js'); js('regras-despedimento.js');
+js('mcg-engine.js'); js('tabela-remicao.js'); js('regras-acidentes-trabalho.js'); js('regras-despedimento.js'); js('config-envio.js'); js('mcg-relatorio.js');
 const MCG = globalThis.MCG;
 let falhas = 0, n = 0;
 function igual(nome, obtido, esperado, tol = 0.01) {
@@ -90,6 +90,24 @@ igual('DESP base limitada a 20 RMMG (2025: 870)', r.kpis[0].valor, Math.min(240 
 // Caso J: conferência do recibo
 r = desp.calcular({ modalidade: 'extincao', admissao: '2024-01-01', cessacao: '2025-12-31', rb: 1000, avisoDias: 30, diasFeriasNaoGozados: 0, subFeriasEmFalta: false, recibo: { compensacao: 500, propFerias: 1000, propSubFerias: 1000, natal: 1000 } });
 igual('DESP conferência: falta 433,33 de compensação', r.conferencia.diferenca, 1000 / 30 * 14 * 2 - 500);
+
+/* ---------- Relatório por email: link e limites ---------- */
+function ok(nome, cond) { n++; if (!cond) { falhas++; console.log('FALHA  ' + nome); } else console.log('ok     ' + nome); }
+const P = MCG.pedido, CFG = MCG.envio;
+const dadosD = { modalidade: 'coletivo', admissao: '2015-03-01', cessacao: '2025-02-28', rb: 1200, recibo: {} };
+const cod = P.codificar({ f: 'desp', e: 'joão@exemplo.pt', t: '2026-12-21T10:00:00Z', d: dadosD });
+const dec = P.descodificar(cod);
+ok('Link: só usa caracteres seguros para URL', /^[A-Za-z0-9_-]+$/.test(cod));
+ok('Link: descodifica email com acentos e dados', dec && dec.e === 'joão@exemplo.pt' && dec.d.rb === 1200);
+igual('Link: o cálculo refeito a partir do link é igual ao original', MCG.regras.despedimento.calcular(dec.d).kpis[0].valor, MCG.regras.despedimento.calcular(dadosD).kpis[0].valor);
+ok('Link: recusa link inválido', P.descodificar('xx') === null && P.descodificar('') === null);
+ok('Link: recusa ferramenta desconhecida', P.descodificar(P.codificar({ f: 'zz', e: 'a@b.pt', t: '2026-12-21', d: {} })) === null);
+ok('Link: expira ao fim de 7 dias', P.expirado(dec, Date.parse('2026-12-28T10:00:01Z'), CFG.validadeDias) && !P.expirado(dec, Date.parse('2026-12-28T09:00:00Z'), CFG.validadeDias));
+let t0 = Date.parse('2026-12-21T09:00:00Z'), e = null, rr;
+for (let i = 0; i < CFG.limiteDiario; i++) { rr = P.podePedir(e, 'a@b.pt', t0 + i * 60000, CFG); ok('Limite: pedido ' + (i + 1) + ' aceite', rr.ok); e = rr.estado; }
+ok('Limite: pedido acima do limite diário recusado', !P.podePedir(e, 'outro@b.pt', t0 + 300000, CFG).ok);
+ok('Limite: pedido com menos de 30 s recusado', !P.podePedir(P.podePedir(null, 'a@b.pt', t0, CFG).estado, 'a@b.pt', t0 + 5000, CFG).ok);
+ok('Limite: no dia seguinte volta a aceitar', P.podePedir(e, 'a@b.pt', t0 + 86400000, CFG).ok);
 
 console.log('\n' + (n - falhas) + '/' + n + ' testes passaram.');
 process.exit(falhas ? 1 : 0);

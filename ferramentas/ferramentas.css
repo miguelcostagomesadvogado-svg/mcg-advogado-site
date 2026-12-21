@@ -99,3 +99,29 @@
   .rel-tab tr { break-inside: avoid; }
   a { text-decoration: none; }
 }
+
+/* relatório completo por email */
+.rel-bloqueado { border: 1px dashed var(--brass); border-radius: var(--r); padding: 1rem 1.1rem; display: grid; gap: .6rem; background: var(--paper-2); }
+.rel-bloqueado > b { font-family: var(--f-display); font-weight: 400; font-size: 1.15rem; }
+.rel-bloqueado ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .2rem; color: var(--muted); font-size: .93rem; }
+.pedido-rel { display: grid; gap: .75rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+.pedido-rel h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; }
+.pedido-rel .check { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; font-size: .9rem; }
+.pedido-rel .check input { width: auto; flex: none; margin-top: .25rem; }
+.pr-armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.pr-ok { border-left: 4px solid var(--brass); background: var(--card); padding: .7rem .9rem; border-radius: var(--r); font-size: .93rem; }
+.rel-pessoal { font-size: .88rem; border-left: 3px solid var(--brass); padding-left: .7rem; color: var(--muted); }
+.rel { position: relative; }
+.marca-agua { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; opacity: .07; }
+.marca-agua > div { position: absolute; inset: -25% -60%; display: flex; flex-direction: column; justify-content: space-around; align-items: center; transform: rotate(-24deg); }
+.marca-agua span { white-space: nowrap; font-size: 1.05rem; font-weight: 600; color: var(--ink); letter-spacing: .02em; }
+.rel > *:not(.marca-agua) { position: relative; z-index: 1; }
+@media print {
+  .marca-agua { position: fixed; inset: 0; opacity: .1; }
+  .marca-agua > div { inset: -10% -40%; transform: rotate(-30deg); }
+  .marca-agua span { color: #000; font-size: 12pt; }
+  .rel-pessoal { color: #000; }
+}
+.rel-pessoal { text-align: left; }
+@media print { .rel-regras td:first-child { width: 55%; } .rel-regras td:last-child { width: 45%; } }
+.pr-limite { text-align: left; background: var(--card); border: 1px solid var(--brass); border-radius: var(--r); padding: .6rem .8rem; font-size: .93rem; }

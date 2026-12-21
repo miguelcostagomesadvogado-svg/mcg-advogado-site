@@ -17,3 +17,24 @@ Ferramentas jurídicas em `/ferramentas/` (HTML estático, sem servidor). Os cá
 1. Criar `ferramentas/js/regras-<area>.js` com `MCG.registarRegras([...])` e uma função `calcular(entradas)` que devolve `MCG.novoResultado(...)` preenchido (parcelas com fórmula e base legal, alertas, pressupostos, limitações).
 2. Criar a página `ferramentas/<area>.html` a partir de uma das existentes e o respetivo `app-<area>.js`.
 3. Acrescentar casos a `_testes/ferramentas.test.js`, o cartão em `ferramentas/index.html`, o `sitemap.xml` e o `llms.txt`.
+
+## Relatório completo por email (dez. 2026)
+
+Decisão do Dr. Miguel: os cálculos continuam no navegador (sem servidor). Para travar o uso em massa:
+
+- **Resumo livre, relatório completo por email.** Na calculadora aparecem só os totais. O relatório completo (parcelas, fórmulas, artigos, pressupostos, PDF) abre em `ferramentas/relatorio.html#r=…`, por um link que só chega ao email indicado. Os dados vão no fragmento `#`, que o navegador não envia a servidor nenhum; o cálculo é refeito no navegador (`js/app-relatorio.js`).
+- **Consentimentos separados** (`js/mcg-relatorio.js`): envio do relatório (obrigatório), uso pessoal + condições de utilização (obrigatório), comunicações informativas (opcional, desmarcado).
+- **Limites** (decisão do Dr. Miguel): 1 relatório por dia por navegador e por email, 30 s entre pedidos, campo-armadilha para robôs, link válido 7 dias; o aviso «só é possível pedir um relatório por dia» tem de estar bem visível. Decisão do Dr. Miguel: não pôr frases a pedir para guardar o PDF nem a convidar a pessoa a contactar o escritório para reaver o relatório; o link expirado só sugere a análise sem compromisso (`js/config-envio.js`). No navegador são barreiras que dissuadem; o limite de 1 por dia por email é também verificado no Apps Script (abaixo).
+- **Marca de água** no ecrã e em todas as páginas do PDF: «MCG Advogado · estimativa para uso pessoal · email · data do pedido».
+- **Condições de utilização**: `ferramentas/condicoes-de-utilizacao.html`. Política de privacidade: parágrafo «Ferramentas jurídicas e relatório por email» em `informacao-legal.html`.
+
+### Ligar o envio (Google Apps Script, gratuito)
+
+O envio é feito pela conta Google do escritório, sem custos nem subscrições. O código está em `_docs/apps-script-relatorios.gs`. Em cada pedido: verifica o limite (1 por dia por email, controlado na folha de cálculo, ou seja, do lado do servidor), guarda o relatório completo em PDF no Google Drive (pasta «MCG Ferramentas — relatórios»), regista o pedido numa folha de cálculo com os consentimentos, envia o email à pessoa (com o link, válido 7 dias) e às 20h envia ao escritório um resumo dos pedidos do dia com os PDF. Cada pedido gasta 1 email: uma conta Gmail gratuita permite cerca de 100 por dia; com Google Workspace (pago) passa para cerca de 1500. Se a quota acabar, o site avisa a pessoa para tentar no dia seguinte.
+
+1. Em script.google.com, com a conta Google do escritório: Novo projeto, colar o conteúdo de `_docs/apps-script-relatorios.gs`, guardar.
+2. Pôr a capa da página de Facebook em `img/banner-email.jpg` (620 px de largura ou mais). Escolher a função `instalar` e carregar em Executar. Autorizar (Gmail, Drive, Folhas de cálculo). Cria a pasta, a folha de cálculo e o resumo diário das 20h.
+3. Implementar → Nova implementação → tipo «Aplicação Web». Executar como: «Eu». Quem tem acesso: «Qualquer pessoa». Implementar e copiar o URL que termina em `/exec`.
+4. Colar esse URL em `urlServico`, em `ferramentas/js/config-envio.js`.
+
+Os dados do pedido (email, relatório, consentimentos) ficam no Google Drive do escritório; a Google atua como subcontratante.
