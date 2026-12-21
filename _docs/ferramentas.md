@@ -33,7 +33,7 @@ Decisão do Dr. Miguel: os cálculos continuam no navegador (sem servidor). Para
 O envio é feito pela conta Google do escritório, sem custos nem subscrições. O código está em `_docs/apps-script-relatorios.gs`. Em cada pedido: verifica o limite (1 por dia por email, controlado na folha de cálculo, ou seja, do lado do servidor), guarda o relatório completo em PDF no Google Drive (pasta «MCG Ferramentas — relatórios»), regista o pedido numa folha de cálculo com os consentimentos, envia o email à pessoa (com o link, válido 7 dias) e às 20h envia ao escritório um resumo dos pedidos do dia com os PDF. Cada pedido gasta 1 email: uma conta Gmail gratuita permite cerca de 100 por dia; com Google Workspace (pago) passa para cerca de 1500. Se a quota acabar, o site avisa a pessoa para tentar no dia seguinte.
 
 1. Em script.google.com, com a conta Google do escritório: Novo projeto, colar o conteúdo de `_docs/apps-script-relatorios.gs`, guardar.
-2. Escolher a função `instalar` e carregar em Executar. Autorizar (Gmail, Drive, Folhas de cálculo). Cria a pasta, a folha de cálculo e o resumo diário das 20h.
+2. Pôr a capa da página de Facebook em `img/banner-email.jpg` (620 px de largura ou mais). Escolher a função `instalar` e carregar em Executar. Autorizar (Gmail, Drive, Folhas de cálculo). Cria a pasta, a folha de cálculo e o resumo diário das 20h.
 3. Implementar → Nova implementação → tipo «Aplicação Web». Executar como: «Eu». Quem tem acesso: «Qualquer pessoa». Implementar e copiar o URL que termina em `/exec`.
 4. Colar esse URL em `urlServico`, em `ferramentas/js/config-envio.js`.
 

@@ -14,7 +14,8 @@
  */
 
 var EMAIL_ESCRITORIO = 'miguelcostagomes-11209P@adv.oa.pt'; // recebe o aviso de cada pedido e as respostas das pessoas
-var NOME_REMETENTE = 'MCG Advogado';
+var NOME_REMETENTE = 'Miguel Costa Gomes · MCG Advogado';
+var BANNER = 'https://mcgadvogado.pt/img/banner-email.jpg'; // capa da página de Facebook, mostrada no topo do email ('' para não mostrar)
 var LIMITE_POR_EMAIL_DIA = 1;
 var NOME_PASTA = 'MCG Ferramentas — relatórios';
 var NOME_FOLHA = 'MCG Ferramentas — pedidos de relatório';
@@ -58,15 +59,55 @@ function doPost(e) {
   }
 }
 
+/* Email à pessoa, no modelo dos emails do escritório (cabeçalho MCG ADVOGADO, texto em Georgia, assinatura com redes sociais). */
 function emailPessoa(p) {
-  return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#14223b;max-width:560px">' +
-    '<p>Olá,</p><p>Obrigado por usar as ferramentas jurídicas da MCG Advogado. O relatório completo da sua simulação (' + esc(p.ferramenta) + ') está pronto.</p>' +
-    '<p style="margin:22px 0"><a href="' + esc(p.link) + '" style="background:#c9a24a;color:#14223b;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:bold">Ver o relatório completo</a></p>' +
-    '<p style="font-size:13px;color:#555">O link é pessoal e válido durante ' + Number(p.validadeDias || 7) + ' dias. Só é possível pedir um relatório por dia.</p>' +
-    '<p><b>Resumo</b><br>' + esc(p.resumo).replace(/\n/g, '<br>') + '</p>' +
-    '<p style="background:#f3efe6;border-left:4px solid #c9a24a;padding:10px 12px">Este resultado serve apenas para uma primeira avaliação e não deve ser apresentado como o valor final a reclamar. É sempre preferível que o contacto com a outra parte seja feito por advogado.</p>' +
-    '<p>Se quiser que analisemos a sua situação, sem compromisso, basta responder a este email ou escrever-nos por WhatsApp para o +351 960 225 890.</p>' +
-    '<p>Miguel Costa Gomes<br>Advogado, C.P. 11209P<br><a href="https://mcgadvogado.pt">mcgadvogado.pt</a></p></div>';
+  var P = 'font-family:Georgia,serif;font-size:16px;color:#1d2433;line-height:1.5;margin:0 0 14px';
+  var linhas = String(p.resumo || '').split('\n'), titulo = linhas.shift() || '';
+  var tabela = linhas.map(function (l) {
+    var i = l.lastIndexOf(': '), k = i > 0 ? l.slice(0, i) : l, v = i > 0 ? l.slice(i + 2) : '';
+    var total = /^Total/i.test(k);
+    return '<tr><td style="padding:9px 12px;border-bottom:1px solid #e4dccb;font-family:Georgia,serif;font-size:15px;color:#1d2433' + (total ? ';font-weight:bold' : '') + '">' + esc(k) + '</td>' +
+      '<td align="right" style="padding:9px 12px;border-bottom:1px solid #e4dccb;font-family:Georgia,serif;font-size:15px;white-space:nowrap;color:' + (total ? '#14223b;font-weight:bold' : '#1d2433') + '">' + esc(v) + '</td></tr>';
+  }).join('');
+  var botao = function (href, icone, texto) {
+    return '<td width="50%" style="padding:0 6px 8px 0"><a href="' + href + '" style="display:block;background-color:#14223b;border-radius:3px;padding:10px;text-decoration:none;color:#ffffff;white-space:nowrap" target="_blank">' +
+      '<span style="display:inline-block;width:16px;text-align:center;vertical-align:middle;font-size:14px;font-weight:bold;color:#c9a961">' + icone + '</span>' +
+      '<span style="vertical-align:middle;padding-left:9px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-family:Helvetica,Arial,sans-serif">' + texto + '</span></a></td>';
+  };
+  var remetente = Session.getEffectiveUser().getEmail();
+  return '<div style="background:#f4f1ea;padding:0;margin:0"><div style="max-width:620px;margin:0 auto;background:#ffffff">' +
+    '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:0"><tr><td bgcolor="#14223b" align="center" style="background-color:#14223b;padding:40px 16px 36px;text-align:center">' +
+    '<div style="font-family:Didot,\'Bodoni 72\',\'Bodoni MT\',Georgia,\'Times New Roman\',serif;font-size:32px;line-height:38px;letter-spacing:10px;color:#f4f1ea;padding-left:8px">MCG ADVOGADO</div>' +
+    '<div style="width:40px;height:1px;line-height:1px;font-size:0;background-color:#b8975a;margin:16px auto 14px">&nbsp;</div>' +
+    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;letter-spacing:5px;text-transform:uppercase;color:#a9b0bf;padding-left:4px">Miguel Costa Gomes</div>' +
+    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;letter-spacing:4px;text-transform:uppercase;color:#7f889b;padding:8px 0 0 4px">C.P. 11209P</div>' +
+    '</td></tr></table>' +
+    (BANNER ? '<a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes" target="_blank"><img src="' + BANNER + '" width="620" alt="MCG Advogado" style="display:block;width:100%;max-width:620px;height:auto;border:0"></a>' : '') +
+    '<div style="padding:28px 28px 8px">' +
+    '<p style="' + P + '">Exmo.(a) Senhor(a),</p>' +
+    '<p style="' + P + '">Agradeço a utilização das ferramentas jurídicas da MCG Advogado. O relatório completo da sua simulação de <b>' + esc(p.ferramenta) + '</b> já está disponível, com cada parcela, a fórmula usada e o artigo da lei aplicável.</p>' +
+    '<table cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 10px"><tr><td bgcolor="#14223b" style="background-color:#14223b;border-radius:3px">' +
+    '<a href="' + esc(p.link) + '" target="_blank" style="display:inline-block;padding:14px 26px;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#ffffff;text-decoration:none">Ver o relatório completo</a></td></tr></table>' +
+    '<p style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#7f889b;margin:0 0 22px">O link é pessoal e válido durante ' + Number(p.validadeDias || 7) + ' dias. Só é possível pedir um relatório por dia.</p>' +
+    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a8853f;font-weight:bold;margin:0 0 6px">' + esc(titulo) + '</div>' +
+    '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border-top:2px solid #a8853f;margin:0 0 22px">' + tabela + '</table>' +
+    '<div style="background:#f4f1ea;border-left:4px solid #b8975a;padding:14px 16px;margin:0 0 20px;font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#1d2433">' +
+    'Este resultado serve apenas para uma <b>primeira avaliação</b> e não deve ser apresentado como o valor final a reclamar. Por razões de transparência e segurança jurídica, é sempre preferível que o contacto com a seguradora, o empregador ou a outra parte seja feito por advogado.</div>' +
+    '<p style="' + P + '">Se pretender que analise a sua situação, sem compromisso, basta responder a este email ou escrever-me por WhatsApp.</p>' +
+    '<p style="' + P + '">Com os melhores cumprimentos,</p>' +
+    '<div style="border-top:2px solid #a8853f;padding-top:14px;margin-top:22px">' +
+    '<div style="font-family:Didot,\'Bodoni 72\',\'Bodoni MT\',Georgia,serif;font-size:19px;font-style:italic;color:#14223b">Miguel Costa Gomes</div>' +
+    '<div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#a8853f;font-weight:bold;padding:3px 0 12px">Advogado · Cédula profissional 11209P</div>' +
+    '<div style="padding:0 0 8px;white-space:nowrap;font-family:Helvetica,Arial,sans-serif"><a href="https://wa.me/351960225890" style="text-decoration:none" target="_blank"><span style="font-size:15px;color:#a8853f">☎︎</span><span style="padding-left:6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:#a8853f">WhatsApp</span><span style="padding-left:8px;font-size:14px;color:#14223b;text-decoration:underline">+351 960 225 890</span></a></div>' +
+    '<div style="padding:0 0 8px;white-space:nowrap;font-family:Helvetica,Arial,sans-serif"><a href="mailto:' + esc(remetente) + '" style="text-decoration:none" target="_blank"><span style="font-size:15px;color:#a8853f">✉︎</span><span style="padding-left:8px;font-size:14px;color:#14223b;text-decoration:underline">' + esc(remetente) + '</span></a></div>' +
+    '<table cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:360px;margin-top:8px">' +
+    '<tr>' + botao('https://mcgadvogado.pt', '◎', 'Site') + botao('https://mcgadvogado.pt/colaboracoes.html', '∞', 'Parcerias') + '</tr>' +
+    '<tr>' + botao('https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes', 'f', 'Facebook') + botao('https://www.instagram.com/mcg.advogado/', '◻', 'Instagram') + '</tr>' +
+    '<tr>' + botao('https://www.youtube.com/@mcgadvogado', '▶', 'YouTube') + botao('https://www.tiktok.com/@mcg.advogado', '♪', 'TikTok') + '</tr>' +
+    '<tr>' + botao('https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743', '☎︎', 'Canal WhatsApp') + botao('https://maps.google.com/?cid=12124822579866526412', '★', 'Avaliações') + '</tr>' +
+    '</table></div>' +
+    '<p style="font-family:Helvetica,Arial,sans-serif;font-size:11px;line-height:1.5;color:#9aa0ab;margin:24px 0 18px">Recebeu este email porque pediu um relatório em mcgadvogado.pt/ferramentas. Os seus dados são tratados nos termos da <a href="https://mcgadvogado.pt/informacao-legal.html#privacidade" style="color:#9aa0ab">política de privacidade</a>.</p>' +
+    '</div></div></div>';
 }
 
 function paginaPdf(p) {
