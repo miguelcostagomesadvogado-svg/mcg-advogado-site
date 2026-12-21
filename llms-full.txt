@@ -839,7 +839,7 @@ Administra os bens da herança até à partilha e tem de prestar contas aos outr
 
 **Vivo no estrangeiro. Posso tratar da herança sem ir a Portugal?**
 
-Sim. Pode passar uma procuração no consulado e acompanhar o processo por videochamada.
+Sim. Pode passar uma procuração e acompanhar o processo por videochamada.
 
 **O que é a habilitação de herdeiros?**
 
@@ -1144,7 +1144,7 @@ Esteja onde estiver · por videochamada, WhatsApp ou telefone
 - Representação fiscal junto das Finanças
 - Heranças e partilhas de bens em Portugal
 - Revisão e confirmação de sentenças estrangeiras, incluindo divórcios
-- Procurações passadas no consulado
+- Procurações para tratar de tudo à distância
 - Venda e problemas com imóveis em Portugal
 - Acompanhamento integral por videochamada
 
@@ -1152,7 +1152,6 @@ O que enviar para a consulta
 - Documento de identificação português
 - Documentos do assunto: sentença estrangeira, certidões, escrituras
 - Morada atual no estrangeiro
-- Contacto do consulado da sua área, para a procuração
 
 Se não tiver tudo, envie o que tiver. O resto trata-se depois.
 
@@ -1186,7 +1185,7 @@ Uma decisão de um país de fora da União Europeia só produz efeitos em Portug
 
 **Tenho de ir a Portugal para tratar do assunto?**
 
-Na maioria dos casos, não. Pode passar uma procuração no consulado e acompanhar tudo por videochamada.
+Na maioria dos casos, não. Pode passar uma procuração e acompanhar tudo por videochamada.
 
 **Como funciona a consulta à distância?**
 
@@ -1645,7 +1644,7 @@ Esteja onde estiver · por videochamada, WhatsApp ou telefone
 Pode tratar de uma herança em Portugal sem vir cá. Com uma procuração, o advogado representa-o nas Finanças, nos cartórios, nos bancos e, se for preciso, no tribunal, e acompanha tudo consigo por videochamada.
 
 ### O que pode fazer
-- Passe uma procuração, no consulado ou noutra forma válida no país onde vive
+- Passe uma procuração, com o texto indicado pelo advogado
 - Confirme que tem número de contribuinte português
 - Veja se precisa de representante fiscal em Portugal
 - Trate da habilitação de herdeiros, da participação às Finanças e da partilha à distância
@@ -2341,7 +2340,7 @@ Por Miguel Costa Gomes , advogado · 9 de dezembro de 2026
 
 Em resumo
 - Na maioria dos casos, não. Com uma procuração, um advogado em Portugal trata da herança por si, e o acompanhamento faz-se por videochamada.
-- A procuração pode ser passada no consulado português ou num notário do país onde vive, com apostila e tradução quando forem necessárias.
+- O texto da procuração é preparado pelo advogado, que lhe indica como a assinar no seu caso.
 - Precisa de número de contribuinte português. Quem vive fora da União Europeia, da Noruega, da Islândia e do Liechtenstein tem de designar representante fiscal ou aderir às notificações eletrónicas.
 - A participação do óbito e dos bens às Finanças cabe ao cabeça de casal e é feita até ao fim do terceiro mês seguinte ao do óbito.
 - O cônjuge ou unido de facto, os filhos, os netos, os pais e os avós estão isentos do imposto do selo. Os outros herdeiros pagam, em regra, 10 %.
@@ -2361,13 +2360,13 @@ Mesmo numa herança simples, há quase sempre os mesmos atos:
 
 Nenhum destes atos exige, em regra, que o herdeiro esteja em Portugal. Exige que alguém o represente com os poderes necessários.
 
-### A procuração: onde passar e o que deve dizer
+### A procuração: o que deve dizer
 
-Pode passá-la no consulado português da sua área ou num notário do país onde vive. A procuração passada num notário estrangeiro precisa, em regra, da apostila da Convenção da Haia, quando o país a aplica, e de tradução se não estiver em português. A do consulado sai pronta para ser usada em Portugal.
+A forma de assinar a procuração depende do país onde vive e do que é preciso fazer com ela: é-lhe indicada no seu caso.
 
-Mais importante do que o sítio é o conteúdo. Uma procuração genérica pode não chegar para fazer a partilha, vender ou registar um imóvel. Deve conter poderes para o representar nas Finanças, nos bancos, nas conservatórias e nos cartórios, para aceitar a herança, fazer a partilha, intervir num inventário e, se for o caso, vender.
+O mais importante é o conteúdo. Uma procuração genérica pode não chegar para fazer a partilha, vender ou registar um imóvel. Deve conter poderes para o representar nas Finanças, nos bancos, nas conservatórias e nos cartórios, para aceitar a herança, fazer a partilha, intervir num inventário e, se for o caso, vender.
 
-Vale a pena pedir o texto ao advogado antes de marcar o consulado. Evita uma segunda deslocação, que às vezes fica a centenas de quilómetros de casa.
+Vale a pena pedir o texto ao advogado antes de assinar. Evita ter de repetir a procuração.
 
 ### Número de contribuinte e representante fiscal
 
@@ -2401,7 +2400,7 @@ A isenção não dispensa a participação às Finanças, que tem de ser feita n
 
 A Ana (nome fictício) vive em Lyon há vinte anos. A mãe morreu em Barcelos em maio e deixou a casa onde vivia e uma conta num banco português. O irmão da Ana vive em Portugal e ficou como cabeça de casal.
 - Em junho, a Ana fala com o advogado por videochamada e envia por e-mail a certidão de óbito, o cartão de cidadão e o número de contribuinte.
-- Na semana seguinte, passa a procuração no consulado, com o texto que o advogado lhe enviou.
+- Na semana seguinte, assina a procuração, com o texto que o advogado lhe enviou.
 - Até 31 de agosto, o irmão faz a participação às Finanças. Como são filhos, nenhum dos dois paga imposto do selo.
 - Feita a habilitação de herdeiros, o banco desbloqueia a conta. Os irmãos acordam a partilha: o irmão fica com a casa e paga à Ana a diferença. A escritura e o registo fazem-se com a procuração.
 
@@ -2419,7 +2418,7 @@ A análise muda. Segundo as regras europeias, aplicáveis às mortes ocorridas d
 
 ### O que fazer, passo a passo
 - Falar com o advogado Por videochamada, enviando o que tiver: certidão de óbito, identificação, número de contribuinte e informação sobre os bens.
-- Passar a procuração Com o texto já preparado, no consulado ou num notário do país onde vive.
+- Passar a procuração Com o texto já preparado pelo advogado.
 - Tratar das Finanças Confirmar o número de contribuinte e a morada, designar representante fiscal se for preciso e fazer a participação dentro do prazo.
 - Habilitação de herdeiros e bancos Para identificar os herdeiros e desbloquear as contas.
 - Partilha e registo Por acordo ou por inventário, com o registo dos imóveis no fim.
@@ -2975,7 +2974,7 @@ Uma decisão de um país de fora da União Europeia só produz efeitos em Portug
 
 **Tenho de ir a Portugal para tratar do assunto?**
 
-Na maioria dos casos, não. Pode passar uma procuração no consulado e acompanhar tudo por videochamada.
+Na maioria dos casos, não. Pode passar uma procuração e acompanhar tudo por videochamada.
 
 **Como funciona a consulta à distância?**
 
