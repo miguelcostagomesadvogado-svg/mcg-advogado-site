@@ -165,7 +165,7 @@
       h.push('<div class="rel-bloqueado"><b>O relatório completo segue por email</b><ul>' +
         (res.parcelas.length ? '<li>' + res.parcelas.length + ' parcelas, cada uma com a fórmula e o artigo da lei</li>' : '') +
         (res.regrasUsadas.length ? '<li>' + res.regrasUsadas.length + ' regras jurídicas aplicadas, com a data de entrada em vigor</li>' : '') +
-        '<li>Pressupostos usados e limitações desta simulação</li><li>Relatório em PDF para guardar</li></ul><div id="pedido-relatorio"></div></div>');
+        '<li>Pressupostos usados e limitações desta simulação</li><li>Relatório em PDF</li></ul><div id="pedido-relatorio"></div></div>');
       h.push('<div class="aviso-legal"><b>Importante:</b> este resultado serve apenas para uma primeira avaliação e não deve ser apresentado como o valor final a reclamar. Não dispensa a análise do caso concreto por um advogado, e é sempre preferível que o contacto com a seguradora, o empregador ou a outra parte seja feito por advogado.</div>');
       h.push('<div class="actions no-print"><a class="btn btn-line" href="#contacto-calc">Pedir análise sem compromisso</a></div>');
       el.innerHTML = h.join('');

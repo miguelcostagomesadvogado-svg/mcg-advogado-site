@@ -102,10 +102,10 @@ ok('Link: descodifica email com acentos e dados', dec && dec.e === 'joão@exempl
 igual('Link: o cálculo refeito a partir do link é igual ao original', MCG.regras.despedimento.calcular(dec.d).kpis[0].valor, MCG.regras.despedimento.calcular(dadosD).kpis[0].valor);
 ok('Link: recusa link inválido', P.descodificar('xx') === null && P.descodificar('') === null);
 ok('Link: recusa ferramenta desconhecida', P.descodificar(P.codificar({ f: 'zz', e: 'a@b.pt', t: '2026-12-21', d: {} })) === null);
-ok('Link: expira ao fim de 30 dias', P.expirado(dec, Date.parse('2027-01-21T10:00:01Z'), 30) && !P.expirado(dec, Date.parse('2027-01-19T10:00:00Z'), 30));
+ok('Link: expira ao fim de 7 dias', P.expirado(dec, Date.parse('2026-12-28T10:00:01Z'), CFG.validadeDias) && !P.expirado(dec, Date.parse('2026-12-28T09:00:00Z'), CFG.validadeDias));
 let t0 = Date.parse('2026-12-21T09:00:00Z'), e = null, rr;
-for (let i = 0; i < 3; i++) { rr = P.podePedir(e, 'a@b.pt', t0 + i * 60000, CFG); ok('Limite: pedido ' + (i + 1) + ' aceite', rr.ok); e = rr.estado; }
-ok('Limite: 4.º pedido no mesmo dia recusado', !P.podePedir(e, 'outro@b.pt', t0 + 300000, CFG).ok);
+for (let i = 0; i < CFG.limiteDiario; i++) { rr = P.podePedir(e, 'a@b.pt', t0 + i * 60000, CFG); ok('Limite: pedido ' + (i + 1) + ' aceite', rr.ok); e = rr.estado; }
+ok('Limite: pedido acima do limite diário recusado', !P.podePedir(e, 'outro@b.pt', t0 + 300000, CFG).ok);
 ok('Limite: pedido com menos de 30 s recusado', !P.podePedir(P.podePedir(null, 'a@b.pt', t0, CFG).estado, 'a@b.pt', t0 + 5000, CFG).ok);
 ok('Limite: no dia seguinte volta a aceitar', P.podePedir(e, 'a@b.pt', t0 + 86400000, CFG).ok);
 

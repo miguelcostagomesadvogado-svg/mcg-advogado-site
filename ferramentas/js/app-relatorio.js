@@ -5,13 +5,19 @@
   var AVISO = {"at": "<p class=\"aviso-t\">Antes de contactar a seguradora ou o empregador</p><p>Esta ferramenta serve apenas para uma <b>primeira avaliação</b> da sua situação. Os valores são indicativos e <b>não devem ser apresentados à seguradora ou ao empregador como o valor final a reclamar</b>.</p><p>Por razões de transparência, segurança jurídica e salvaguarda dos seus direitos, é sempre preferível que o contacto com a seguradora e com o empregador seja feito por advogado. Assim evita aceitar uma alta, uma incapacidade ou uma proposta de pensão ou de capital que o prejudiquem, assegura que nenhuma prestação fica esquecida e a reclamação ganha outra autoridade, com menos incómodo e menos risco para si.</p><p><a href=\"#contacto-calc\">Pedir análise sem compromisso</a></p>", "desp": "<p class=\"aviso-t\">Antes de contactar o empregador</p><p>Esta ferramenta serve apenas para uma <b>primeira avaliação</b> da sua situação. Os valores são indicativos e <b>não devem ser apresentados ao empregador como o valor final a reclamar</b>.</p><p>Por razões de transparência, segurança jurídica e salvaguarda dos seus direitos, é sempre preferível que o contacto com o empregador seja feito por advogado. Assim evita assinar um acordo, um recibo de quitação ou uma carta que o prejudiquem, assegura que nenhum crédito fica esquecido e a reclamação ganha outra autoridade, com menos incómodo e menos risco para si, incluindo na relação com a empresa.</p><p><a href=\"#contacto-calc\">Pedir análise sem compromisso</a></p>"};
   var TITULO = { at: 'Relatório completo: acidente de trabalho', desp: 'Relatório completo: despedimento e contas finais' };
   var m = /[#&]r=([A-Za-z0-9_-]+)/.exec(location.hash), p = m && MCG.pedido.descodificar(m[1]);
-  function falha(t) {
+  function falha(t, contactar) {
     $('rel-aviso').hidden = true;
-    $('resultado').innerHTML = '<div class="alert">' + t + '</div><div class="actions"><a class="btn btn-navy" href="./">Ver as ferramentas</a></div>';
-    $('contacto-calc').hidden = true;
+    $('resultado').innerHTML = '<div class="alert">' + t + '</div>' + (contactar ? '' : '<div class="actions"><a class="btn btn-navy" href="./">Ver as ferramentas</a></div>');
+    if (contactar) {
+      $('contacto-calc').querySelector('.sub').textContent = 'Fale connosco por WhatsApp ou por email. Analisamos a sua situação sem compromisso e respondemos em 24 horas úteis.';
+      var t2 = 'Olá Dr. Miguel, o link do meu relatório expirou e gostaria de falar sobre a minha situação.';
+      $('rel-wa').textContent = 'Falar por WhatsApp';
+      $('rel-wa').href = 'https://wa.me/351960225890?text=' + encodeURIComponent(t2);
+      $('rel-mail').href = 'mailto:miguelcostagomes-11209P@adv.oa.pt?subject=' + encodeURIComponent('Relatório expirado — pedido de análise') + '&body=' + encodeURIComponent(t2);
+    } else $('contacto-calc').hidden = true;
   }
   if (!p) return falha('Este link de relatório não é válido. Confirme que abriu o link completo enviado por email, ou faça uma nova simulação.');
-  if (MCG.pedido.expirado(p, Date.now(), MCG.envio.validadeDias)) return falha('Este link de relatório expirou (é válido durante ' + MCG.envio.validadeDias + ' dias). Pode fazer uma nova simulação e pedir um novo relatório.');
+  if (MCG.pedido.expirado(p, Date.now(), MCG.envio.validadeDias)) return falha('Este link de relatório expirou: é válido durante ' + MCG.envio.validadeDias + ' dias. Para rever o relatório e a sua situação, contacte o escritório.', true);
   var fer = MCG.pedido.FERRAMENTAS[p.f];
   var res = MCG.regras[fer.regras].calcular(p.d);
   if (res.erro) return falha('Não foi possível refazer o cálculo: ' + MCG.esc(res.erro));

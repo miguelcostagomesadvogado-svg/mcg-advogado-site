@@ -24,7 +24,7 @@ Decisão do Dr. Miguel: os cálculos continuam no navegador (sem servidor). Para
 
 - **Resumo livre, relatório completo por email.** Na calculadora aparecem só os totais. O relatório completo (parcelas, fórmulas, artigos, pressupostos, PDF) abre em `ferramentas/relatorio.html#r=…`, por um link que só chega ao email indicado. Os dados vão no fragmento `#`, que o navegador não envia a servidor nenhum; o cálculo é refeito no navegador (`js/app-relatorio.js`).
 - **Consentimentos separados** (`js/mcg-relatorio.js`): envio do relatório (obrigatório), uso pessoal + condições de utilização (obrigatório), comunicações informativas (opcional, desmarcado).
-- **Limites**: 3 relatórios por dia por navegador e por email, 30 s entre pedidos, campo-armadilha para robôs, link válido 30 dias (`js/config-envio.js`). São barreiras do lado do navegador: dissuadem, não impedem quem saiba programar. Complementar com os limites do EmailJS (abaixo).
+- **Limites** (decisão do Dr. Miguel): 1 relatório por dia por navegador e por email, 30 s entre pedidos, campo-armadilha para robôs, link válido 7 dias; depois disso a página do relatório encaminha para o contacto com o escritório. Não pôr no email frases a pedir para guardar o PDF: se a pessoa o perder, deve contactar o escritório (`js/config-envio.js`). São barreiras do lado do navegador: dissuadem, não impedem quem saiba programar. Complementar com os limites do EmailJS (abaixo).
 - **Marca de água** no ecrã e em todas as páginas do PDF: «MCG Advogado · estimativa para uso pessoal · email · data do pedido».
 - **Condições de utilização**: `ferramentas/condicoes-de-utilizacao.html`. Política de privacidade: parágrafo «Ferramentas jurídicas e relatório por email» em `informacao-legal.html`.
 
@@ -36,7 +36,7 @@ Enquanto `js/config-envio.js` tiver os campos vazios, funciona em modo de demons
 2. Email Templates → Create. Campos: **To** `{{email}}`; **Bcc** o email do escritório (fica com cópia de cada pedido = registo do contacto); **Reply-To** o email do escritório; **Subject** `O seu relatório: {{ferramenta}}`. Corpo sugerido:
 
    > Olá,
-   > Obrigado por usar as ferramentas da MCG Advogado. O relatório completo da sua simulação está aqui: {{link}} (válido durante 30 dias).
+   > Obrigado por usar as ferramentas da MCG Advogado. O relatório completo da sua simulação está aqui: {{link}} (válido durante 7 dias). Depois disso, ou se perder este email, contacte o escritório.
    > Resumo: {{resumo}}
    > Este resultado serve apenas para uma primeira avaliação e não deve ser apresentado como o valor final a reclamar. É sempre preferível que o contacto com a outra parte seja feito por advogado. Se quiser, responda a este email para pedir uma análise sem compromisso.
    > Miguel Costa Gomes, advogado, C.P. 11209P

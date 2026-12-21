@@ -43,8 +43,8 @@
     podePedir: function (estado, email, agoraMs, cfg) {
       var hoje = dia(agoraMs), e = String(email).trim().toLowerCase();
       var s = estado && estado.dia === hoje ? estado : { dia: hoje, n: 0, ultimo: 0, emails: {} };
+      if (s.n >= cfg.limiteDiario || (s.emails[e] || 0) >= cfg.limiteDiario) return { ok: false, motivo: (cfg.limiteDiario === 1 ? 'Já pediu hoje um relatório.' : 'Atingiu o limite de ' + cfg.limiteDiario + ' relatórios por dia.') + ' Para outra simulação, peça uma análise sem compromisso ou volte amanhã.', estado: s };
       if (s.ultimo && agoraMs - s.ultimo < cfg.intervaloSegundos * 1000) return { ok: false, motivo: 'Aguarde alguns segundos antes de pedir outro relatório.', estado: s };
-      if (s.n >= cfg.limiteDiario || (s.emails[e] || 0) >= cfg.limiteDiario) return { ok: false, motivo: 'Atingiu o limite de ' + cfg.limiteDiario + ' relatórios por dia. Pode voltar a pedir amanhã ou pedir já uma análise sem compromisso.', estado: s };
       var novo = { dia: hoje, n: s.n + 1, ultimo: agoraMs, emails: Object.assign({}, s.emails) };
       novo.emails[e] = (novo.emails[e] || 0) + 1;
       return { ok: true, estado: novo };
@@ -66,7 +66,7 @@
         '<div class="err" id="pr-err"></div>' +
         '<div class="actions"><button type="button" class="btn btn-gold" id="pr-enviar">Enviar o relatório para o meu email</button></div>' +
         '<div id="pr-ok" class="pr-ok" hidden></div>' +
-        '<p class="small">Limite de ' + envio.limiteDiario + ' relatórios por dia. O relatório é pessoal e leva o seu email e a data em marca de água.</p>' +
+        '<p class="small">' + (envio.limiteDiario === 1 ? 'Um relatório por dia' : 'Limite de ' + envio.limiteDiario + ' relatórios por dia') + ', com link válido durante ' + envio.validadeDias + ' dias. O relatório é pessoal e leva o seu email e a data em marca de água.</p>' +
         '</div>';
       var $ = function (id) { return el.querySelector('#' + id); };
       function erro(t) { var e = $('pr-err'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }

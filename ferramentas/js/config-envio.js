@@ -5,8 +5,8 @@
   var MCG = root.MCG = root.MCG || {};
   MCG.envio = {
     emailjs: { publicKey: '', serviceId: '', templateId: '' },
-    limiteDiario: 3,        // relatórios por dia, por navegador e por email
+    limiteDiario: 1,        // relatórios por dia, por navegador e por email
     intervaloSegundos: 30,  // tempo mínimo entre dois pedidos
-    validadeDias: 30        // o link do relatório deixa de abrir ao fim deste prazo
+    validadeDias: 7         // o link do relatório deixa de abrir ao fim deste prazo
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
