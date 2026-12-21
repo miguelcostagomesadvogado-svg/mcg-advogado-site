@@ -46,7 +46,10 @@
 - [Portugueses no estrangeiro (emigrantes)](https://mcgadvogado.pt/portugueses-no-estrangeiro.html): Representação global em Portugal para emigrantes, incluindo a representação forense e a representação fiscal, de forma integrada. Heranças, casas, divórcios e assuntos em Portugal tratados à distância.
 - Entre outras questões de contencioso.
 
-## Calculadora e situações frequentes
+## Calculadoras e situações frequentes
+- [Ferramentas jurídicas gratuitas (MCG Legal Tools)](https://mcgadvogado.pt/ferramentas/): calculadoras com fórmula, base legal e relatório em PDF; os cálculos são feitos no navegador e nada é guardado.
+- [Calculadora de acidentes de trabalho (Lei n.º 98/2009)](https://mcgadvogado.pt/ferramentas/acidentes-de-trabalho.html): incapacidade temporária, pensão por incapacidade permanente, capital de remição (Portaria n.º 11/2000), morte e agravamento do art. 18.º.
+- [Calculadora de despedimento e contas finais](https://mcgadvogado.pt/ferramentas/despedimento.html): compensação com os regimes de transição (Leis n.º 69/2013 e 13/2023), férias, subsídios, Natal, formação e conferência do recibo final.
 - [Calculadora gratuita da atualização da pensão de alimentos (IPC do INE)](https://mcgadvogado.pt/calculadora-pensao-alimentos.html)
 - [A seguradora deu-me alta, mas ainda tenho dores](https://mcgadvogado.pt/seguradora-deu-alta.html)
 - [Quero divorciar-me](https://mcgadvogado.pt/divorcio.html)
