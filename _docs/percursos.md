@@ -42,3 +42,8 @@ Já existia e a auditoria não viu: menu igual em todas as páginas, índice «N
 
 ## Orientador de avenças (22 dez. 2026)
 Em `avencas.html`, secção «Encontre o pacote que lhe serve»: duas perguntas (o que pretende, onde reside) e o pacote indicado. O mapa está em `menu.js` (`MAPA`); o nome, a descrição e o preço são lidos do cartão do pacote na própria página.
+
+## Página inicial arrumada (22 dez. 2026, a pedido do Dr. Miguel)
+- Ordem das secções: situações, ferramentas, escritório, advogado, consulta, honorários, avaliações, marcar consulta, avenças, MCG Semanal, perguntas.
+- «Marcar consulta» com mais peso no topo (`.btn-main`) e repetido no fim de «Como funciona a consulta» e das avaliações.
+- Retiradas repetições de «esteja onde estiver», «24 horas úteis», «videochamada, WhatsApp ou telefone», «+20 anos» e das línguas.
