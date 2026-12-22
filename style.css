@@ -675,3 +675,20 @@ ul.checklist input:checked + span { color: var(--muted); text-decoration: line-t
 .ask-path { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; }
 .ask-path a { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); text-decoration: none; text-align: left; }
 .ask-path a::after { content: "→"; color: var(--brass); }
+
+/* v6 (dez. 2026): orientador em dois passos e assinatura de confiança */
+.ori { display: grid; gap: .8rem; padding-bottom: 1.1rem; margin-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.ori-t { font-weight: 600; text-align: left; }
+.ori-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.ori-campos label { display: grid; gap: .35rem; font-weight: 400; font-size: .9rem; color: var(--muted); text-align: left; }
+.ori-campos select { width: 100%; min-height: 46px; font: inherit; font-size: 1rem; color: var(--text); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: .5rem .7rem; }
+.ori-campos select:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+.ori-out { counter-reset: o; }
+.ori-out li { counter-increment: o; }
+.ori-out a::before { content: counter(o) "."; color: var(--brass); font-family: var(--f-display); margin-right: .6rem; }
+.ori-out a { justify-content: flex-start; }
+.ori-out a::after { margin-left: auto; }
+@media (max-width: 560px) { .ori-campos { grid-template-columns: minmax(0, 1fr); } }
+.confia a { text-decoration: none; }
+.confia a:hover { text-decoration: underline; }
+.confia .stars { color: var(--brass); }

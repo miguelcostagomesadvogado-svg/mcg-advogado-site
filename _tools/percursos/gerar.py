@@ -58,8 +58,8 @@ AREAS = {
                    L("herdeiros-em-desacordo.html", "Os herdeiros não se entendem"),
                    L("heranca-em-portugal-vivo-fora.html", "Herdei em Portugal, mas vivo fora")],
         contas=[],
-        guias=[L("guias/heranca-emigrantes.html", "Guia: herdou em Portugal e vive no estrangeiro"),
-               L("blog/habilitacao-de-herdeiros.html", "Artigo: habilitação de herdeiros, passo a passo"),
+        guias=[L("blog/habilitacao-de-herdeiros.html", "Artigo: habilitação de herdeiros, passo a passo"),
+               L("guias/heranca-emigrantes.html", "Guia: herdou em Portugal e vive no estrangeiro"),
                L("blog/venda-casa-heranca-sem-acordo-herdeiros.html", "Artigo: vender a casa da herança sem acordo"),
                L("blog/vivo-no-estrangeiro-heranca-em-portugal.html", "Artigo: tratar da herança sem vir a Portugal")],
         semanal=[L(SEMANAL[3], "N.º 3: casa de herança parada? Qualquer herdeiro vai poder pedir a venda"),
@@ -353,6 +353,70 @@ def menu_en(f):
     return s != o
 
 
+ORI_I, ORI_F = "<!-- orientador:inicio -->", "<!-- orientador:fim -->"
+
+
+def orientador(s):
+    """Página inicial: escolher a área e a situação e ver o percurso recomendado."""
+    import json
+    s = re.sub(re.escape(ORI_I) + r".*?" + re.escape(ORI_F) + r"\n?\s*", "", s, flags=re.S)
+    dados = []
+    for titulo, ks in MENU_GRUPOS:
+        for k in ks:
+            a = AREAS[k]
+            passos = []
+            if a["contas"]: passos.append([a["contas"][0][0], "Faça as contas: " + a["contas"][0][1].split(": ", 1)[-1]])
+            guia = a["guias"][0] if a["guias"] else None
+            if guia: passos.append([guia[0], "Prepare-se: " + guia[1].split(": ", 1)[-1]])
+            if a.get("gratis"): passos.append(["https://wa.me/351960225890", "Fale com o advogado: contacto sem compromisso"])
+            else: passos.append(["consulta-juridica.html", "Fale com o advogado: como funciona a consulta"])
+            sit = [[h, t] for h, t in a["situacoes"] if h == a["area"] or all(h != AREAS[x]["area"] for x in AREAS)]
+            dados.append(dict(n=a["nome"], s=sit, p=passos))
+    opcoes = "".join(f'<option value="{i}">{e(d["n"])}</option>' for i, d in enumerate(dados))
+    bloco_o = (f'{ORI_I}\n      <div class="ori" id="orientador">\n'
+               f'        <p class="ori-t">Diga-nos em dois passos o que se passa.</p>\n'
+               f'        <div class="ori-campos"><label for="ori-area">1. Área do problema<select id="ori-area"><option value="">Escolha a área</option>{opcoes}</select></label>'
+               f'<label for="ori-sit">2. O que aconteceu?<select id="ori-sit" disabled><option value="">Escolha primeiro a área</option></select></label></div>\n'
+               f'        <ol class="ask-path ori-out" id="ori-out" hidden aria-live="polite"></ol>\n'
+               f'        <script type="application/json" id="ori-dados">{json.dumps(dados, ensure_ascii=False, separators=(",", ":"))}</script>\n'
+               f'      </div>\n      {ORI_F}\n      ')
+    i = s.find('<label for="ask-txt">')
+    assert i > 0
+    return s[:i] + bloco_o + s[i:]
+
+
+def confianca(P, s, nota):
+    """Assinatura de confiança: a nota do Google no cartão «Quem trata do seu caso»."""
+    s = re.sub(r'\s*<p class="small confia">.*?</p>', "", s, flags=re.S)
+    if not nota: return s
+    casa = P or "./"
+    linha = (f'\n    <p class="small confia"><a href="{casa}#avaliacoes"><b>{nota[0]} <span class="stars" aria-hidden="true">★★★★★</span></b> '
+             f'{nota[1]}</a></p>')
+    return re.sub(r'(<aside class="card card-plain" aria-label="Quem trata do seu caso">.*?)(\s*</aside>)', lambda m: m[1] + linha + m[2], s, count=1, flags=re.S)
+
+
+def migalhas(f, s):
+    """Dados estruturados do caminho (BreadcrumbList) nas páginas que ainda não os têm."""
+    import json
+    s = re.sub(r'<script type="application/ld\+json" data-gerado="migalhas">.*?</script>\n?', "", s, flags=re.S)
+    nav = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', s, re.S)
+    if not nav or "BreadcrumbList" in s: return s
+    base = "" if ("<base " in s or "/" not in f) else os.path.dirname(f) + "/"
+    itens = []
+    for h, t in re.findall(r'<a href="([^"]*)">(.*?)</a>', nav[1], re.S):
+        alvo = os.path.normpath(os.path.join(base, h)) if h not in ("./", "../") or base else "."
+        if h == "../" and base: alvo = "."
+        url = "https://mcgadvogado.pt/" + ("" if alvo == "." else alvo + ("/" if h.endswith("/") else ""))
+        itens.append((texto(t), url))
+    ultimo = texto(nav[1].split("</span>")[-1])
+    if ultimo: itens.append((ultimo, "https://mcgadvogado.pt/" + (f[:-len("index.html")] if f.endswith("index.html") else f)))
+    if len(itens) < 2: return s
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(itens)]}
+    tag = '<script type="application/ld+json" data-gerado="migalhas">' + json.dumps(ld, ensure_ascii=False) + "</script>\n"
+    return s.replace("</head>", tag + "</head>", 1)
+
+
 def tratar(f):
     s = o = open(f, encoding="utf-8").read()
     P = prefixo(f, s)
@@ -395,11 +459,21 @@ def tratar(f):
         if i < 0: i = s.find("</main>")
         s = s[:i] + novo + s[i:]
     s = listas(f, indice(f, s))
+    s = migalhas(f, confianca(P, s, NOTA))
+    if f == "index.html": s = orientador(s)
     if s != o: open(f, "w", encoding="utf-8").write(s)
     return s != o
 
 
+def nota_google():
+    m = re.search(r'<a href="#avaliacoes"><b>([\d,]+) .*?</b><span>(.*?)</span></a>', open("index.html", encoding="utf-8").read(), re.S)
+    return (m[1], m[2]) if m else None
+
+
+NOTA = None
+
 if __name__ == "__main__":
+    NOTA = nota_google()
     fs = [f for f in glob.glob("**/*.html", recursive=True)
           if not f.startswith(("en/", "google", "_")) and f != "informacao-legal-fr.html"]
     print(sum(tratar(f) for f in sorted(fs)), "de", len(fs), "páginas alteradas")

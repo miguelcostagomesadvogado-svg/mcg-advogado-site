@@ -97,3 +97,36 @@
   campo.addEventListener('input', function () { carregar(); procurar(); });
   campo.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); var a = lista.querySelector('a'); if (a) a.click(); } });
 })();
+
+/* Orientador em dois passos da página inicial: área, situação e percurso recomendado. */
+(function () {
+  var dadosEl = document.getElementById('ori-dados'), area = document.getElementById('ori-area'),
+      sit = document.getElementById('ori-sit'), out = document.getElementById('ori-out');
+  if (!dadosEl || !area || !sit || !out) return;
+  var dados = JSON.parse(dadosEl.textContent);
+  function linha(href, texto) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = href; a.textContent = texto; li.appendChild(a); out.appendChild(li);
+  }
+  area.addEventListener('change', function () {
+    out.hidden = true; out.textContent = '';
+    sit.textContent = '';
+    var d = dados[area.value];
+    var o = document.createElement('option'); o.value = ''; o.textContent = d ? 'Escolha a situação' : 'Escolha primeiro a área';
+    sit.appendChild(o);
+    sit.disabled = !d;
+    if (!d) return;
+    d.s.forEach(function (s, i) { var op = document.createElement('option'); op.value = i; op.textContent = s[1]; sit.appendChild(op); });
+    if (d.s.length === 1) { sit.value = '0'; mostrar(); }
+  });
+  function mostrar() {
+    var d = dados[area.value];
+    out.textContent = ''; out.hidden = true;
+    if (!d || sit.value === '') return;
+    var s = d.s[sit.value];
+    linha(s[0], 'Perceba a sua situação: ' + s[1].charAt(0).toLowerCase() + s[1].slice(1));
+    d.p.forEach(function (p) { linha(p[0], p[1]); });
+    out.hidden = false;
+  }
+  sit.addEventListener('change', mostrar);
+})();

@@ -23,3 +23,9 @@ Tudo é gerado por `_tools/percursos/gerar.py` (correr na raiz; pode repetir-se 
 - **Índice «Nesta página»**: gerado nas páginas com quatro ou mais secções; o script dá um `id` aos `<h2>` que não o têm.
 - **Listas de documentos para assinalar**: qualquer `<ul>` logo a seguir a um título «Que documentos…», «Reúna os documentos» ou «Documentos a/para…» recebe a classe `checklist`; `menu.js` acrescenta as caixas e a contagem. Nada é guardado. As listas «O que enviar…» das páginas (`ul.docs`) também são assináveis; o texto aprovado pelo Dr. Miguel a 22/12/2026 está em `_tools/percursos/listas.py` e é ele que manda. Qualquer alteração às listas precisa da validação dele.
 - **Orientador da página inicial**: além da área, mostra o simulador e o guia correspondentes (`PERCURSO`, no script da página inicial).
+
+## Terceira fase (dez. 2026)
+- **Orientador em dois passos** na página inicial (área, situação, percurso recomendado): gerado a partir de `AREAS`; o comportamento está em `menu.js`.
+- **Assinatura de confiança**: a nota do Google é lida da página inicial e repetida no cartão «Quem trata do seu caso». Ao atualizar o número na página inicial, correr o script.
+- **Dados estruturados do caminho** (`BreadcrumbList`) acrescentados às páginas que não os tinham (guias, ferramentas e outras).
+- Avaliações por área: não foram feitas. Não se sabe a que assunto corresponde cada avaliação e associá-las a uma área pode revelar o assunto do cliente.
