@@ -121,7 +121,19 @@ EDICOES = {0: ["fam", "trab", "crime"], 1: ["her", "emi", "trab"], 2: ["av", "tr
 MENU_GRUPOS = [("Acidentes", ["at", "av"]), ("Família", ["fam"]), ("Heranças", ["her"]), ("Trabalho", ["trab"]),
                ("Crime", ["crime"]), ("Casa e arrendamento", ["arr"]), ("Emigrantes", ["emi"])]
 
+CHAVES = {
+    "at": "acidente de trabalho acidente no trabalho seguradora deu-me alta dar alta teve alta junta medica incapacidade baixa medica carta da seguradora pensao remicao queda obra",
+    "av": "acidente de viacao atropelamento atropelado carro colisao mota estrada condutor seguradora proposta indemnizacao danos",
+    "emi": "emigrante estrangeiro franca suica luxemburgo alemanha representante fiscal representacao fiscal nif financas procuracao viver fora",
+    "her": "heranca herdeiro herdeiros partilha partilhas testamento faleceu morreu obito inventario habilitacao casa dos pais irmaos",
+    "fam": "divorcio divorciar filho filha filhos pensao de alimentos alimentos guarda responsabilidades parentais separacao ex-mulher ex-marido viajar",
+    "trab": "despedido despedimento despedir salario salarios ordenado patrao empregador recibos verdes contrato de trabalho horas extra ferias subsidio carta de despedimento",
+    "crime": "arguido crime queixa policia gnr psp acusacao furto agressao violencia vitima tribunal interrogatorio",
+    "arr": "renda rendas inquilino senhorio despejo arrendamento arrendado contrato casa oposicao a renovacao",
+}
+
 INI, FIM = "<!-- percurso:inicio -->", "<!-- percurso:fim -->"
+IND_I, IND_F = "<!-- indice:inicio -->", "<!-- indice:fim -->"
 e = html.escape
 
 
@@ -154,6 +166,9 @@ def menu(P, on, lang):
                     visto.add(h); itens.append(f'<li><a href="{P}{h}">{e(t)}</a></li>')
         cols.append(f'<div><h3>{e(titulo)}</h3><ul>{"".join(itens)}</ul></div>')
     precisa = (f'<details class="mm" name="mm"><summary>O que precisa?</summary><div class="mm-panel"><div class="wrap">'
+               f'<div class="mm-search" role="search"><label for="mm-q">Procurar no site</label>'
+               f'<input type="search" id="mm-q" autocomplete="off" placeholder="Por exemplo: carta da seguradora" data-indice="{P}pesquisa.json" data-raiz="{P}">'
+               f'<ul class="mm-results" id="mm-res" aria-live="polite" hidden></ul></div>'
                f'<div class="mm-grid">{"".join(cols)}</div>'
                f'<p class="mm-more"><a href="{casa}#areas">Não encontra a sua situação? Descreva-a em poucas palavras</a></p></div></div></details>')
     fon = ' class="mm on"' if on and "ferramentas" in on else ' class="mm"'
@@ -228,6 +243,107 @@ def bloco_edicao(P, n):
             f'  <ul class="chips">{itens}<li><a href="{P}guias/">Guias práticos</a></li><li><a href="{P}ferramentas/">Simuladores e calculadoras</a></li></ul>\n</div></section>\n{FIM}\n')
 
 
+SEM_INDICE = {"index.html", "ferramentas/relatorio.html", "blog/index.html", "guias/index.html", "semanal.html"}
+FORA_INDICE = ("Veja também", "Outras áreas", "Outros guias", "Leia também")
+
+
+def slug(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return "s-" + re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:48]
+
+
+def texto(h):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", h)).replace("\u2060", "")).strip()
+
+
+def indice(f, s):
+    """Índice «Nesta página» depois do topo, nas páginas com várias secções."""
+    s = re.sub(re.escape(IND_I) + r".*?" + re.escape(IND_F) + r"\n?", "", s, flags=re.S)
+    if f in SEM_INDICE or f.startswith(("semanal/", "ferramentas/")) or f == "calculadora-pensao-alimentos.html": return s
+    a, b = s.find("<main"), s.find("</main>")
+    if a < 0: return s
+    corpo, itens, usados = s[a:b], [], set()
+    def um(m):
+        attrs, dentro = m[1], m[2]; t = texto(dentro)
+        if t in FORA_INDICE or not t: return m[0]
+        i = re.search(r'\bid="([^"]*)"', attrs)
+        if i: ident = i[1]
+        else:
+            ident = slug(t)
+            while ident in usados: ident += "-2"
+            attrs += f' id="{ident}"'
+        usados.add(ident)
+        if t.startswith("Fale diretamente"): t = "Contactos"
+        itens.append((ident, t)); return f"<h2{attrs}>{dentro}</h2>"
+    corpo = re.sub(r"<h2([^>]*)>(.*?)</h2>", um, corpo, flags=re.S)
+    s = s[:a] + corpo + s[b:]
+    if len(itens) < 4: return s
+    base = f if "<base " in s else ""
+    lis = "".join(f'<li><a href="{base}#{i}">{e(t)}</a></li>' for i, t in itens)
+    bloco_i = (f'{IND_I}\n<nav class="nesta" aria-label="Nesta página"><div class="wrap"><details><summary>Nesta página</summary>'
+               f'<ul>{lis}</ul></details></div></nav>\n{IND_F}\n')
+    fim_topo = s.find("</section>", s.find("<main")) + len("</section>")
+    return s[:fim_topo] + "\n" + bloco_i + s[fim_topo:].lstrip("\n")
+
+
+def listas(s):
+    """As listas de documentos passam a poder ser assinaladas (menu.js acrescenta as caixas)."""
+    s = s.replace('class="checklist ', 'class="').replace('<ul class="checklist">', "<ul>")
+    def um(m):
+        ul = m[2]
+        ul = ul.replace('class="', 'class="checklist ', 1) if 'class="' in ul else ul.replace("<ul", '<ul class="checklist"', 1)
+        return m[1] + ul
+    return re.sub(r"(<h[23][^>]*>(?:Que documentos|Reúna os documentos|Documentos (?:a|para|necess))[^<]*</h[23]>\s*(?:<p[^>]*>.*?</p>\s*)?)(<ul[^>]*>)", um, s, flags=re.S)
+
+
+def tipo_de(f):
+    if f.startswith("blog/"): return "Artigo"
+    if f.startswith("guias/"): return "Guia"
+    if f.startswith("ferramentas/") or f.startswith("calculadora"): return "Simulador"
+    if f.startswith("semanal"): return "MCG Semanal"
+    if any(f == a["area"] for a in AREAS.values()): return "Área"
+    if area_de(f): return "Situação"
+    return "Página"
+
+
+def pesquisa(fs):
+    import json
+    dados = []
+    for f in fs:
+        if f in ("ferramentas/relatorio.html", "informacao-legal.html", "ferramentas/condicoes-de-utilizacao.html", "colaboracoes.html"): continue
+        s = open(f, encoding="utf-8").read()
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S); d = re.search(r'<meta name="description" content="([^"]*)"', s)
+        if not h1: continue
+        a, b = s.find("<main"), s.find("<!-- percurso:inicio -->")
+        h2 = " ".join(texto(x) for x in re.findall(r"<h2[^>]*>(.*?)</h2>", s[a:b if b > 0 else None], re.S))
+        k = area_de(f); n = re.fullmatch(r"semanal/n(\d+)\.html", f)
+        areas = [k] if k else (EDICOES.get(int(n[1]), []) if n else [])
+        u = f[:-len("index.html")] if f.endswith("/index.html") else ("./" if f == "index.html" else f)
+        dados.append(dict(u=u, t=texto(h1[1]), d=html.unescape(d[1]) if d else "", c=tipo_de(f), a=areas, k=h2))
+    json.dump(dict(chaves=CHAVES, paginas=dados), open("pesquisa.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return len(dados)
+
+
+def menu_en(f):
+    """Páginas em inglês: «What do you need?» com as situações da página inicial inglesa."""
+    s = o = open(f, encoding="utf-8").read()
+    m = re.search(r'<nav aria-label="Menu">(.*?)</nav>', s, re.S)
+    if not m: return False
+    casa = open("en/index.html", encoding="utf-8").read()
+    grupos = re.findall(r"<section><h3>(.*?)</h3><ul>(.*?)</ul></section>", casa[casa.find('class="situ"'):], re.S)
+    cols = "".join(f"<div><h3>{h}</h3><ul>{re.sub(chr(10), '', u).strip()}</ul></div>" for h, u in grupos)
+    painel = (f'<details class="mm" name="mm"><summary>What do you need?</summary><div class="mm-panel"><div class="wrap">'
+              f'<div class="mm-grid">{cols}</div></div></div></details>')
+    resto = re.sub(r'<details class="mm".*?</details>', "", m[1], flags=re.S)
+    resto = re.sub(r'<a href="\./#areas">Practice areas</a>', "", resto)
+    s = s[:m.start()] + f'<nav aria-label="Menu">{painel}{resto}</nav>' + s[m.end():]
+    if "menu.js" not in s: s = s.replace("</body>", '<script src="../menu.js" defer></script>\n</body>', 1)
+    if s != o: open(f, "w", encoding="utf-8").write(s)
+    return s != o
+
+
 def tratar(f):
     s = o = open(f, encoding="utf-8").read()
     P = prefixo(f, s)
@@ -269,6 +385,7 @@ def tratar(f):
         i = s.find('<section class="band band-ink" id="contactos"')
         if i < 0: i = s.find("</main>")
         s = s[:i] + novo + s[i:]
+    s = listas(indice(f, s))
     if s != o: open(f, "w", encoding="utf-8").write(s)
     return s != o
 
@@ -277,3 +394,6 @@ if __name__ == "__main__":
     fs = [f for f in glob.glob("**/*.html", recursive=True)
           if not f.startswith(("en/", "google", "_")) and f != "informacao-legal-fr.html"]
     print(sum(tratar(f) for f in sorted(fs)), "de", len(fs), "páginas alteradas")
+    print(pesquisa(sorted(fs)), "páginas no índice de pesquisa")
+    en = sorted(glob.glob("en/*.html"))
+    print(sum(menu_en(f) for f in en), "de", len(en), "páginas em inglês alteradas")

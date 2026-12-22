@@ -577,3 +577,30 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 .plan .ticks li, .choose b, .ret-mini b { text-align: left; }
 @media (min-width: 1000px) { .plans-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card .numl li { text-align: left; }
+
+/* v4 (dez. 2026): menu por necessidade e percurso «Por onde continuar» */
+.top nav { align-items: center; gap: 1.1rem; }
+.top nav details.mm { flex: none; }
+.top nav summary { list-style: none; cursor: pointer; color: var(--on-ink-muted); flex: none; display: inline-flex; align-items: center; gap: .35rem; min-height: 32px; }
+.top nav summary::-webkit-details-marker { display: none; }
+.top nav summary::after { content: ""; width: .4rem; height: .4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.top nav summary:hover, .top nav details[open] > summary, .top nav details.on > summary { color: var(--on-ink); }
+.top nav details[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.top nav summary:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; border-radius: 2px; }
+.mm-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--ink); border-top: 1px solid var(--ink-2); border-bottom: 2px solid var(--brass-hi); box-shadow: 0 18px 30px rgba(0, 0, 0, .28); max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); overflow-y: auto; overscroll-behavior: contain; white-space: normal; padding-block: 1.4rem 1.6rem; }
+.mm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 2rem; }
+.mm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mm-grid h3 { font-family: var(--f-body); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-hi); margin-bottom: .5rem; }
+.mm-grid ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.top nav .mm-grid a { display: block; padding: .4rem 0; color: var(--on-ink); font-size: .98rem; line-height: 1.35; }
+.top nav .mm-grid a:hover { color: var(--brass-hi); }
+.mm-more { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--ink-2); }
+.top nav .mm-more a { color: var(--brass-hi); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .mm-grid, .mm-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .mm-grid, .mm-grid-3 { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .top nav .mm-grid a { padding: .6rem 0; border-top: 1px solid var(--ink-2); }
+  .mm-panel { max-height: calc(100dvh - 11rem); }
+}
+
+@media (min-width: 761px) and (max-width: 1360px) { .top nav { gap: .85rem; font-size: .9rem; } .top nav .lang { padding-left: .85rem; } }

@@ -640,3 +640,38 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 .trilho-mais { margin-top: .5rem; }
 .trilho, .trilho * { text-align: left; }
 @media (min-width: 761px) and (max-width: 1360px) { .top nav { gap: .85rem; font-size: .9rem; } .top nav .lang { padding-left: .85rem; } }
+
+/* v5 (dez. 2026): pesquisa no menu, índice «Nesta página» e listas para assinalar */
+.mm-search { display: grid; gap: .4rem; margin-bottom: 1.4rem; max-width: 36rem; }
+.mm-search label { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-hi); }
+.mm-search input { width: 100%; min-height: 46px; padding: .55rem .9rem; border-radius: var(--r); border: 1px solid var(--on-ink-muted); background: var(--ink-2); color: var(--on-ink); font: inherit; font-size: 1rem; }
+.mm-search input::placeholder { color: var(--on-ink-muted); }
+.mm-search input:focus { outline: 2px solid var(--brass-hi); outline-offset: 1px; }
+.mm-results { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; }
+.top nav .mm-results a { display: grid; gap: .1rem; padding: .6rem 0; border-top: 1px solid var(--ink-2); color: var(--on-ink); white-space: normal; }
+.mm-results li:first-child a { border-top: 0; }
+.mm-results small { color: var(--brass-hi); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.mm-results .vazio { color: var(--on-ink-muted); padding: .5rem 0; }
+.top nav .mm-results .vazio a { display: inline; padding: 0; border: 0; color: var(--brass-hi); text-decoration: underline; }
+
+.nesta { border-bottom: 1px solid var(--line); background: var(--paper); }
+.nesta summary { cursor: pointer; list-style: none; padding: .8rem 0; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); display: flex; align-items: center; gap: .5rem; text-align: left; }
+.nesta summary::-webkit-details-marker { display: none; }
+.nesta summary::after { content: ""; width: .4rem; height: .4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.nesta details[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.nesta ul { list-style: none; margin: 0; padding: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 1.5rem; }
+.nesta a { display: block; padding: .5rem 0; border-top: 1px solid var(--line); text-decoration: none; text-align: left; line-height: 1.35; }
+.nesta a:hover { color: var(--brass); }
+h2[id] { scroll-margin-top: 7.5rem; }
+
+ul.checklist { list-style: none; padding: 0; display: grid; gap: 0; }
+ul.checklist li { padding: 0; }
+ul.checklist li::before { content: none !important; }
+ul.checklist label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; padding: .65rem 0; border-top: 1px solid var(--line); cursor: pointer; text-align: left; }
+ul.checklist li:first-child label { border-top: 0; }
+ul.checklist input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--brass); }
+ul.checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+.checklist-conta { font-size: .9rem; color: var(--muted); text-align: left; }
+.ask-path { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; }
+.ask-path a { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); text-decoration: none; text-align: left; }
+.ask-path a::after { content: "→"; color: var(--brass); }

@@ -18,3 +18,82 @@
     });
   });
 })();
+
+/* Listas de documentos: cada linha passa a ter uma caixa para assinalar. Nada é guardado. */
+(function () {
+  document.querySelectorAll('ul.checklist').forEach(function (ul) {
+    var itens = ul.querySelectorAll(':scope > li');
+    var conta = document.createElement('p');
+    conta.className = 'checklist-conta';
+    conta.setAttribute('aria-live', 'polite');
+    function atualizar() {
+      conta.textContent = ul.querySelectorAll('input:checked').length + ' de ' + itens.length + ' reunidos';
+    }
+    itens.forEach(function (li) {
+      var label = document.createElement('label'), caixa = document.createElement('input'), span = document.createElement('span');
+      caixa.type = 'checkbox';
+      while (li.firstChild) span.appendChild(li.firstChild);
+      label.appendChild(caixa); label.appendChild(span); li.appendChild(label);
+      caixa.addEventListener('change', atualizar);
+    });
+    ul.insertAdjacentElement('afterend', conta);
+    atualizar();
+  });
+})();
+
+/* Pesquisa no menu: procura nos títulos e nos temas das páginas, com as palavras do dia a dia.
+   O que a pessoa escreve fica no navegador: não vai para o endereço nem para nenhum servidor. */
+(function () {
+  var campo = document.getElementById('mm-q'), lista = document.getElementById('mm-res');
+  if (!campo || !lista) return;
+  var dados = null, aPedir = false;
+  var IGNORAR = { que: 1, para: 1, com: 1, uma: 1, por: 1, dos: 1, das: 1, nao: 1, meu: 1, minha: 1, tenho: 1, quero: 1, como: 1, mas: 1, foi: 1, the: 1 };
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function carregar() {
+    if (dados || aPedir) return;
+    aPedir = true;
+    fetch(campo.getAttribute('data-indice')).then(function (r) { return r.json(); }).then(function (j) {
+      j.paginas.forEach(function (p) { p._t = norm(p.t); p._d = norm(p.d); p._k = norm(p.k); });
+      Object.keys(j.chaves).forEach(function (a) { j.chaves[a] = ' ' + j.chaves[a] + ' '; });
+      dados = j; procurar();
+    }).catch(function () { aPedir = false; });
+  }
+  function procurar() {
+    var q = norm(campo.value).replace(/[^a-z0-9-]+/g, ' ').trim();
+    lista.textContent = '';
+    if (!dados || q.length < 3) { lista.hidden = true; return; }
+    var palavras = q.split(' ').filter(function (w) { return w.length > 2 && !IGNORAR[w]; });
+    var areas = {};
+    Object.keys(dados.chaves).forEach(function (a) {
+      var n = 0;
+      palavras.forEach(function (w) { if (dados.chaves[a].indexOf(' ' + w) !== -1) n++; });
+      if (n) areas[a] = n;
+    });
+    var res = dados.paginas.map(function (p) {
+      var s = 0;
+      palavras.forEach(function (w) {
+        if (p._t.indexOf(w) !== -1) s += 5;
+        if (p._k.indexOf(w) !== -1) s += 2;
+        if (p._d.indexOf(w) !== -1) s += 1;
+      });
+      p.a.forEach(function (a) { if (areas[a]) s += 3 * areas[a] + (p.c === 'Situação' || p.c === 'Área' ? 2 : 0); });
+      return { p: p, s: s };
+    }).filter(function (r) { return r.s > 0; }).sort(function (x, y) { return y.s - x.s; }).slice(0, 7);
+    lista.hidden = false;
+    var raiz = campo.getAttribute('data-raiz') || '';
+    if (!res.length) {
+      var li = document.createElement('li'); li.className = 'vazio';
+      li.appendChild(document.createTextNode('Não encontrei nada com essas palavras. '));
+      var a = document.createElement('a'); a.href = (raiz || './') + '#assistente'; a.textContent = 'Descreva a situação ao advogado';
+      li.appendChild(a); lista.appendChild(li); return;
+    }
+    res.forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('a'), tipo = document.createElement('small');
+      a.href = raiz + r.p.u; tipo.textContent = r.p.c;
+      a.appendChild(tipo); a.appendChild(document.createTextNode(r.p.t)); li.appendChild(a); lista.appendChild(li);
+    });
+  }
+  campo.addEventListener('focus', carregar);
+  campo.addEventListener('input', function () { carregar(); procurar(); });
+  campo.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); var a = lista.querySelector('a'); if (a) a.click(); } });
+})();

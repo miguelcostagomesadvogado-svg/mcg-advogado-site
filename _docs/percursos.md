@@ -16,4 +16,10 @@ Tudo é gerado por `_tools/percursos/gerar.py` (correr na raiz; pode repetir-se 
 ## Regras do escritório a respeitar
 - Acidentes de trabalho e de viação: o passo final é sempre «Contacto sem compromisso», nunca a consulta de 100 €.
 - Não acrescentar junto dos 100 € frases a explicar a exceção dos acidentes (decisão do Dr. Miguel, 22/12/2026).
-- As páginas em inglês (`en/`) ainda têm o menu antigo.
+- As páginas em inglês (`en/`) têm só o painel «What do you need?», construído a partir das situações de `en/index.html`.
+
+## Segunda fase (dez. 2026)
+- **Pesquisa no menu**: campo «Procurar no site» no painel «O que precisa?». O índice é `pesquisa.json` (gerado pelo script); as palavras do dia a dia de cada área estão em `CHAVES`. O que a pessoa escreve fica no navegador: não vai para o endereço nem para nenhum servidor.
+- **Índice «Nesta página»**: gerado nas páginas com quatro ou mais secções; o script dá um `id` aos `<h2>` que não o têm.
+- **Listas de documentos para assinalar**: qualquer `<ul>` logo a seguir a um título «Que documentos…», «Reúna os documentos» ou «Documentos a/para…» recebe a classe `checklist`; `menu.js` acrescenta as caixas e a contagem. Nada é guardado. O texto das listas é sempre do Dr. Miguel: o script não inventa documentos.
+- **Orientador da página inicial**: além da área, mostra o simulador e o guia correspondentes (`PERCURSO`, no script da página inicial).
