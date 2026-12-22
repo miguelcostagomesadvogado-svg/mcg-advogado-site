@@ -125,3 +125,25 @@
 .rel-pessoal { text-align: left; }
 @media print { .rel-regras td:first-child { width: 55%; } .rel-regras td:last-child { width: 45%; } }
 .pr-limite { text-align: left; background: var(--card); border: 1px solid var(--brass); border-radius: var(--r); padding: .6rem .8rem; font-size: .93rem; }
+
+/* créditos laborais: linhas que se acrescentam (salários e períodos) */
+.calc .linhas { display: grid; gap: .8rem; }
+.calc .linhas:empty { display: none; }
+.calc .linha { border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: var(--r); padding: .9rem 1rem; display: grid; gap: .7rem; min-width: 0; }
+.calc .linha .grid { align-items: end; }
+.calc .linha [hidden], .calc .situacao[hidden], .calc [data-se-cessou][hidden] { display: none; }
+.calc .linha-cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.calc .linha-t { font-weight: 600; }
+.calc .linha-x { font: inherit; font-size: .88rem; background: none; border: 0; padding: .4rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.calc .linha-info { font-size: .9rem; color: var(--muted); }
+.calc .linha-info b { color: var(--text); }
+.calc .mes { display: grid; grid-template-columns: 1.4fr 1fr; gap: .4rem; }
+.calc .mes select { padding-left: .6rem; padding-right: .3rem; min-width: 0; }
+.calc .largo { grid-column: 1 / -1; }
+.calc .situacao { display: grid; gap: .8rem; border-top: 1px solid var(--line); padding-top: 1rem; min-width: 0; }
+.calc .situacao h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; }
+.calc fieldset > .btn-mini, .calc .situacao > .btn-mini { justify-self: start; }
+.rel-tab.mapa td { white-space: nowrap; }
+.calc .card, .calc .rel { grid-template-columns: minmax(0, 1fr); }
+.calc .rel-det td:last-child { white-space: normal; text-align: left; width: 50%; }
+@media print { .rel-h, .rel-tab tr.grp { break-after: avoid; } }
