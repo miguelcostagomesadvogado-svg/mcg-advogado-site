@@ -692,3 +692,23 @@ ul.checklist input:checked + span { color: var(--muted); text-decoration: line-t
 .confia a { text-decoration: none; }
 .confia a:hover { text-decoration: underline; }
 .confia .stars { color: var(--brass); }
+
+/* v7 (dez. 2026): auditoria. Ferramentas em destaque, aviso de prazos, ligações nas perguntas, impressão da lista */
+
+.calc-mais { list-style: none; margin: .6rem 0 0; padding: 0; grid-column: 1 / -1; text-align: left; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; }
+.calc-mais a { display: block; padding: .9rem 1rem; border: 1px solid rgba(255,255,255,.22); border-radius: var(--r); color: var(--on-ink); text-decoration: none; }
+.calc-mais a:hover { border-color: var(--brass-hi); }
+.calc-mais b { display: block; font-weight: 600; }
+.calc-mais span { display: block; font-size: .9rem; color: var(--on-ink-muted); margin-top: .15rem; }
+.prazos-aviso { margin: 1.4rem 0 0; }
+.prazos-aviso a { white-space: nowrap; font-weight: 600; }
+.faq-mais { margin-top: .6rem; }
+.faq-mais a::after { content: " \2192"; }
+.checklist-imprimir { background: none; border: 1px solid var(--line); border-radius: var(--r); padding: .45rem .9rem; font: inherit; font-size: .9rem; color: var(--text); cursor: pointer; margin: .2rem 0 1rem; }
+.checklist-imprimir:hover { border-color: var(--brass); }
+@media print {
+  body.so-lista * { visibility: hidden !important; }
+  body.so-lista .lista-a-imprimir, body.so-lista .lista-a-imprimir * { visibility: visible !important; }
+  body.so-lista .lista-a-imprimir { position: absolute; left: 0; top: 0; width: 100%; padding: 1.5rem; }
+  .checklist-imprimir { display: none; }
+}

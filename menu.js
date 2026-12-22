@@ -38,6 +38,16 @@
     });
     ul.insertAdjacentElement('afterend', conta);
     atualizar();
+    var botao = document.createElement('button');
+    botao.type = 'button'; botao.className = 'checklist-imprimir'; botao.textContent = 'Imprimir a lista';
+    botao.addEventListener('click', function () {
+      var caixa = ul.closest('.card, section') || ul.parentNode;
+      caixa.classList.add('lista-a-imprimir'); document.body.classList.add('so-lista');
+      function limpar() { caixa.classList.remove('lista-a-imprimir'); document.body.classList.remove('so-lista'); window.removeEventListener('afterprint', limpar); }
+      window.addEventListener('afterprint', limpar);
+      window.print();
+    });
+    conta.insertAdjacentElement('afterend', botao);
   });
 })();
 

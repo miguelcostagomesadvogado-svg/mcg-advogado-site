@@ -130,7 +130,7 @@ CHAVES = {
     "emi": "emigrante estrangeiro franca suica luxemburgo alemanha representante fiscal representacao fiscal nif financas procuracao viver fora",
     "her": "heranca herdeiro herdeiros partilha partilhas testamento faleceu morreu obito inventario habilitacao casa dos pais irmaos",
     "fam": "divorcio divorciar filho filha filhos pensao de alimentos alimentos guarda responsabilidades parentais separacao ex-mulher ex-marido viajar",
-    "trab": "despedido despedimento despedir salario salarios ordenado patrao empregador recibos verdes contrato de trabalho horas extra ferias subsidio carta de despedimento",
+    "trab": "despedido despedimento despedir salario salarios ordenado patrao chefe empresa empregador nao me paga nao pagam nao recebo vencimento recibos verdes contrato de trabalho horas extra ferias subsidio carta de despedimento",
     "crime": "arguido crime queixa policia gnr psp acusacao furto agressao violencia vitima tribunal interrogatorio",
     "arr": "renda rendas inquilino senhorio despejo arrendamento arrendado contrato casa oposicao a renovacao",
 }
@@ -460,9 +460,87 @@ def tratar(f):
         s = s[:i] + novo + s[i:]
     s = listas(f, indice(f, s))
     s = migalhas(f, confianca(P, s, NOTA))
+    s = prazos(faq_ligacoes(f, s))
     if f == "index.html": s = orientador(s)
     if s != o: open(f, "w", encoding="utf-8").write(s)
     return s != o
+
+
+# Perguntas frequentes: cada resposta sem ligação ganha um destino para aprofundar (auditoria, dez. 2026).
+FAQ_LIG = [
+    (r"atualizada todos os anos|nunca foi atualizada", "calculadora-pensao-alimentos.html", "Calcular a pensão atualizada"),
+    (r"deu-me alta|tive alta|desde a alta", "seguradora-deu-alta.html", "A seguradora deu-me alta: o que fazer"),
+    (r"percentagem de incapacidade|junta medica", "seguradora-deu-alta.html", "Como se discute a incapacidade depois da alta"),
+    (r"quanto recebo|contas com o salario", "ferramentas/acidentes-de-trabalho.html", "Fazer as contas na calculadora de acidentes de trabalho"),
+    (r"empregador nao tinha seguro|caminho para o trabalho|caminho do trabalho|papeis que a seguradora", "acidentes-de-trabalho.html", "Acidentes de trabalho: os seus direitos"),
+    (r"proposta\. devo aceitar", "ferramentas/acidentes-de-viacao.html#proposta", "Conferir a proposta da seguradora"),
+    (r"vitima de um crime|ser assistente|apresentar queixa|^posso pedir indemnizacao", "vitima-de-crime.html", "Fui vítima de um crime"),
+    (r"divorciei-me no estrangeiro", "portugueses-no-estrangeiro.html", "Tratar de assuntos em Portugal a partir do estrangeiro"),
+    (r"atropelado|passageiro|culpa foi dividida|medicos da seguradora|tempo tenho para pedir indemnizacao", "acidentes-de-viacao.html", "Acidentes de viação: os seus direitos"),
+    (r"recibos verdes|act pode intervir|reconhecimento, sou", "falsos-recibos-verdes.html", "Recibos verdes com horário e chefe"),
+    (r"ilicito, a que tenho direito|empresa vai fechar", "ferramentas/despedimento.html", "Simular a compensação e as contas finais"),
+    (r"despedido|despediram|propoe um acordo|acordo ou a declaracao", "fui-despedido.html", "Fui despedido: o que fazer"),
+    (r"nao me pagam o salario|salarios e subsidios em divida|suspender o contrato|quem me paga|sair hoje", "salarios-em-atraso.html", "Tenho salários em atraso"),
+    (r"inquilino deixou de pagar|mudar a fechadura|despejar|cobrar as rendas|meses de atraso|inquilino pagou", "inquilino-nao-paga.html", "O inquilino não paga a renda"),
+    (r"carta do senhorio|prazo que me deram para sair|casa para um filho|carta nao for valida", "senhorio-quer-acabar-contrato.html", "O senhorio quer acabar com o contrato"),
+    (r"nao paga a pensao|aumento da pensao|ate que idade|vive no estrangeiro\. ainda posso cobrar", "pensao-de-alimentos.html", "Pensão de alimentos: o que pode fazer"),
+    (r"viajar com o meu filho|autorizacao do outro progenitor|tempo das ferias|viver no estrangeiro\?$", "viagem-com-filhos-ao-estrangeiro.html", "Viajar com os filhos para o estrangeiro"),
+    (r"divorci|quem fica com a casa|comecamos sem acordo", "divorcio.html", "Divórcio: como se processa"),
+    (r"nao quer fazer a partilha|nao quer partilhar|demora um inventario|ir sempre ao tribunal", "herdeiros-em-desacordo.html", "Os herdeiros não se entendem"),
+    (r"habilitacao de herdeiros", "blog/habilitacao-de-herdeiros.html", "Habilitação de herdeiros, passo a passo"),
+    (r"heranca sem ir a portugal|nao me dizem nada|imposto pela heranca", "heranca-em-portugal-vivo-fora.html", "Herdou em Portugal e vive no estrangeiro"),
+    (r"cabeca de casal|imposto sobre a heranca|vender um imovel antes|quem herda", "heranca-por-partilhar.html", "Há uma herança por partilhar"),
+    (r"arguido|ficar calado|vou ser julgado|ir a policia", "constituido-arguido.html", "Fui constituído arguido"),
+    (r"representacao fiscal|representante fiscal|preciso de representante", "representacao-fiscal.html", "Representação nas Finanças"),
+    (r"tenho de ir a portugal|consulta a distancia|vender uma casa em portugal", "portugueses-no-estrangeiro.html", "Tratar de assuntos em Portugal a partir do estrangeiro"),
+    (r"valores das avencas|avenca em prestacoes|premium e o super premium|qual me serve|desistir da avenca|reducao nos honorarios", "avencas.html", "Ver os pacotes de avença"),
+    (r"quanto custa a analise|quando fico a saber quanto custa|pagar em prestacoes|descontado", "quanto-custa-um-advogado.html", "Quanto custa um advogado"),
+    (r"como funciona a consulta|como marco|que documentos devo enviar|como pago a consulta|deslocar ao escritorio|quanto custa a consulta", "consulta-juridica.html", "Como funciona a consulta"),
+    (r"advogado online|tribunal longe|videochamada|fora de barcelos", "advogado-online.html", "Advogado online: como funciona"),
+]
+
+
+def sem_acentos(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\u2060", "").lower())
+    return re.sub(r"\s+", " ", "".join(c for c in t if unicodedata.category(c) != "Mn")).strip()
+
+
+def faq_ligacoes(f, s):
+    """Acrescenta «Saber mais» às respostas das perguntas frequentes que não tinham ligação."""
+    if f.startswith(("blog/", "guias/", "semanal/", "ferramentas/", "advogado-emigrantes-")) or f == "avencas.html": return s
+    P = prefixo(f, s)
+    s = re.sub(r'<p class="small faq-mais">.*?</p>', "", s)
+    def troca(m):
+        if "mm-panel" in m[0] or "Nesta página" in m[1]: return m[0]
+        if 'href="' in m[2]: return m[0]
+        q = sem_acentos(m[1])
+        for padrao, dest, rotulo in FAQ_LIG:
+            if re.search(padrao, q):
+                if dest.split("#")[0] == f: return m[0]
+                return f'{m[0][:-len("</details>")]}<p class="small faq-mais"><a href="{P}{dest}">{e(rotulo)}</a></p></details>'
+        return m[0]
+    return re.sub(r'<details(?![^>]*class="mm)[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', troca, s, flags=re.S)
+
+
+PRZ_I, PRZ_F = "<!-- prazos:inicio -->", "<!-- prazos:fim -->"
+
+
+def prazos(s):
+    """Páginas com secção de prazos: aviso curto, logo no início, que leva a essa secção."""
+    s = re.sub(re.escape(PRZ_I) + r".*?" + re.escape(PRZ_F) + r"\n?", "", s, flags=re.S)
+    if not re.search(r'<h2 id="h-prazos">[^<]*[Pp]razo', s): return s
+    aviso = (f'{PRZ_I}\n<div class="wrap"><p class="callout prazos-aviso"><b>Atenção aos prazos.</b> '
+             f'Nesta matéria há prazos a cumprir, que contam a partir de factos concretos. '
+             f'<a href="#h-prazos">Ver os prazos</a></p></div>\n{PRZ_F}\n')
+    i = s.find(IND_F)
+    if i >= 0:
+        i += len(IND_F) + 1
+    else:
+        m = re.search(r'</section>', s[s.find("<main"):])
+        if not m: return s
+        i = s.find("<main") + m.end() + 1
+    return s[:i] + aviso + s[i:]
 
 
 def nota_google():

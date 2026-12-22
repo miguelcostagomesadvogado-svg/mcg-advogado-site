@@ -29,3 +29,13 @@ Tudo é gerado por `_tools/percursos/gerar.py` (correr na raiz; pode repetir-se 
 - **Assinatura de confiança**: a nota do Google é lida da página inicial e repetida no cartão «Quem trata do seu caso». Ao atualizar o número na página inicial, correr o script.
 - **Dados estruturados do caminho** (`BreadcrumbList`) acrescentados às páginas que não os tinham (guias, ferramentas e outras).
 - Avaliações por área: não foram feitas. Não se sabe a que assunto corresponde cada avaliação e associá-las a uma área pode revelar o assunto do cliente.
+
+## Auditoria do ChatGPT (22 dez. 2026)
+Texto integral em `/mnt/project-files/plano-ux/auditoria-chatgpt.md`. Aplicado:
+- Página inicial: três ferramentas em destaque por baixo da calculadora da pensão (`.calc-mais`).
+- `ferramentas/index.html`: as ferramentas aparecem primeiro e o aviso «Antes de contactar a seguradora» passou para depois delas, sem alterar o texto.
+- Aviso «Atenção aos prazos» no início das páginas cuja secção `h-prazos` fala de prazos (`prazos()` no script).
+- Perguntas frequentes: as respostas sem ligação ganham um destino para aprofundar (`FAQ_LIG` e `faq_ligacoes()` no script). `avencas.html` fica de fora.
+- Listas de documentos: botão «Imprimir a lista» (`menu.js`).
+- Pesquisa: mais palavras do dia a dia na área do trabalho (`CHAVES`).
+Já existia e a auditoria não viu: menu igual em todas as páginas, índice «Nesta página», «Qual escolher» nas avenças, cálculo da pensão sem dados pessoais.
