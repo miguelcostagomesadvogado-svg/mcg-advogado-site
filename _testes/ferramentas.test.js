@@ -167,29 +167,29 @@ const HR = 1040 * 12 / 2080; // 6,00 € por hora
 igual('CL valor da hora: 1040 × 12 ÷ (52 × 40) = 6 €', CL.valorHora(1040, 40), 6);
 // Um mês: 10 dias com 3 horas extra + 8 h em folga → 10×6×1,25 + 20×6×1,375 + 8×6×1,5 = 75 + 165 + 72
 r = cl({ extras: [{ de: '2025-03', ate: '2025-03', dias: 10, hdia: 3, hdesc: 8 }] });
-igual('CL horas extra até 100 h/ano', parc(r, /Horas extra em 2025/), 312);
+igual('CL horas extra até 100 h/ano', parc(r, /Horas extra\/trabalho suplementar em 2025/), 312);
 igual('CL juros: 312 × 4% × 631 dias ÷ 365 (31/3/2025 a 22/12/2026)', r.juros, 312 * 0.04 * 631 / 365);
 igual('CL total = capital + juros', r.total, r.capital + r.juros);
 // Mais de 100 h: 20 dias × 2 h em janeiro, fevereiro e março (120 h). Março: 100 − 80 = 20 h na 1.ª hora ao valor baixo; as 20 h seguintes a +75%
 r = cl({ extras: [{ de: '2025-01', ate: '2025-03', dias: 20, hdia: 2 }] });
-igual('CL horas extra acima de 100 h/ano (2 × 315 + 20×6×1,25 + 20×6×1,75)', parc(r, /Horas extra em 2025/), 2 * (20 * 6 * 1.25 + 20 * 6 * 1.375) + 150 + 210);
+igual('CL horas extra acima de 100 h/ano (2 × 315 + 20×6×1,25 + 20×6×1,75)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 2 * (20 * 6 * 1.25 + 20 * 6 * 1.375) + 150 + 210);
 // Antes de 1/5/2023 não há acréscimo reforçado; depois, contam as horas de janeiro a abril
 r = cl({ mesFerias: false, media: false, extras: [{ de: '2023-01', ate: '2023-05', dias: 20, hdia: 2 }] });
-igual('CL 2023: jan-abr ao valor antigo, maio já acima das 100 h', parc(r, /Horas extra em 2023/), 4 * 315 + 20 * 6 * 1.5 + 20 * 6 * 1.75);
+igual('CL 2023: jan-abr ao valor antigo, maio já acima das 100 h', parc(r, /Horas extra\/trabalho suplementar em 2023/), 4 * 315 + 20 * 6 * 1.5 + 20 * 6 * 1.75);
 // Regime até 31/7/2012: 50% / 75% / 100%; desde 1/8/2012: 25% / 37,5% / 50%
 r = cl({ admissao: '2010-01-01', salarios: [{ de: '2010-01', base: 1040 }], extras: [{ de: '2012-07', ate: '2012-08', dias: 10, hdia: 2, hdesc: 8 }] });
-igual('CL julho/2012 (50/75/100) + agosto/2012 (25/37,5/50)', parc(r, /Horas extra em 2012/), (90 + 105 + 96) + (75 + 82.5 + 72));
+igual('CL julho/2012 (50/75/100) + agosto/2012 (25/37,5/50)', parc(r, /Horas extra\/trabalho suplementar em 2012/), (90 + 105 + 96) + (75 + 82.5 + 72));
 ok0('CL horas com mais de 5 anos: aviso da prova por documento', r.maisDe5Anos === r.capital && r.alertas.some(a => /cinco anos/.test(a.texto)));
 // Hora extra à noite: 25% sobre a hora já com o acréscimo → 10 h × 6 × 1,25 = 75; 4 h à noite: 4 × 7,5 × 25% = 7,50
 r = cl({ extras: [{ de: '2025-03', dias: 10, hdia: 1, noite: 4 }] });
-igual('CL horas extra à noite', parc(r, /Horas extra em 2025/), 82.5);
+igual('CL horas extra à noite', parc(r, /Horas extra\/trabalho suplementar em 2025/), 82.5);
 // Já pago: desconta-se mês a mês e o excesso de um mês não passa para outro
 r = cl({ extras: [{ de: '2025-03', dias: 10, hdia: 1, pago: 50 }, { de: '2025-04', dias: 1, hdia: 1, pago: 500 }] });
-igual('CL desconta o que já foi pago (75 − 50; 7,50 − 7,50)', parc(r, /Horas extra em 2025/), 25);
+igual('CL desconta o que já foi pago (75 − 50; 7,50 − 7,50)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 25);
 // Folga compensatória não dada: 2 dias × 8 h × 6 €
 r = cl({ extras: [{ de: '2025-03', hdesc: 16, folgas: 2 }] });
 igual('CL folgas compensatórias em falta', parc(r, /Folgas compensatórias/), 96);
-igual('CL trabalho nesses dias de folga (16 × 6 × 1,5)', parc(r, /Horas extra em 2025/), 144);
+igual('CL trabalho nesses dias de folga (16 × 6 × 1,5)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 144);
 // Feriados: 8 h no horário normal → 50% = 24 €; fora do horário → 8 × 6 × 1,5 = 72 €
 r = cl({ feriados: [{ de: '2025-06', horas: 8, tipo: 'normal' }, { de: '2025-12', horas: 8, tipo: 'extra' }] });
 igual('CL feriado no horário normal', parc(r, /no horário normal em 2025/), 24);
@@ -203,7 +203,7 @@ r = cl({ noite: [{ de: '2025-03', horas: 80 }], noiteExc: true });
 ok0('CL trabalho noturno nas exceções do art. 266.º, n.º 3: não soma, mas informa', r.total === 0 && r.alertas.some(a => /120,00/.test(a.texto)));
 // Ano completo de horas extra: 11 meses (agosto de férias) e média nas férias e no subsídio
 r = cl({ extras: [{ de: '2025-01', ate: '2025-12', dias: 8, hdia: 1 }] });
-igual('CL ano completo: 11 meses × 8 h × 6 × 1,25 (88 h)', parc(r, /Horas extra em 2025/), 660);
+igual('CL ano completo: 11 meses × 8 h × 6 × 1,25 (88 h)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 660);
 igual('CL média nas férias e no subsídio de férias: 660 ÷ 12 × 2', parc(r, /Média/), 110);
 r = cl({ extras: [{ de: '2025-01', ate: '2025-10', dias: 8, hdia: 1 }] });
 igual('CL menos de 11 meses no ano: sem média', parc(r, /Média/), 0);
@@ -265,7 +265,7 @@ ok0('CL erro: novo salário com data anterior à admissão', cl({ salarios: [{ b
 ok0('CL aviso: um só salário para vários anos', cl({ salarios: [{ base: 1040 }], extras: [{ de: '2024-01', ate: '2025-03', dias: 1, hdia: 1 }] }).alertas.some(a => /um só salário/.test(a.texto)));
 // Exemplo publicado na página: 1.200 €, 10 dias × 2 h por mês em 2025 (agosto de férias)
 r = cl({ salarios: [{ base: 1200 }], extras: [{ de: '2025-01', ate: '2025-12', dias: 10, hdia: 2 }] });
-igual('CL exemplo da página: horas extra', parc(r, /Horas extra em/), 2258.65);
+igual('CL exemplo da página: horas extra', parc(r, /Horas extra\/trabalho suplementar em/), 2258.65);
 igual('CL exemplo da página: total sem juros', r.capital, 2635.09);
 r = cl({ extras: [{ de: '2022-03', ate: '2026-11', dias: 12, hdia: 1.5, hdesc: 8, folgas: 1, noite: 6, pago: 40 }], noite: [{ de: '2024-01', ate: '2024-12', horas: 30 }], feriados: [{ de: '2024-01', ate: '2024-12', horas: 40, tipo: 'normal' }], iht: [{ de: '2021-01', ate: '2021-12', tipo: 'dia' }], diferencas: true });
 igual('CL o mapa mensal bate com as parcelas (capital)', Object.values(r.mapa).reduce((t, x) => t + x.falta, 0), r.capital, 0.005);

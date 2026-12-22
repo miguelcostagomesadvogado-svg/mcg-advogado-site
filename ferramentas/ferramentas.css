@@ -147,3 +147,4 @@
 .calc .card, .calc .rel { grid-template-columns: minmax(0, 1fr); }
 .calc .rel-det td:last-child { white-space: normal; text-align: left; width: 50%; }
 @media print { .rel-h, .rel-tab tr.grp { break-after: avoid; } }
+.rel-tab.mapa th { white-space: normal; vertical-align: bottom; }

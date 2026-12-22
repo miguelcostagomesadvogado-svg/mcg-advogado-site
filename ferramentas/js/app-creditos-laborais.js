@@ -16,7 +16,7 @@
       { k: 'diut', t: 'num', r: 'Diuturnidades (€)', d: 'Se as recebe' },
       { k: 'outras', t: 'num', r: 'Outras prestações certas (€)', d: 'Subsídio de turno, por exemplo; sem o de refeição' }] },
     extras: { nome: 'Período', mais: 'Acrescentar outro período', campos: [DE, ATE,
-      { k: 'dias', t: 'num', r: 'Dias úteis por mês com horas extra', d: 'Quantos dias, em média', ex: '10' },
+      { k: 'dias', t: 'num', r: 'Dias úteis por mês com horas extra/trabalho suplementar', d: 'Quantos dias, em média', ex: '10' },
       { k: 'hdia', t: 'num', r: 'Horas extra em cada um desses dias', d: '1 hora e meia = 1,5', ex: '2' },
       { k: 'hdesc', t: 'num', r: 'Horas por mês em dias de folga', d: 'Sábados, domingos ou outro dia de descanso' },
       { k: 'folgas', t: 'num', r: 'Folgas compensatórias não dadas, por mês', d: 'Uma por cada dia de descanso obrigatório (em regra, o domingo) trabalhado' },
@@ -129,7 +129,7 @@
       var l = lerLinha(el), b = num(l.base);
       if (!b || !hs) return info(el, '');
       var v = MCG.regras.creditosLaborais.valorHora(b + num(l.diut), hs);
-      info(el, 'Valor da sua hora: <b>' + MCG.eur(v) + '</b>. Uma hora extra vale, no mínimo, ' + MCG.eur(v * 1.25) + ' em dia útil e ' + MCG.eur(v * 1.5) + ' em dia de folga.');
+      info(el, 'Valor da sua hora: <b>' + MCG.eur(v) + '</b>. Uma hora extra (trabalho suplementar) vale, no mínimo, ' + MCG.eur(v * 1.25) + ' em dia útil e ' + MCG.eur(v * 1.5) + ' em dia de folga.');
     });
     ['extras', 'noite'].forEach(function (s) {
       [].forEach.call($('l-' + s).children, function (el) {
@@ -154,7 +154,7 @@
     setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
   }
   // Situações assinaladas mas por preencher, ou meses a meio: avisar em vez de fazer a conta sem elas
-  var OBR = { extras: ['Horas extra', ['hdia', 'hdesc']], feriados: ['Feriados', ['horas']], noite: ['Trabalho noturno', ['horas']], iht: ['Isenção de horário', ['de']], atrasos: ['Salários ou subsídios por pagar', ['valor']], ferias: ['Férias por gozar', ['dias']] };
+  var OBR = { extras: ['Horas extra/trabalho suplementar', ['hdia', 'hdesc']], feriados: ['Feriados', ['horas']], noite: ['Trabalho noturno', ['horas']], iht: ['Isenção de horário', ['de']], atrasos: ['Salários ou subsídios por pagar', ['valor']], ferias: ['Férias por gozar', ['dias']] };
   function falta(e) {
     var r = null;
     e.salarios.forEach(function (l, i) {

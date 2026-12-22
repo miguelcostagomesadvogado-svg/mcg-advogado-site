@@ -9,8 +9,8 @@
   'use strict';
   var MCG = root.MCG, D = MCG.data, CT = 'Código do Trabalho';
 
-  // Regras novas: ficam pendentes até à revisão do Dr. Miguel Costa Gomes (pôr { por, data } depois de validadas).
-  var VALIDADA = null;
+  // Validadas pelo Dr. Miguel Costa Gomes a 22/12/2026. Uma regra nova ou alterada fica com validacao: null até ele a rever.
+  var VALIDADA = { por: 'Miguel Costa Gomes, advogado', data: '2026-12-22' };
   MCG.registarRegras([
     { id: 'CL-HORA', titulo: 'Valor da hora', norma: 'arts. 271.º e 262.º, n.º 1, ' + CT + '; STJ 24/05/2023, proc. 18987/21.8T8LSB.L1.S1', formula: '(retribuição base + diuturnidades) × 12 ÷ (52 × horas semanais)', vigenciaInicio: '2009-02-17', validacao: VALIDADA },
     { id: 'CL-SUP-2009', titulo: 'Trabalho suplementar até 31/7/2012', norma: 'art. 268.º, n.º 1, ' + CT + ' (redação original)', formula: 'Dia útil: +50% na 1.ª hora e +75% nas seguintes; descanso semanal e feriado: +100%', vigenciaInicio: '2009-02-17', vigenciaFim: '2012-07-31', validacao: VALIDADA },
@@ -141,7 +141,7 @@
       }).filter(Boolean);
     }
     function preenchida(campos) { return function (l) { return campos.some(function (c) { return n(l[c]) > 0; }); }; }
-    var extras = periodos((e.extras || []).filter(preenchida(['dias', 'hdia', 'hdesc', 'folgas'])), 'Horas extra');
+    var extras = periodos((e.extras || []).filter(preenchida(['dias', 'hdia', 'hdesc', 'folgas'])), 'Horas extra/trabalho suplementar');
     var feriados = periodos((e.feriados || []).filter(preenchida(['horas'])), 'Feriados');
     var noite = periodos((e.noite || []).filter(preenchida(['horas'])), 'Trabalho noturno');
     var iht = periodos((e.iht || []).filter(function (l) { return l.de; }), 'Isenção de horário');
@@ -150,13 +150,13 @@
     if (problema) return erro(problema, 2);
     for (i = 0; i < extras.length; i++) {
       var x = extras[i];
-      if ((n(x.dias) > 0) !== (n(x.hdia) > 0)) return erro('Horas extra: indique os dias por mês e também as horas em cada dia.', 2);
-      if (n(x.dias) > 27) return erro('Horas extra: os dias úteis com horas extra não podem passar de 27 por mês.', 2);
-      if (n(x.hdia) > 16) return erro('Horas extra: indique as horas extra feitas em cada dia, e não o total do mês.', 2);
-      if (n(x.hdesc) > 0 && n(x.hdesc) > 10 * 24) return erro('Horas extra: as horas em dias de folga parecem demasiadas para um mês.', 2);
-      if (n(x.folgas) > 5) return erro('Horas extra: as folgas compensatórias em falta não podem passar de 5 por mês.', 2);
-      if (n(x.folgas) > 0 && !(n(x.hdesc) > 0)) return erro('Horas extra: para haver folga compensatória em falta, indique as horas feitas em dias de folga.', 2);
-      if (n(x.noite) > n(x.dias) * n(x.hdia) + n(x.hdesc) + 1e-9) return erro('Horas extra: as horas feitas à noite não podem ser mais do que o total das horas extra do mês.', 2);
+      if ((n(x.dias) > 0) !== (n(x.hdia) > 0)) return erro('Horas extra/trabalho suplementar: indique os dias por mês e também as horas em cada dia.', 2);
+      if (n(x.dias) > 27) return erro('Horas extra/trabalho suplementar: os dias úteis com horas extra não podem passar de 27 por mês.', 2);
+      if (n(x.hdia) > 16) return erro('Horas extra/trabalho suplementar: indique as horas extra feitas em cada dia, e não o total do mês.', 2);
+      if (n(x.hdesc) > 0 && n(x.hdesc) > 10 * 24) return erro('Horas extra/trabalho suplementar: as horas em dias de folga parecem demasiadas para um mês.', 2);
+      if (n(x.folgas) > 5) return erro('Horas extra/trabalho suplementar: as folgas compensatórias em falta não podem passar de 5 por mês.', 2);
+      if (n(x.folgas) > 0 && !(n(x.hdesc) > 0)) return erro('Horas extra/trabalho suplementar: para haver folga compensatória em falta, indique as horas feitas em dias de folga.', 2);
+      if (n(x.noite) > n(x.dias) * n(x.hdia) + n(x.hdesc) + 1e-9) return erro('Horas extra/trabalho suplementar: as horas feitas à noite não podem ser mais do que o total das horas extra do mês.', 2);
     }
     if (noite.some(function (l) { return n(l.horas) > hs * 53 / 12 + 0.01; })) return erro('Trabalho noturno: indique só as horas do horário normal. As horas por mês não podem passar de ' + h(hs * 53 / 12) + '.', 2);
 
@@ -198,7 +198,7 @@
       Object.keys(cob).forEach(function (a) { if (Object.keys(cob[a]).length === 12 && cob[a][+a * 12 + 7]) sai[+a * 12 + 7] = true; });
       return sai;
     }
-    var G1 = 'Horas extra', G2 = 'Feriados', G3 = 'Trabalho noturno', G4 = 'Isenção de horário', G5 = 'Diferenças salariais', G6 = 'Valores em atraso', G7 = 'Férias', G8 = 'Formação', G9 = 'Juros de mora';
+    var G1 = 'Horas extra/trabalho suplementar', G2 = 'Feriados', G3 = 'Trabalho noturno', G4 = 'Isenção de horário', G5 = 'Diferenças salariais', G6 = 'Valores em atraso', G7 = 'Férias', G8 = 'Formação', G9 = 'Juros de mora';
     var foraE = semFerias(extras), foraN = semFerias(noite), porMes = {}, regular = {};
     function noMes(m) { return porMes[m] || (porMes[m] = { h: [0, 0, 0], fer: 0, ferPago: 0, folgas: 0, noite: 0, pago: 0 }); }
     extras.forEach(function (l) {
@@ -280,7 +280,7 @@
       }
     });
 
-    var TIT = {}; TIT[G1] = 'Horas extra'; TIT[G1 + 'c'] = 'Folgas compensatórias não dadas'; TIT[G2] = 'Feriados trabalhados no horário normal'; TIT[G2 + 'x'] = 'Feriados trabalhados fora do horário'; TIT[G3] = 'Trabalho noturno'; TIT[G4] = 'Isenção de horário';
+    var TIT = {}; TIT[G1] = 'Horas extra/trabalho suplementar'; TIT[G1 + 'c'] = 'Folgas compensatórias não dadas'; TIT[G2] = 'Feriados trabalhados no horário normal'; TIT[G2 + 'x'] = 'Feriados trabalhados fora do horário'; TIT[G3] = 'Trabalho noturno'; TIT[G4] = 'Isenção de horário';
     var ORD = [G1, G1 + 'c', G2, G2 + 'x', G3, G4], GRP = {}; GRP[G1] = GRP[G1 + 'c'] = G1; GRP[G2] = GRP[G2 + 'x'] = G2; GRP[G3] = G3; GRP[G4] = G4;
     var BASE = {}; BASE[G1] = 'Art. 268.º'; BASE[G1 + 'c'] = 'Art. 229.º, n.º 4'; BASE[G2] = 'Art. 269.º, n.º 2'; BASE[G2 + 'x'] = 'Art. 268.º'; BASE[G3] = 'Art. 266.º, n.º 1'; BASE[G4] = 'Art. 265.º, n.º 1';
     Object.keys(anoAgr).map(function (k) { return anoAgr[k]; }).sort(function (a, b) { return ORD.indexOf(a.chave) - ORD.indexOf(b.chave) || a.ano - b.ano; }).forEach(function (A) {
@@ -298,7 +298,7 @@
         // com 12 meses preenchidos, o mês de férias já está nas horas indicadas: soma-se só o subsídio
         var vezes = mesesAno[a] === 12 ? 1 : 2, md = somaAno[a] / 12, v = r2(md * vezes), md12 = +a * 12 + 11;
         lancar(G7, Math.min(md12, mFim), ultimo(md12), v, 0);
-        parcela(G7, { regra: 'CL-MEDIA', titulo: 'Média das horas extra e noturnas ' + (vezes === 2 ? 'nas férias e no subsídio de férias' : 'no subsídio de férias') + ' de ' + a, valor: v, formula: MCG.eur(somaAno[a]) + ' no ano ÷ 12 = ' + MCG.eur(md) + (vezes === 2 ? ' × 2' : ''), base: 'Arts. 261.º, n.º 3, e 264.º' });
+        parcela(G7, { regra: 'CL-MEDIA', titulo: 'Média das horas extra/trabalho suplementar e do trabalho noturno ' + (vezes === 2 ? 'nas férias e no subsídio de férias' : 'no subsídio de férias') + ' de ' + a, valor: v, formula: MCG.eur(somaAno[a]) + ' no ano ÷ 12 = ' + MCG.eur(md) + (vezes === 2 ? ' × 2' : ''), base: 'Arts. 261.º, n.º 3, e 264.º' });
       });
     }
     Object.keys(ihtAno).forEach(function (a) {
@@ -407,14 +407,14 @@
 
     var lim5 = D.addAnos(ref, -5), v5 = r2(movimentos.reduce(function (t, x) { return t + (x.prova5 && x.venc < lim5 ? x.falta : 0); }, 0));
     res.maisDe5Anos = v5;
-    if (v5 > 0) res.alertas.push({ tipo: 'aviso', texto: MCG.eur(v5) + ' venceram-se há mais de cinco anos. Nas horas extra e na violação do direito a férias, esses valores só se provam com um documento escrito que, por si só, mostre o direito (art. 337.º, n.º 2). Testemunhas não chegam.' });
+    if (v5 > 0) res.alertas.push({ tipo: 'aviso', texto: MCG.eur(v5) + ' venceram-se há mais de cinco anos. Nas horas extra/trabalho suplementar e na violação do direito a férias, esses valores só se provam com um documento escrito que, por si só, mostre o direito (art. 337.º, n.º 2). Testemunhas não chegam.' });
     if (abaixo) res.alertas.push({ tipo: 'aviso', texto: 'O salário base indicado está abaixo do salário mínimo a partir de ' + mesPt(abaixo) + '. O valor da hora foi calculado pelo salário mínimo' + (comDif ? '' : '. Assinale «Salário abaixo do devido» para calcular também as diferenças') + '. Confirme se o salário indicado é o ilíquido (antes dos descontos) e se não trabalha a tempo parcial.' });
     var anosMapa = Object.keys(mapa).map(function (m) { return anoDe(+m); });
     if (sal.length === 1 && anosMapa.length && Math.max.apply(null, anosMapa) > Math.min.apply(null, anosMapa)) res.alertas.push({ tipo: 'aviso', texto: 'Indicou um só salário para vários anos. Se o salário mudou entretanto, indique cada mudança no passo 2: o valor da hora e os valores em dívida mudam com ele.' });
     if (exc && noite.length) { MCG.usarRegra(res, 'CL-NOITE'); res.alertas.push({ tipo: 'info', texto: 'Trabalho noturno: nas atividades feitas sobretudo à noite ou que têm de abrir à noite, e quando o salário já foi fixado a contar com a noite, a lei não obriga ao acréscimo de 25%, salvo se o contrato coletivo o previr (art. 266.º, n.º 3). O valor seria de ' + MCG.eur(noiteInf) + ' e não foi somado. Vale a pena confirmar o contrato coletivo.' }); }
-    if (iht.length) res.alertas.push({ tipo: 'info', texto: 'A isenção de horário tem de constar de acordo escrito (art. 218.º). Sem acordo escrito, as horas a mais podem ser reclamadas como horas extra, o que muitas vezes vale mais (STJ 15/12/2022, proc. 252/19.2T8OAZ.P1.S1). Não some as duas coisas para os mesmos dias úteis.' });
-    if (iht.some(function (l) { return extras.some(function (z) { return n(z.dias) > 0 && z.a <= l.b && z.b >= l.a; }); })) res.alertas.push({ tipo: 'aviso', texto: 'Indicou isenção de horário e horas extra em dias úteis nos mesmos meses. Em regra só uma delas é devida: o total pode estar a mais.' });
-    [[extras, 'horas extra'], [noite, 'trabalho noturno'], [iht, 'isenção de horário']].forEach(function (P) {
+    if (iht.length) res.alertas.push({ tipo: 'info', texto: 'A isenção de horário tem de constar de acordo escrito (art. 218.º). Sem acordo escrito, as horas a mais podem ser reclamadas como horas extra/trabalho suplementar, o que muitas vezes vale mais (STJ 15/12/2022, proc. 252/19.2T8OAZ.P1.S1). Não some as duas coisas para os mesmos dias úteis.' });
+    if (iht.some(function (l) { return extras.some(function (z) { return n(z.dias) > 0 && z.a <= l.b && z.b >= l.a; }); })) res.alertas.push({ tipo: 'aviso', texto: 'Indicou isenção de horário e horas extra/trabalho suplementar em dias úteis nos mesmos meses. Em regra só uma delas é devida: o total pode estar a mais.' });
+    [[extras, 'horas extra/trabalho suplementar'], [noite, 'trabalho noturno'], [iht, 'isenção de horário']].forEach(function (P) {
       if (P[0].some(function (l, a) { return P[0].some(function (z, b) { return b > a && z.a <= l.b && z.b >= l.a; }); })) res.alertas.push({ tipo: 'aviso', texto: 'Há duas linhas de ' + P[1] + ' com meses em comum. Os valores desses meses foram somados: confirme se é isso que pretende.' });
     });
     var muito = Object.keys(horasAno).filter(function (a) { return horasAno[a] > 175; });
@@ -430,7 +430,7 @@
     var hAtual = salario(mFim).hora;
     P.push('Valor da hora em ' + mesPt(mFim) + ': (' + MCG.eur(salario(mFim).rbd) + ' × 12) ÷ (52 × ' + h(hs) + ') = ' + MCG.eur(hAtual) + '. Em cada mês foi usado o salário desse mês. As contas usam o valor exato da hora, sem arredondar; o valor de cada mês é arredondado ao cêntimo, como num recibo, por isso a soma do ano pode diferir em cêntimos da multiplicação direta.');
     if (Object.keys(porMes).length) {
-      P.push('As primeiras 100 horas extra contam-se por ano civil e incluem as feitas em dias de folga e em feriados fora do horário. No ano de 2023 contaram-se também as horas de janeiro a abril, mas os acréscimos mais altos só se aplicaram desde 1 de maio.');
+      P.push('As primeiras 100 horas extra/trabalho suplementar contam-se por ano civil e incluem as feitas em dias de folga e em feriados fora do horário. No ano de 2023 contaram-se também as horas de janeiro a abril, mas os acréscimos mais altos só se aplicaram desde 1 de maio.');
       P.push('No mês em que se passam as 100 horas, estas foram preenchidas primeiro com as horas de menor acréscimo, a leitura mais favorável ao trabalhador.');
     }
     if (Object.keys(foraE).length || Object.keys(foraN).length) P.push('Nos anos preenchidos de janeiro a dezembro foi descontado um mês de férias (agosto), em que não há horas extra nem trabalho noturno.');
@@ -440,7 +440,7 @@
     res.limitacoes.push('Os contratos coletivos de trabalho preveem muitas vezes acréscimos superiores aos da lei. Esta simulação usa os mínimos legais: o valor real pode ser mais alto.');
     res.limitacoes.push('Os valores são ilíquidos, antes de IRS e Segurança Social.');
     if (extras.length) res.limitacoes.push('O trabalho suplementar só é devido se foi ordenado pela empresa ou feito com o seu conhecimento e sem oposição (art. 268.º, n.º 4). Cabe ao trabalhador provar os dias e as horas.');
-    if (extras.some(function (l) { return l.a < M_AGO2012; })) res.limitacoes.push('Até 31/7/2012 as horas extra em dias úteis, descanso complementar e feriados davam ainda direito a descanso compensatório de 25% das horas (art. 229.º, na redação então em vigor), que esta simulação não calcula.');
+    if (extras.some(function (l) { return l.a < M_AGO2012; })) res.limitacoes.push('Até 31/7/2012 as horas extra/trabalho suplementar em dias úteis, descanso complementar e feriados davam ainda direito a descanso compensatório de 25% das horas (art. 229.º, na redação então em vigor), que esta simulação não calcula.');
     if (noite.length) res.limitacoes.push('Considerou-se noturno o trabalho entre as 22h e as 7h (art. 223.º). O contrato coletivo pode fixar outro período.');
     res.limitacoes.push('Não calcula banco de horas, adaptabilidade, descanso diário em falta, trabalho por turnos nem créditos anteriores a março de 2009.');
 
@@ -455,7 +455,7 @@
       if (n(l.hdesc)) t.push(h(n(l.hdesc)) + ' em dias de folga');
       if (n(l.folgas)) t.push('folgas compensatórias em falta: ' + MCG.num(n(l.folgas), 2).replace(/,?0+$/, ''));
       if (n(l.noite)) t.push(h(n(l.noite)) + ' à noite');
-      En.push(['Horas extra, ' + per(l), 'Por mês: ' + t.join('; ') + '; já pago ' + MCG.eur(n(l.pago))]);
+      En.push(['Horas extra/trabalho suplementar, ' + per(l), 'Por mês: ' + t.join('; ') + '; já pago ' + MCG.eur(n(l.pago))]);
     });
     feriados.forEach(function (l) { En.push(['Feriados, ' + per(l), h(n(l.horas)) + ' no total, ' + (l.tipo === 'extra' ? 'fora do horário' : 'no horário normal') + '; já pago ' + MCG.eur(n(l.pago))]); });
     noite.forEach(function (l) { En.push(['Trabalho noturno, ' + per(l), h(n(l.horas)) + ' por mês; já pago ' + MCG.eur(n(l.pago)) + ' por mês']); });
@@ -467,7 +467,7 @@
     if (ms.length) {
       var ln = ms.map(function (m) { var L = mapa[m]; T.d += L.devido; T.p += L.pago; T.f += L.falta; T.j += L.juros; T.h += L.horas; return '<tr><td>' + mesPt(m) + '</td><td>' + (L.horas ? h(L.horas) : '') + '</td><td>' + MCG.eur(L.devido) + '</td><td>' + (L.pago ? MCG.eur(L.pago) : '') + '</td><td>' + MCG.eur(L.falta) + '</td><td>' + MCG.eur(L.juros) + '</td></tr>'; });
       res.mapa = mapa;
-      res.conferencia = { html: '<h3 class="rel-h">Mapa mensal</h3><div class="tablewrap"><table class="rel-tab conf mapa"><thead><tr><th>Mês</th><th>Horas extra</th><th>Devido</th><th>Já pago</th><th>Em falta</th><th>Juros</th></tr></thead><tbody>' + ln.join('') + '<tr class="tot"><td>Total</td><td>' + (T.h ? h(T.h) : '') + '</td><td>' + MCG.eur(T.d) + '</td><td>' + (T.p ? MCG.eur(T.p) : '') + '</td><td>' + MCG.eur(T.f) + '</td><td>' + MCG.eur(jt) + '</td></tr></tbody></table></div>' };
+      res.conferencia = { html: '<h3 class="rel-h">Mapa mensal</h3><div class="tablewrap"><table class="rel-tab conf mapa"><thead><tr><th>Mês</th><th>Horas extra/<wbr>trabalho suplementar</th><th>Devido</th><th>Já pago</th><th>Em falta</th><th>Juros</th></tr></thead><tbody>' + ln.join('') + '<tr class="tot"><td>Total</td><td>' + (T.h ? h(T.h) : '') + '</td><td>' + MCG.eur(T.d) + '</td><td>' + (T.p ? MCG.eur(T.p) : '') + '</td><td>' + MCG.eur(T.f) + '</td><td>' + MCG.eur(jt) + '</td></tr></tbody></table></div>' };
     }
     return res;
   }

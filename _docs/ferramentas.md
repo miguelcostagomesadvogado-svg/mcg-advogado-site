@@ -64,6 +64,7 @@ Aplicada às calculadoras da Etapa 1 (aprovado por ele: «tudo aprovado»):
 - Página `ferramentas/creditos-laborais.html`, regras em `js/regras-creditos-laborais.js`, interface em `js/app-creditos-laborais.js`; código `cl` no relatório por email. O Apps Script não precisa de alterações.
 - Cálculo mês a mês: cada mês usa o salário, os acréscimos e o vencimento desse mês; arredonda-se ao cêntimo por mês. O relatório inclui o mapa mensal.
 - O link do relatório leva a data da simulação (`dataRef`), para os juros não mudarem quando é aberto dias depois.
-- Regras CL-* **pendentes de validação** do Dr. Miguel (`VALIDADA = null` no início do ficheiro). Depois de validadas, pôr `{ por, data }`.
+- Regras CL-* validadas pelo Dr. Miguel a 22/12/2026.
 - Todos os anos, em janeiro: além da RMMG em `mcg-engine.js`, acrescentar o salário mínimo da Madeira na tabela `MADEIRA` das regras (o dos Açores é calculado: +5%).
 - **Lançamento em dois tempos** (regra do Dr. Miguel: anunciar primeiro nas redes, uma ou duas semanas depois pôr no site). A página fica em linha só para quem tem o link. Na segunda fase, acrescentar: o cartão em `ferramentas/index.html` (hoje «Em preparação»), `sitemap.xml`, `llms.txt` e, em `_tools/percursos/gerar.py`, o menu «Ferramentas e guias» e `AREAS["trab"]["contas"]`; depois correr o script (atualiza também `pesquisa.json`).
+- Designação (Dr. Miguel, 22/12/2026): «horas extra/trabalho suplementar», para o leigo e para o termo da lei.
