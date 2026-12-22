@@ -19,6 +19,8 @@ HER = ["Certidão de óbito, ou a data e o local do óbito",
 LISTAS = {
     "acidentes-de-trabalho.html": AT,
     "seguradora-deu-alta.html": AT,
+    "incapacidade-permanente-acidente-de-trabalho.html": AT,
+    "inventario.html": HER,
     "acidentes-de-viacao.html": [
         "Declaração amigável ou auto da polícia", "Fotografias do local, dos veículos e das lesões",
         "Nomes e contactos das testemunhas", "Comprovativo da participação à seguradora",
