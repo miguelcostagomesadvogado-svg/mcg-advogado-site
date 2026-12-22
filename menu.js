@@ -130,3 +130,40 @@
   }
   sit.addEventListener('change', mostrar);
 })();
+
+/* Contador de cliques, sem cookies. Envia só o tipo de clique, a página e o destino:
+   nunca o que a pessoa escreve nem nada que a identifique. Ver _docs/contador.md.
+   Enquanto CONTADOR estiver vazio, nada é enviado. */
+(function () {
+  var CONTADOR = '';
+  if (!CONTADOR || !navigator.sendBeacon) return;
+  function caminho(u) {
+    try {
+      var a = new URL(u, document.baseURI);
+      if (a.hostname !== location.hostname) return '';
+      return (a.pathname + a.hash).replace(/[^a-zA-Z0-9\/\-_.#]/g, '').slice(0, 120);
+    } catch (e) { return ''; }
+  }
+  function contar(tipo, destino, passo) {
+    var dados = { e: tipo, p: caminho(location.pathname), d: destino || '', n: passo || '' };
+    try { navigator.sendBeacon(CONTADOR, JSON.stringify(dados)); } catch (e) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me') !== -1) return contar('whatsapp');
+    if (h.indexOf('tel:') === 0) return contar('telefone');
+    var passo = a.closest('.trilho > li');
+    if (passo) {
+      var n = Array.prototype.indexOf.call(passo.parentNode.children, passo) + 1;
+      return contar('percurso', caminho(a.href), String(n));
+    }
+    if (a.closest('#ori-out, #ask-path')) return contar('orientador', caminho(a.href));
+    if (a.closest('.mm-results')) return contar('pesquisa', caminho(a.href));
+    if (a.closest('.nesta')) return contar('indice', caminho(a.href));
+    if (a.closest('.mm-panel')) return contar('menu', caminho(a.href));
+    if (/#marcar$/.test(h)) return contar('marcar');
+    if (/ferramentas\/[a-z-]+\.html|calculadora-pensao/.test(h)) return contar('simulador', caminho(a.href));
+  }, true);
+})();
