@@ -2,7 +2,7 @@
 'use strict';
 const path = require('path');
 const js = (f) => require(path.join(__dirname, '..', 'ferramentas', 'js', f));
-js('mcg-engine.js'); js('tabela-remicao.js'); js('regras-acidentes-trabalho.js'); js('regras-despedimento.js'); js('regras-acidentes-viacao.js'); js('config-envio.js'); js('mcg-relatorio.js');
+js('mcg-engine.js'); js('tabela-remicao.js'); js('regras-acidentes-trabalho.js'); js('regras-despedimento.js'); js('regras-acidentes-viacao.js'); js('regras-creditos-laborais.js'); js('config-envio.js'); js('mcg-relatorio.js');
 const MCG = globalThis.MCG;
 let falhas = 0, n = 0;
 function igual(nome, obtido, esperado, tol = 0.01) {
@@ -159,6 +159,119 @@ for (let i = 0; i < CFG.limiteDiario; i++) { rr = P.podePedir(e, 'a@b.pt', t0 + 
 ok('Limite: pedido acima do limite diário recusado', !P.podePedir(e, 'outro@b.pt', t0 + 300000, CFG).ok);
 ok('Limite: pedido com menos de 30 s recusado', !P.podePedir(P.podePedir(null, 'a@b.pt', t0, CFG).estado, 'a@b.pt', t0 + 5000, CFG).ok);
 ok('Limite: no dia seguinte volta a aceitar', P.podePedir(e, 'a@b.pt', t0 + 86400000, CFG).ok);
+
+/* ---------- Créditos laborais (contas feitas à mão, com a fórmula ao lado) ---------- */
+const CL = MCG.regras.creditosLaborais;
+const cl = (o) => CL.calcular(Object.assign({ cessou: false, admissao: '2020-01-01', regiao: 'C', horas: 40, dias: 5, dataRef: '2026-12-22', salarios: [{ de: '2020-01', base: 1040 }] }, o));
+const HR = 1040 * 12 / 2080; // 6,00 € por hora
+igual('CL valor da hora: 1040 × 12 ÷ (52 × 40) = 6 €', CL.valorHora(1040, 40), 6);
+// Um mês: 10 dias com 3 horas extra + 8 h em folga → 10×6×1,25 + 20×6×1,375 + 8×6×1,5 = 75 + 165 + 72
+r = cl({ extras: [{ de: '2025-03', ate: '2025-03', dias: 10, hdia: 3, hdesc: 8 }] });
+igual('CL horas extra até 100 h/ano', parc(r, /Horas extra\/trabalho suplementar em 2025/), 312);
+igual('CL juros: 312 × 4% × 631 dias ÷ 365 (31/3/2025 a 22/12/2026)', r.juros, 312 * 0.04 * 631 / 365);
+igual('CL total = capital + juros', r.total, r.capital + r.juros);
+// Mais de 100 h: 20 dias × 2 h em janeiro, fevereiro e março (120 h). Março: 100 − 80 = 20 h na 1.ª hora ao valor baixo; as 20 h seguintes a +75%
+r = cl({ extras: [{ de: '2025-01', ate: '2025-03', dias: 20, hdia: 2 }] });
+igual('CL horas extra acima de 100 h/ano (2 × 315 + 20×6×1,25 + 20×6×1,75)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 2 * (20 * 6 * 1.25 + 20 * 6 * 1.375) + 150 + 210);
+// Antes de 1/5/2023 não há acréscimo reforçado; depois, contam as horas de janeiro a abril
+r = cl({ mesFerias: false, media: false, extras: [{ de: '2023-01', ate: '2023-05', dias: 20, hdia: 2 }] });
+igual('CL 2023: jan-abr ao valor antigo, maio já acima das 100 h', parc(r, /Horas extra\/trabalho suplementar em 2023/), 4 * 315 + 20 * 6 * 1.5 + 20 * 6 * 1.75);
+// Regime até 31/7/2012: 50% / 75% / 100%; desde 1/8/2012: 25% / 37,5% / 50%
+r = cl({ admissao: '2010-01-01', salarios: [{ de: '2010-01', base: 1040 }], extras: [{ de: '2012-07', ate: '2012-08', dias: 10, hdia: 2, hdesc: 8 }] });
+igual('CL julho/2012 (50/75/100) + agosto/2012 (25/37,5/50)', parc(r, /Horas extra\/trabalho suplementar em 2012/), (90 + 105 + 96) + (75 + 82.5 + 72));
+ok0('CL horas com mais de 5 anos: aviso da prova por documento', r.maisDe5Anos === r.capital && r.alertas.some(a => /cinco anos/.test(a.texto)));
+// Hora extra à noite: 25% sobre a hora já com o acréscimo → 10 h × 6 × 1,25 = 75; 4 h à noite: 4 × 7,5 × 25% = 7,50
+r = cl({ extras: [{ de: '2025-03', dias: 10, hdia: 1, noite: 4 }] });
+igual('CL horas extra à noite', parc(r, /Horas extra\/trabalho suplementar em 2025/), 82.5);
+// Já pago: desconta-se mês a mês e o excesso de um mês não passa para outro
+r = cl({ extras: [{ de: '2025-03', dias: 10, hdia: 1, pago: 50 }, { de: '2025-04', dias: 1, hdia: 1, pago: 500 }] });
+igual('CL desconta o que já foi pago (75 − 50; 7,50 − 7,50)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 25);
+// Folga compensatória não dada: 2 dias × 8 h × 6 €
+r = cl({ extras: [{ de: '2025-03', hdesc: 16, folgas: 2 }] });
+igual('CL folgas compensatórias em falta', parc(r, /Folgas compensatórias/), 96);
+igual('CL trabalho nesses dias de folga (16 × 6 × 1,5)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 144);
+// Feriados: 8 h no horário normal → 50% = 24 €; fora do horário → 8 × 6 × 1,5 = 72 €
+r = cl({ feriados: [{ de: '2025-06', horas: 8, tipo: 'normal' }, { de: '2025-12', horas: 8, tipo: 'extra' }] });
+igual('CL feriado no horário normal', parc(r, /no horário normal em 2025/), 24);
+igual('CL feriado fora do horário', parc(r, /fora do horário em 2025/), 72);
+r = cl({ extras: [{ de: '2025-01', ate: '2025-02', dias: 20, hdia: 2.5 }], feriados: [{ de: '2025-03', horas: 8, tipo: 'extra' }] });
+igual('CL feriado fora do horário já depois das 100 h: +100%', parc(r, /fora do horário em 2025/), 96);
+// Trabalho noturno: 80 h × 6 × 25% = 120 €
+r = cl({ noite: [{ de: '2025-03', horas: 80 }] });
+igual('CL trabalho noturno', parc(r, /Trabalho noturno em 2025/), 120);
+r = cl({ noite: [{ de: '2025-03', horas: 80 }], noiteExc: true });
+ok0('CL trabalho noturno nas exceções do art. 266.º, n.º 3: não soma, mas informa', r.total === 0 && r.alertas.some(a => /120,00/.test(a.texto)));
+// Ano completo de horas extra: 11 meses (agosto de férias) e média nas férias e no subsídio
+r = cl({ extras: [{ de: '2025-01', ate: '2025-12', dias: 8, hdia: 1 }] });
+igual('CL ano completo: 11 meses × 8 h × 6 × 1,25 (88 h)', parc(r, /Horas extra\/trabalho suplementar em 2025/), 660);
+igual('CL média nas férias e no subsídio de férias: 660 ÷ 12 × 2', parc(r, /Média/), 110);
+r = cl({ extras: [{ de: '2025-01', ate: '2025-10', dias: 8, hdia: 1 }] });
+igual('CL menos de 11 meses no ano: sem média', parc(r, /Média/), 0);
+// Isenção de horário: 1 h por dia: 5 × 52 ÷ 12 = 21,6667 h × 6 × 1,25 = 162,50 €
+r = cl({ iht: [{ de: '2025-03', tipo: 'dia' }] });
+igual('CL isenção de horário, 1 hora por dia', parc(r, /Isenção de horário em/), 162.5);
+r = cl({ iht: [{ de: '2025-03', tipo: 'semana' }] });
+igual('CL isenção de horário, 2 horas por semana (4,3333 × 6 × (1,25 + 1,375))', parc(r, /Isenção de horário em/), 52 / 12 * 6 * 2.625);
+// Salário mínimo: 2025 = 870 €. Recebia 820 €: 50 × 12 + Natal 50 + férias 50 = 700 €
+r = cl({ admissao: '2024-01-01', cessou: true, cessacao: '2025-12-31', salarios: [{ base: 820 }], diferencas: true });
+igual('CL diferenças para o salário mínimo de 2025', r.capital, 700);
+r = cl({ admissao: '2025-07-01', cessou: true, cessacao: '2025-12-31', salarios: [{ base: 820 }], diferencas: true });
+igual('CL diferenças: 6 meses × 50 + Natal proporcional 184/365', r.capital, 300 + 50 * 184 / 365);
+r = cl({ admissao: '2025-02-15', cessou: true, cessacao: '2025-03-31', salarios: [{ base: 820 }], diferencas: true });
+igual('CL diferenças: mês incompleto (14 de 28 dias) + 1 mês', r.capital, 25 + 50);
+r = cl({ admissao: '2025-01-01', cessou: true, cessacao: '2025-03-31', horas: 20, parcial: true, salarios: [{ base: 435 }], diferencas: true });
+ok0('CL tempo parcial: metade do salário mínimo está certo', !!r.erro);
+r = cl({ salarios: [{ base: 800 }], extras: [{ de: '2025-03', dias: 1, hdia: 1 }] });
+igual('CL salário abaixo do mínimo: a hora calcula-se pelo mínimo (870 × 12 ÷ 2080 × 1,25)', parc(r, /Horas extra/), 870 * 12 / 2080 * 1.25);
+igual('CL salário mínimo dos Açores 2026 (920 × 1,05)', CL.minimo(D.parse('2026-03-01'), 'A').valor, 966);
+igual('CL salário mínimo da Madeira 2026', CL.minimo(D.parse('2026-03-01'), 'M').valor, 980);
+igual('CL salário mínimo da Madeira 2016 (530 × 1,02)', CL.minimo(D.parse('2016-03-01'), 'M').valor, 540.6);
+r = cl({ salarios: [{ de: '2020-01', base: 1040 }], diferencas: true, devidos: [{ de: '2026-01', ate: '2026-03', base: 1100 }] });
+igual('CL diferenças para o contrato coletivo: 60 × 3 meses', r.capital, 180);
+// Salários em atraso: 3 meses × 1000; Natal de 2025 vence a 15/12
+r = cl({ atrasos: [{ tipo: 'salario', de: '2026-01', ate: '2026-03', valor: 1000 }, { tipo: 'natal', de: '2025-12', valor: 1040 }] });
+igual('CL salários e Natal em atraso', r.capital, 4040);
+igual('CL juros com o vencimento de cada um', r.juros, [325, 297, 266].reduce((t, d) => t + 1000 * 0.04 * d / 365, 0) + 1040 * 0.04 * 372 / 365, 0.02);
+// Caso real: TRE 02/10/2025, proc. 2141/24.0T8FAR.E1 — 824 €, 9 dias de férias: 342,28 € (dias) e 1.026,84 € (triplo)
+r = cl({ admissao: '2023-02-13', cessou: true, cessacao: '2024-05-21', salarios: [{ base: 824 }], ferias: [{ ano: 2024, dias: 9, impediu: true }] });
+igual('CL caso real TRE 2/10/2025: valor de 9 dias de férias', parc(r, /valor dos dias/), 342.28);
+igual('CL caso real TRE 2/10/2025: triplo', parc(r, /triplo/), 1026.84, 0.011);
+r = cl({ ferias: [{ ano: 2025, dias: 10, impediu: false }] });
+ok0('CL férias por gozar com contrato em vigor: não entram no total', r.total === 0 && r.parcelas[0].valor === 480);
+r = cl({ ferias: [{ ano: 2024, dias: 10, impediu: true }] });
+igual('CL férias impedidas, contrato em vigor: só o triplo (48 × 10 × 3)', r.capital, 1440);
+// Formação: contrato de 2015 a 30/6/2026 → 2021 a 2025 (40 h) + 2026 (181/365 × 40); 2020 já caducou a 31/12/2025
+r = cl({ admissao: '2015-01-01', salarios: [{ base: 1040 }], cessou: true, cessacao: '2026-06-30', formacao: true, formDada: [{ ano: 2023, horas: 15 }] });
+igual('CL formação na cessação', r.capital, (200 - 15 + 40 * 181 / 365) * 6, 0.03);
+ok0('CL formação de 2020 já caducada', !r.parcelas.some(p => /2020/.test(p.titulo)));
+r = cl({ admissao: '2015-01-01', salarios: [{ base: 1040 }], formacao: true });
+ok0('CL formação com contrato em vigor: só informa', r.total === 0 && r.alertas.some(a => /formação em falta/.test(a.texto)));
+// Prescrição: cessação a 15/3/2026 → conta de 16/3/2026 → último dia 16/3/2027
+r = cl({ cessou: true, cessacao: '2026-03-15', extras: [{ de: '2025-03', dias: 1, hdia: 1 }] });
+ok0('CL prescrição: um ano a partir do dia seguinte', r.prescricao === '2027-03-16');
+r = cl({ cessou: true, cessacao: '2025-03-15', extras: [{ de: '2025-03', dias: 1, hdia: 1 }] });
+ok0('CL prescrição já passada: aviso no topo', /prescritos/.test(r.alertas[0].texto));
+// Aumentos de salário: cada mês usa o salário desse mês
+r = cl({ salarios: [{ de: '2020-01', base: 1040 }, { de: '2025-02', base: 1040, diut: 52 }], extras: [{ de: '2025-01', ate: '2025-02', dias: 10, hdia: 1 }] });
+igual('CL salário diferente em cada mês e diuturnidades na hora', parc(r, /Horas extra/), 75 + 10 * (1092 * 12 / 2080) * 1.25);
+r = cl({ salarios: [{ de: '2020-01', base: 1040, outras: 200 }], extras: [{ de: '2025-01', dias: 10, hdia: 1 }] });
+igual('CL outras prestações não entram na hora extra (STJ 24/5/2023)', parc(r, /Horas extra/), 75);
+// Erros de preenchimento
+ok0('CL erro: período antes da admissão', /antes da admissão/.test(cl({ extras: [{ de: '2019-12', dias: 1, hdia: 1 }] }).erro));
+ok0('CL erro: período depois do fim', /mês atual/.test(cl({ extras: [{ de: '2026-01', ate: '2027-01', dias: 1, hdia: 1 }] }).erro));
+ok0('CL erro: nada preenchido', !!cl({}).erro);
+ok0('CL erro: horas à noite a mais', /noite/.test(cl({ extras: [{ de: '2025-01', dias: 1, hdia: 1, noite: 3 }] }).erro));
+ok0('CL erro: novo salário com data anterior à admissão', cl({ salarios: [{ base: 1040 }, { de: '2010-01', base: 1200 }] }).passo === 1);
+ok0('CL aviso: um só salário para vários anos', cl({ salarios: [{ base: 1040 }], extras: [{ de: '2024-01', ate: '2025-03', dias: 1, hdia: 1 }] }).alertas.some(a => /um só salário/.test(a.texto)));
+// Exemplo publicado na página: 1.200 €, 10 dias × 2 h por mês em 2025 (agosto de férias)
+r = cl({ salarios: [{ base: 1200 }], extras: [{ de: '2025-01', ate: '2025-12', dias: 10, hdia: 2 }] });
+igual('CL exemplo da página: horas extra', parc(r, /Horas extra\/trabalho suplementar em/), 2258.65);
+igual('CL exemplo da página: total sem juros', r.capital, 2635.09);
+r = cl({ extras: [{ de: '2022-03', ate: '2026-11', dias: 12, hdia: 1.5, hdesc: 8, folgas: 1, noite: 6, pago: 40 }], noite: [{ de: '2024-01', ate: '2024-12', horas: 30 }], feriados: [{ de: '2024-01', ate: '2024-12', horas: 40, tipo: 'normal' }], iht: [{ de: '2021-01', ate: '2021-12', tipo: 'dia' }], diferencas: true });
+igual('CL o mapa mensal bate com as parcelas (capital)', Object.values(r.mapa).reduce((t, x) => t + x.falta, 0), r.capital, 0.005);
+igual('CL o mapa mensal bate com as parcelas (juros)', Object.values(r.mapa).reduce((t, x) => t + x.juros, 0), r.juros, 0.01);
+const codCL = P.descodificar(P.codificar({ f: 'cl', e: 'a@exemplo.pt', t: '2026-12-22T10:00:00Z', d: { cessou: false, admissao: '2020-01-01', horas: '40', dias: '5', dataRef: '2026-12-22', salarios: [{ de: '2020-01', base: '1040' }], extras: [{ de: '2025-03', ate: '', dias: '10', hdia: '3', hdesc: '8' }] } }));
+igual('CL link do relatório refaz o mesmo cálculo', CL.calcular(codCL.d).capital, 312);
 
 console.log('\n' + (n - falhas) + '/' + n + ' testes passaram.');
 process.exit(falhas ? 1 : 0);

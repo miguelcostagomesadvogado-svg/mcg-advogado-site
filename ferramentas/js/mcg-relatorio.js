@@ -25,7 +25,8 @@
     FERRAMENTAS: {
       at: { nome: 'Acidentes de trabalho', pagina: 'acidentes-de-trabalho.html', regras: 'acidentesTrabalho' },
       desp: { nome: 'Despedimento e contas finais', pagina: 'despedimento.html', regras: 'despedimento' },
-      av: { nome: 'Acidentes de viação', pagina: 'acidentes-de-viacao.html', regras: 'acidentesViacao' }
+      av: { nome: 'Acidentes de viação', pagina: 'acidentes-de-viacao.html', regras: 'acidentesViacao' },
+      cl: { nome: 'Créditos laborais', pagina: 'creditos-laborais.html', regras: 'creditosLaborais' }
     },
     emailValido: emailValido,
 

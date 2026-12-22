@@ -90,6 +90,7 @@
   ];
   // Retribuição mínima mensal garantida (RMMG).
   var RMMG = [
+    ['2009-01-01', 450, 'Decreto-Lei n.º 246/2008'],
     ['2010-01-01', 475, 'Decreto-Lei n.º 5/2010'],
     ['2011-01-01', 485, 'Decreto-Lei n.º 143/2010'],
     ['2014-10-01', 505, 'Decreto-Lei n.º 144/2014'],
@@ -103,7 +104,7 @@
     ['2023-01-01', 760, 'Decreto-Lei n.º 85-A/2022'],
     ['2024-01-01', 820, 'Decreto-Lei n.º 107/2023'],
     ['2025-01-01', 870, 'Decreto-Lei n.º 112/2024'],
-    ['2026-01-01', 920, 'Decreto-Lei de atualização da RMMG para 2026']
+    ['2026-01-01', 920, 'Decreto-Lei n.º 139/2025']
   ];
   function emVigor(tabela, nome) {
     return function (d) {
