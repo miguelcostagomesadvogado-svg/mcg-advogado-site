@@ -5,7 +5,10 @@ Correr na raiz do repositório:  python3 _tools/percursos/gerar.py
 Pode correr-se as vezes que for preciso: substitui o que gerou antes.
 Para ligar uma página nova a um percurso, acrescentá-la em AREAS (ou em PAGINAS).
 """
-import glob, html, os, re
+import glob, html, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from listas import LISTAS
 
 # rótulo, página
 def L(href, rotulo): return (href, rotulo)
@@ -288,14 +291,20 @@ def indice(f, s):
     return s[:fim_topo] + "\n" + bloco_i + s[fim_topo:].lstrip("\n")
 
 
-def listas(s):
-    """As listas de documentos passam a poder ser assinaladas (menu.js acrescenta as caixas)."""
+def listas(f, s):
+    """As listas de documentos passam a poder ser assinaladas (menu.js acrescenta as caixas).
+    O texto aprovado de cada página está em listas.py."""
+    if f in LISTAS:
+        lis = "".join(f"<li>{e(x)}</li>" for x in LISTAS[f])
+        s, n = re.subn(r'(<ul class="[^"]*\bdocs\b[^"]*">).*?(</ul>)', lambda m: m[1] + lis + m[2], s, count=1, flags=re.S)
+        assert n == 1, f
     s = s.replace('class="checklist ', 'class="').replace('<ul class="checklist">', "<ul>")
     def um(m):
         ul = m[2]
         ul = ul.replace('class="', 'class="checklist ', 1) if 'class="' in ul else ul.replace("<ul", '<ul class="checklist"', 1)
         return m[1] + ul
-    return re.sub(r"(<h[23][^>]*>(?:Que documentos|Reúna os documentos|Documentos (?:a|para|necess))[^<]*</h[23]>\s*(?:<p[^>]*>.*?</p>\s*)?)(<ul[^>]*>)", um, s, flags=re.S)
+    s = re.sub(r"(<h[23][^>]*>(?:Que documentos|Reúna os documentos|Documentos (?:a|para|necess))[^<]*</h[23]>\s*(?:<p[^>]*>.*?</p>\s*)?)(<ul[^>]*>)", um, s, flags=re.S)
+    return re.sub(r'<ul class="docs">', '<ul class="checklist docs">', s)
 
 
 def tipo_de(f):
@@ -385,7 +394,7 @@ def tratar(f):
         i = s.find('<section class="band band-ink" id="contactos"')
         if i < 0: i = s.find("</main>")
         s = s[:i] + novo + s[i:]
-    s = listas(indice(f, s))
+    s = listas(f, indice(f, s))
     if s != o: open(f, "w", encoding="utf-8").write(s)
     return s != o
 

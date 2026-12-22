@@ -665,7 +665,7 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.14; }
 h2[id] { scroll-margin-top: 7.5rem; }
 
 ul.checklist { list-style: none; padding: 0; display: grid; gap: 0; }
-ul.checklist li { padding: 0; }
+ul.checklist li { padding: 0; display: block; }
 ul.checklist li::before { content: none !important; }
 ul.checklist label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; padding: .65rem 0; border-top: 1px solid var(--line); cursor: pointer; text-align: left; }
 ul.checklist li:first-child label { border-top: 0; }
