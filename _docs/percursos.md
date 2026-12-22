@@ -1,0 +1,19 @@
+# Menu e percursos — notas técnicas (dez. 2026)
+
+Origem: plano de experiência do utilizador aprovado pelo Dr. Miguel a 22/12/2026 («implementar praticamente todas as ideias; só ficam de fora as que chocarem com o que fazemos de forma estrutural»).
+
+## O que existe
+- **Menu comum** das páginas em português: «O que precisa?» (situações por área), «Ferramentas e guias», O advogado, Honorários, Avenças, MCG Semanal, Contactos. Os dois primeiros abrem um painel (`<details class="mm">`); `menu.js` fecha-os ao clicar fora ou com Escape.
+- **Bloco «Por onde continuar»** no fim das páginas de área, de situação, dos artigos, dos guias e dos simuladores: perceber a situação, fazer as contas, preparar-se, ver o que mudou (MCG Semanal) e falar com o advogado. Substitui o antigo «Leia também»; as ligações que este tinha e o percurso não cobre ficam em «Veja também».
+- **Edições do MCG Semanal**: bloco «Nesta edição» com as áreas tratadas.
+- Estilos no fim de `style.css` (bloco «v4»).
+
+## Como manter
+Tudo é gerado por `_tools/percursos/gerar.py` (correr na raiz; pode repetir-se sem estragar nada).
+- Página, guia, artigo ou simulador novo: acrescentar em `AREAS` e correr o script.
+- Nova edição do MCG Semanal: acrescentar em `SEMANAL`, em `EDICOES` e na lista `semanal` das áreas tratadas.
+
+## Regras do escritório a respeitar
+- Acidentes de trabalho e de viação: o passo final é sempre «Contacto sem compromisso», nunca a consulta de 100 €.
+- Não acrescentar junto dos 100 € frases a explicar a exceção dos acidentes (decisão do Dr. Miguel, 22/12/2026).
+- As páginas em inglês (`en/`) ainda têm o menu antigo.

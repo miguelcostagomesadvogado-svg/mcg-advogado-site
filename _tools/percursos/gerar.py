@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Menu comum e bloco «Por onde continuar» das páginas em português.
+
+Correr na raiz do repositório:  python3 _tools/percursos/gerar.py
+Pode correr-se as vezes que for preciso: substitui o que gerou antes.
+Para ligar uma página nova a um percurso, acrescentá-la em AREAS (ou em PAGINAS).
+"""
+import glob, html, os, re
+
+# rótulo, página
+def L(href, rotulo): return (href, rotulo)
+
+SEMANAL = {
+    0: "semanal/n0.html", 1: "semanal/n1.html", 2: "semanal/n2.html", 3: "semanal/n3.html",
+}
+
+AREAS = {
+    "at": dict(
+        nome="Acidentes de trabalho", area="acidentes-de-trabalho.html", gratis=True,
+        situacoes=[L("acidentes-de-trabalho.html", "Tive um acidente de trabalho"),
+                   L("seguradora-deu-alta.html", "A seguradora deu-me alta, mas ainda tenho dores"),
+                   L("acidentes-de-viacao.html", "Foi um acidente de viação ou um atropelamento")],
+        contas=[L("ferramentas/acidentes-de-trabalho.html", "Simulador: quanto deve receber pelo acidente de trabalho")],
+        guias=[L("guias/acidente-de-trabalho.html", "Guia: o que a lei lhe garante"),
+               L("guias/acidente-de-trabalho-falta-de-seguranca.html", "Guia: acidente por falta de segurança"),
+               L("blog/seguradora-deu-alta-ainda-tenho-dores.html", "Artigo: a seguradora deu-me alta mas ainda tenho dores")],
+        semanal=[L(SEMANAL[3], "N.º 3: fez 50 anos durante o processo? A pensão tem de subir")],
+    ),
+    "av": dict(
+        nome="Acidentes de viação", area="acidentes-de-viacao.html", gratis=True,
+        situacoes=[L("acidentes-de-viacao.html", "Tive um acidente de viação ou fui atropelado"),
+                   L("acidentes-de-trabalho.html", "O acidente foi no trabalho ou a caminho dele")],
+        contas=[L("ferramentas/acidentes-de-viacao.html", "Simulador: quanto vale a indemnização"),
+                L("ferramentas/acidentes-de-viacao.html#proposta", "Conferir a proposta da seguradora")],
+        guias=[L("guias/acidente-de-viacao.html", "Guia: o que fazer, passo a passo"),
+               L("blog/indemnizacao-acidente-viacao.html", "Artigo: o que entra no cálculo da indemnização")],
+        semanal=[L(SEMANAL[2], "N.º 2: acidente na estrada. E agora?")],
+    ),
+    "fam": dict(
+        nome="Família e menores", area="familia-e-menores.html",
+        situacoes=[L("divorcio.html", "Quero divorciar-me"),
+                   L("pensao-de-alimentos.html", "A pensão de alimentos não é paga ou nunca foi atualizada"),
+                   L("viagem-com-filhos-ao-estrangeiro.html", "Quero viajar com os meus filhos para o estrangeiro")],
+        contas=[L("calculadora-pensao-alimentos.html", "Calculadora: atualização da pensão de alimentos")],
+        guias=[L("guias/divorcio.html", "Guia: divórcio, os primeiros passos"),
+               L("guias/responsabilidades-parentais.html", "Guia: pais separados e responsabilidades parentais"),
+               L("guias/pensao-de-alimentos.html", "Guia: pensão de alimentos, passo a passo"),
+               L("blog/pensao-de-alimentos-nunca-foi-atualizada.html", "Artigo: a pensão nunca foi atualizada")],
+        semanal=[L(SEMANAL[3], "N.º 3: pais separados, os filhos no Natal"),
+                 L(SEMANAL[0], "N.º 0: está a receber o valor certo da pensão?")],
+    ),
+    "her": dict(
+        nome="Partilhas e heranças", area="partilhas-e-herancas.html",
+        situacoes=[L("heranca-por-partilhar.html", "Há uma herança por partilhar"),
+                   L("herdeiros-em-desacordo.html", "Os herdeiros não se entendem"),
+                   L("heranca-em-portugal-vivo-fora.html", "Herdei em Portugal, mas vivo fora")],
+        contas=[],
+        guias=[L("guias/heranca-emigrantes.html", "Guia: herdou em Portugal e vive no estrangeiro"),
+               L("blog/habilitacao-de-herdeiros.html", "Artigo: habilitação de herdeiros, passo a passo"),
+               L("blog/venda-casa-heranca-sem-acordo-herdeiros.html", "Artigo: vender a casa da herança sem acordo"),
+               L("blog/vivo-no-estrangeiro-heranca-em-portugal.html", "Artigo: tratar da herança sem vir a Portugal")],
+        semanal=[L(SEMANAL[3], "N.º 3: casa de herança parada? Qualquer herdeiro vai poder pedir a venda"),
+                 L(SEMANAL[1], "N.º 1: herança em Portugal, vida no estrangeiro")],
+    ),
+    "trab": dict(
+        nome="Direito do trabalho", area="direito-do-trabalho.html",
+        situacoes=[L("fui-despedido.html", "Fui despedido"),
+                   L("salarios-em-atraso.html", "Tenho salários em atraso"),
+                   L("falsos-recibos-verdes.html", "Passo recibos verdes, mas cumpro horário")],
+        contas=[L("ferramentas/despedimento.html", "Simulador: despedimento e contas finais")],
+        guias=[L("guias/despedimento.html", "Guia: despedimento, passo a passo"),
+               L("blog/fui-despedido-prazos.html", "Artigo: que prazos tenho para reagir"),
+               L("blog/salarios-em-atraso-o-que-exigir.html", "Artigo: salários em atraso, o que exigir"),
+               L("blog/falsos-recibos-verdes-o-que-fazer.html", "Artigo: recibos verdes com horário e chefe")],
+        semanal=[L(SEMANAL[2], "N.º 2: contrato a prazo que não diz quem se substitui"),
+                 L(SEMANAL[1], "N.º 1: contratos coletivos e «ajudas de custo»"),
+                 L(SEMANAL[0], "N.º 0: o subsídio de Natal pode ser pago só em janeiro?")],
+    ),
+    "crime": dict(
+        nome="Defesa criminal", area="defesa-criminal.html",
+        situacoes=[L("constituido-arguido.html", "Fui constituído arguido"),
+                   L("vitima-de-crime.html", "Fui vítima de um crime")],
+        contas=[],
+        guias=[L("guias/arguido.html", "Guia: foi constituído arguido, o que fazer")],
+        semanal=[L(SEMANAL[0], "N.º 0: violência doméstica, a base de dados nacional")],
+    ),
+    "arr": dict(
+        nome="Arrendamento", area="arrendamento.html",
+        situacoes=[L("inquilino-nao-paga.html", "O inquilino não paga a renda"),
+                   L("senhorio-quer-acabar-contrato.html", "O senhorio quer acabar com o contrato")],
+        contas=[],
+        guias=[L("guias/senhorios-rendas-em-atraso.html", "Guia: o inquilino deixou de pagar"),
+               L("blog/inquilino-nao-paga-a-renda.html", "Artigo: o inquilino não paga, o que posso fazer"),
+               L("blog/senhorio-quer-acabar-contrato-tenho-de-sair.html", "Artigo: o senhorio quer acabar com o contrato")],
+        semanal=[L(SEMANAL[2], "N.º 2: o senhorio pode subir a renda em janeiro sem avisar?")],
+    ),
+    "emi": dict(
+        nome="Emigrantes", area="portugueses-no-estrangeiro.html",
+        situacoes=[L("portugueses-no-estrangeiro.html", "Vivo no estrangeiro e tenho assuntos em Portugal"),
+                   L("heranca-em-portugal-vivo-fora.html", "Herdei em Portugal, mas vivo fora"),
+                   L("representacao-fiscal.html", "Preciso de representação nas Finanças")],
+        contas=[],
+        guias=[L("guias/emigrantes-assuntos-em-portugal.html", "Guia: os seus assuntos em Portugal"),
+               L("guias/heranca-emigrantes.html", "Guia: herdou em Portugal e vive no estrangeiro"),
+               L("blog/vivo-no-estrangeiro-heranca-em-portugal.html", "Artigo: tratar da herança sem vir a Portugal")],
+        semanal=[L(SEMANAL[1], "N.º 1: herança em Portugal, vida no estrangeiro")],
+        extra=[L("avencas.html", "Avenças para quem vive fora")],
+    ),
+}
+
+# Páginas que pertencem a mais de uma área: a área principal.
+PAGINAS = {
+    "acidentes-de-trabalho.html": "at", "acidentes-de-viacao.html": "av",
+    "heranca-em-portugal-vivo-fora.html": "her", "portugueses-no-estrangeiro.html": "emi",
+    "guias/heranca-emigrantes.html": "her", "blog/vivo-no-estrangeiro-heranca-em-portugal.html": "her",
+    "guias/pensao-de-alimentos.html": "fam",
+}
+# Áreas tratadas em cada edição do MCG Semanal.
+EDICOES = {0: ["fam", "trab", "crime"], 1: ["her", "emi", "trab"], 2: ["av", "trab", "arr"], 3: ["her", "fam", "at"]}
+
+MENU_GRUPOS = [("Acidentes", ["at", "av"]), ("Família", ["fam"]), ("Heranças", ["her"]), ("Trabalho", ["trab"]),
+               ("Crime", ["crime"]), ("Casa e arrendamento", ["arr"]), ("Emigrantes", ["emi"])]
+
+INI, FIM = "<!-- percurso:inicio -->", "<!-- percurso:fim -->"
+e = html.escape
+
+
+def area_de(f):
+    if f in PAGINAS: return PAGINAS[f]
+    if f.startswith("advogado-emigrantes-"): return "emi"
+    for k, a in AREAS.items():
+        for grupo in ("situacoes", "contas", "guias"):
+            if any(h.split("#")[0] == f for h, _ in a[grupo]): return k
+    return None
+
+
+def prefixo(f, s):
+    """Prefixo das ligações: os guias têm <base> na raiz; as subpastas usam ../"""
+    if "<base " in s or "/" not in f: return ""
+    return "../"
+
+
+def menu(P, on, lang):
+    casa = P or "./"
+    def a(h, t, cls=""):
+        c = ' class="on"' if on and on in h else ""
+        return f'<a href="{P}{h}"{c}>{e(t)}</a>'
+    cols = []
+    for titulo, ks in MENU_GRUPOS:
+        itens, visto = [], set()
+        for k in ks:
+            for h, t in AREAS[k]["situacoes"]:
+                if h not in visto and not (len(ks) > 1 and h != AREAS[k]["area"] and h in [AREAS[x]["area"] for x in ks]):
+                    visto.add(h); itens.append(f'<li><a href="{P}{h}">{e(t)}</a></li>')
+        cols.append(f'<div><h3>{e(titulo)}</h3><ul>{"".join(itens)}</ul></div>')
+    precisa = (f'<details class="mm" name="mm"><summary>O que precisa?</summary><div class="mm-panel"><div class="wrap">'
+               f'<div class="mm-grid">{"".join(cols)}</div>'
+               f'<p class="mm-more"><a href="{casa}#areas">Não encontra a sua situação? Descreva-a em poucas palavras</a></p></div></div></details>')
+    fon = ' class="mm on"' if on and "ferramentas" in on else ' class="mm"'
+    ferr = (f'<details{fon} name="mm"><summary>Ferramentas e guias</summary><div class="mm-panel"><div class="wrap"><div class="mm-grid mm-grid-3">'
+            f'<div><h3>Simuladores e calculadoras</h3><ul>'
+            f'<li><a href="{P}ferramentas/acidentes-de-trabalho.html">Acidentes de trabalho</a></li>'
+            f'<li><a href="{P}ferramentas/acidentes-de-viacao.html">Acidentes de viação</a></li>'
+            f'<li><a href="{P}ferramentas/acidentes-de-viacao.html#proposta">Proposta da seguradora</a></li>'
+            f'<li><a href="{P}ferramentas/despedimento.html">Despedimento e contas finais</a></li>'
+            f'<li><a href="{P}calculadora-pensao-alimentos.html">Atualização da pensão de alimentos</a></li>'
+            f'<li><a href="{P}ferramentas/">Todas as ferramentas</a></li></ul></div>'
+            f'<div><h3>Guias práticos</h3><ul>'
+            f'<li><a href="{P}guias/acidente-de-trabalho.html">Acidente de trabalho</a></li>'
+            f'<li><a href="{P}guias/acidente-de-viacao.html">Acidente de viação</a></li>'
+            f'<li><a href="{P}guias/despedimento.html">Despedimento</a></li>'
+            f'<li><a href="{P}guias/divorcio.html">Divórcio</a></li>'
+            f'<li><a href="{P}guias/heranca-emigrantes.html">Herança para quem vive fora</a></li>'
+            f'<li><a href="{P}guias/">Todos os guias</a></li></ul></div>'
+            f'<div><h3>Ler e esclarecer</h3><ul>'
+            f'<li><a href="{P}blog/">Artigos</a></li>'
+            f'<li><a href="{P}perguntas-frequentes.html">Perguntas frequentes</a></li>'
+            f'<li><a href="{P}semanal.html">MCG Semanal</a></li>'
+            f'<li><a href="{P}consulta-juridica.html">Como funciona a consulta</a></li></ul></div>'
+            f'</div></div></div></details>')
+    return (f'<nav aria-label="Menu">{precisa}{ferr}{a("o-advogado.html", "O advogado")}'
+            f'<a href="{casa}#honorarios">Honorários</a>{a("avencas.html", "Avenças")}'
+            f'{a("semanal.html", "MCG Semanal")}<a href="{casa}#contactos">Contactos</a>{lang}</nav>')
+
+
+def lista(P, f, links):
+    out = [f'<li><a href="{P}{h}">{e(t)}</a></li>' for h, t in links if h.split("#")[0] != f]
+    return f'<ul>{"".join(out)}</ul>' if out else ""
+
+
+def bloco(P, f, k, antigos):
+    a = AREAS[k]; casa = P or "./"; passos = []
+    sit = [x for x in a["situacoes"]]
+    if a["area"] not in [h for h, _ in sit]: sit.append((a["area"], "Tudo sobre " + a["nome"].lower()))
+    li = lista(P, f, sit)
+    if li: passos.append(f'<li><h3>Perceba a sua situação</h3><p>Veja se o seu caso é este ou um destes.</p>{li}</li>')
+    li = lista(P, f, a["contas"])
+    if li: passos.append(f'<li><h3>Faça as contas</h3><p>Uma primeira estimativa, gratuita, em poucos minutos.</p>{li}</li>')
+    li = lista(P, f, a["guias"])
+    if li: passos.append(f'<li><h3>Prepare-se</h3><p>O que fazer, o que guardar e os prazos a cumprir.</p>{li}</li>')
+    li = lista(P, f, a["semanal"])
+    if li: passos.append(f'<li><h3>Veja o que mudou</h3><p>No MCG Semanal, em linguagem simples.</p>{li}</li>')
+    if a.get("gratis"):
+        passos.append('<li><h3>Fale com o advogado</h3><p>Contacto sem compromisso. Resposta em 24 horas úteis.</p>'
+                      '<p><a class="btn" href="https://wa.me/351960225890">Contacto sem compromisso</a></p></li>')
+    else:
+        passos.append(f'<li><h3>Fale com o advogado</h3><p>Sabe quanto vai pagar antes de decidir.</p>'
+                      f'<ul><li><a href="{P}consulta-juridica.html">Como funciona a consulta</a></li>'
+                      f'<li><a href="{P}quanto-custa-um-advogado.html">Quanto custa um advogado</a></li></ul>'
+                      f'<p><a class="btn" href="{casa}#marcar">Marcar consulta</a></p></li>')
+    # ligações que a página já tinha em «Leia também» e que o percurso não cobre
+    usados = {h.split("#")[0] for g in ("situacoes", "contas", "guias", "semanal") for h, _ in a[g]} | {a["area"], "consulta-juridica.html", "quanto-custa-um-advogado.html"}
+    resto, visto = [], set()
+    for h, t in antigos + [(P + h, e(t)) for h, t in a.get("extra", [])]:
+        alvo = os.path.normpath(os.path.join(os.path.dirname(f) if P == "../" else "", h))
+        if alvo in usados or alvo in visto or alvo == f: continue
+        visto.add(alvo); resto.append(f'<li><a href="{h}">{t}</a></li>')
+    veja = f'<h3 class="h3 trilho-mais">Veja também</h3><ul class="chips">{"".join(resto)}</ul>' if resto else ""
+    return (f'{INI}\n<section class="band band-soft" id="percurso" aria-labelledby="h-percurso"><div class="wrap">\n'
+            f'  <p class="eyebrow">{e(a["nome"])} · o seu percurso</p>\n  <h2 id="h-percurso">Por onde continuar</h2>\n'
+            f'  <ol class="trilho">{"".join(passos)}</ol>\n  {veja}\n</div></section>\n{FIM}\n')
+
+
+def bloco_edicao(P, n):
+    itens = "".join(f'<li><a href="{P}{AREAS[k]["area"]}">{e(AREAS[k]["nome"])}</a></li>' for k in EDICOES[n])
+    return (f'{INI}\n<section class="band band-soft" id="percurso" aria-labelledby="h-percurso"><div class="wrap">\n'
+            f'  <p class="eyebrow">Nesta edição</p>\n  <h2 id="h-percurso" class="h3">Se algum destes temas é o seu</h2>\n'
+            f'  <ul class="chips">{itens}<li><a href="{P}guias/">Guias práticos</a></li><li><a href="{P}ferramentas/">Simuladores e calculadoras</a></li></ul>\n</div></section>\n{FIM}\n')
+
+
+def tratar(f):
+    s = o = open(f, encoding="utf-8").read()
+    P = prefixo(f, s)
+    # 1. menu
+    m = re.search(r'<nav aria-label="Menu">(.*?)</nav>', s, re.S)
+    if m:
+        lang = re.search(r'<a class="lang".*?</a>', m[1], re.S)
+        on = re.search(r'href="([^"]*)"[^>]*class="on"|class="[^"]*\bon\b[^"]*"[^>]*href="([^"]*)"', m[1])
+        on = (on[1] or on[2]) if on else None
+        if on is None and re.search(r'<details class="mm on"', m[1]): on = "ferramentas/"
+        if on: on = "ferramentas" if "ferramentas" in on else os.path.basename(on)
+        s = s[:m.start()] + menu(P, on, lang[0] if lang else "") + s[m.end():]
+    if "menu.js" not in s:
+        s = s.replace("</body>", f'<script src="{P}menu.js" defer></script>\n</body>', 1)
+    # 2. rodapé
+    i = s.rfind("<footer")
+    if i > 0 and "Guias práticos</a></li>" not in s[i:]:
+        novo = f'<li><a href="{P}guias/">Guias práticos</a></li>'
+        if f'href="{P}semanal.html"' not in s[i:]: novo += f'<li><a href="{P}semanal.html">MCG Semanal</a></li>'
+        s = s[:i] + re.sub(r'(<li><a href="[^"]*blog/">Blog</a></li>)', r'\1' + novo, s[i:], count=1)
+    # 3. percurso
+    antigos = []
+    velho = re.search(re.escape(INI) + r'.*?' + re.escape(FIM) + r'\n?', s, re.S)
+    if velho:  # numa segunda passagem, conserva as ligações de «Veja também»
+        mais = re.search(r'<ul class="chips">(.*?)</ul>', velho[0].split('trilho-mais')[-1], re.S) if 'trilho-mais' in velho[0] else None
+        if mais: antigos = re.findall(r'<li><a href="([^"]*)">(.*?)</a></li>', mais[1], re.S)
+        s = s[:velho.start()] + s[velho.end():]
+    k = area_de(f); n = re.fullmatch(r'semanal/n(\d+)\.html', f)
+    novo = None
+    if k:
+        lt = re.search(r'<section class="band" id="leia-tambem">.*?</section>\n?', s, re.S)
+        if lt:
+            antigos += re.findall(r'<li><a href="([^"]*)">(.*?)</a></li>', lt[0], re.S)
+            s = s[:lt.start()] + s[lt.end():]
+        novo = bloco(P, f, k, antigos)
+    elif n and int(n[1]) in EDICOES:
+        novo = bloco_edicao(P, int(n[1]))
+    if novo:
+        i = s.find('<section class="band band-ink" id="contactos"')
+        if i < 0: i = s.find("</main>")
+        s = s[:i] + novo + s[i:]
+    if s != o: open(f, "w", encoding="utf-8").write(s)
+    return s != o
+
+
+if __name__ == "__main__":
+    fs = [f for f in glob.glob("**/*.html", recursive=True)
+          if not f.startswith(("en/", "google", "_")) and f != "informacao-legal-fr.html"]
+    print(sum(tratar(f) for f in sorted(fs)), "de", len(fs), "páginas alteradas")
