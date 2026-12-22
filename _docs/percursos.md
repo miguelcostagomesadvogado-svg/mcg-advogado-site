@@ -39,3 +39,6 @@ Texto integral em `/mnt/project-files/plano-ux/auditoria-chatgpt.md`. Aplicado:
 - Listas de documentos: botão «Imprimir a lista» (`menu.js`).
 - Pesquisa: mais palavras do dia a dia na área do trabalho (`CHAVES`).
 Já existia e a auditoria não viu: menu igual em todas as páginas, índice «Nesta página», «Qual escolher» nas avenças, cálculo da pensão sem dados pessoais.
+
+## Orientador de avenças (22 dez. 2026)
+Em `avencas.html`, secção «Encontre o pacote que lhe serve»: duas perguntas (o que pretende, onde reside) e o pacote indicado. O mapa está em `menu.js` (`MAPA`); o nome, a descrição e o preço são lidos do cartão do pacote na própria página.

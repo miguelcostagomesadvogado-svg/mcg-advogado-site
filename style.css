@@ -712,3 +712,14 @@ ul.checklist input:checked + span { color: var(--muted); text-decoration: line-t
   body.so-lista .lista-a-imprimir { position: absolute; left: 0; top: 0; width: 100%; padding: 1.5rem; }
   .checklist-imprimir { display: none; }
 }
+
+/* v8 (dez. 2026): orientador de avenças em duas perguntas */
+.av-ori { margin-bottom: 1.2rem; }
+.av-out { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: var(--r); padding: 1.1rem 1.2rem; text-align: left; }
+.av-out p { margin: 0; }
+.av-nome { text-align: left; font-family: var(--f-display); font-size: 1.35rem; color: var(--ink); }
+.av-desc { color: var(--muted); margin-top: .2rem !important; }
+.av-preco { font-weight: 600; font-size: 1.15rem; margin-top: .7rem !important; }
+.av-per { font-size: .9rem; color: var(--muted); }
+.av-ver { margin-top: .9rem !important; }
+.av-ou { text-align: left; margin: 0 0 .6rem; }

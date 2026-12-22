@@ -141,6 +141,43 @@
   sit.addEventListener('change', mostrar);
 })();
 
+/* Avenças: duas perguntas e o pacote indicado. O nome, a descrição e o preço são lidos do próprio
+   cartão do pacote, na página, para nunca haver dois valores diferentes. */
+(function () {
+  var o = document.getElementById('av-o'), r = document.getElementById('av-r'), out = document.getElementById('av-out');
+  if (!o || !r || !out) return;
+  var MAPA = {
+    duvidas: { pt: 'essential', fora: 'essential' },
+    documentos: { pt: 'essential-plus', fora: 'essential-plus' },
+    traducoes: { pt: 'certified-translations', fora: 'certified-translations' },
+    pessoal: { pt: 'premium', fora: 'premium-emigrantes' },
+    tribunal: { pt: 'super-premium', fora: 'super-premium-emigrantes' },
+    outro: { pt: 'tailor-made', fora: 'tailor-made' }
+  };
+  function texto(el, sel) { var x = el.querySelector(sel); return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function p(classe, t) { if (!t) return; var e = document.createElement('p'); e.className = classe; e.textContent = t; out.appendChild(e); }
+  function mostrar() {
+    out.textContent = ''; out.hidden = true;
+    if (!o.value || !r.value) return;
+    var id = MAPA[o.value][r.value], alvo = document.getElementById(id);
+    if (!alvo) return;
+    p('av-nome', texto(alvo, 'h3, h2'));
+    p('av-desc', texto(alvo, '.tagline') || texto(alvo, 'p:not(.eyebrow)'));
+    var preco = alvo.querySelector('.amount');
+    if (preco) {
+      var peq = texto(preco, 'small');
+      var valor = preco.textContent.replace(/\s+/g, ' ').trim();
+      if (peq && valor.slice(-peq.length) === peq) valor = valor.slice(0, -peq.length).trim() + ' ' + peq;
+      p('av-preco', valor);
+    }
+    p('av-per', texto(alvo, '.per'));
+    var a = document.createElement('a'); a.className = 'btn'; a.href = '#' + id; a.textContent = 'Ver o que inclui';
+    var d = document.createElement('p'); d.className = 'av-ver'; d.appendChild(a); out.appendChild(d);
+    out.hidden = false;
+  }
+  o.addEventListener('change', mostrar); r.addEventListener('change', mostrar);
+})();
+
 /* Contador de cliques, sem cookies. Envia só o tipo de clique, a página e o destino:
    nunca o que a pessoa escreve nem nada que a identifique. Ver _docs/contador.md.
    Enquanto CONTADOR estiver vazio, nada é enviado. */
