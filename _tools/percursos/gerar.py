@@ -107,7 +107,8 @@ AREAS = {
         nome="Emigrantes", area="portugueses-no-estrangeiro.html",
         situacoes=[L("portugueses-no-estrangeiro.html", "Vivo no estrangeiro e tenho assuntos em Portugal"),
                    L("heranca-em-portugal-vivo-fora.html", "Herdei em Portugal, mas vivo fora"),
-                   L("representacao-fiscal.html", "Preciso de representação nas Finanças")],
+                   L("representacao-fiscal.html", "Preciso de representação nas Finanças"),
+                   L("revisao-de-sentenca-estrangeira.html", "Divorciei-me no estrangeiro")],
         contas=[],
         guias=[L("guias/emigrantes-assuntos-em-portugal.html", "Guia: os seus assuntos em Portugal"),
                L("guias/heranca-emigrantes.html", "Guia: herdou em Portugal e vive no estrangeiro"),
@@ -123,6 +124,7 @@ PAGINAS = {
     "heranca-em-portugal-vivo-fora.html": "her", "portugueses-no-estrangeiro.html": "emi",
     "guias/heranca-emigrantes.html": "her", "blog/vivo-no-estrangeiro-heranca-em-portugal.html": "her",
     "guias/pensao-de-alimentos.html": "fam",
+    "ferramentas/creditos-laborais.html": "trab", "blog/viajar-com-os-filhos-sem-autorizacao.html": "fam",
 }
 # Áreas tratadas em cada edição do MCG Semanal.
 EDICOES = {0: ["fam", "trab", "crime"], 1: ["her", "emi", "trab"], 2: ["av", "trab", "arr"], 3: ["her", "fam", "at"]}
@@ -133,7 +135,7 @@ MENU_GRUPOS = [("Acidentes", ["at", "av"]), ("Família", ["fam"]), ("Heranças",
 CHAVES = {
     "at": "acidente de trabalho acidente no trabalho seguradora deu-me alta dar alta teve alta junta medica incapacidade baixa medica carta da seguradora pensao remicao queda obra",
     "av": "acidente de viacao atropelamento atropelado carro colisao mota estrada condutor seguradora proposta indemnizacao danos",
-    "emi": "emigrante estrangeiro franca suica luxemburgo alemanha representante fiscal representacao fiscal nif financas procuracao viver fora",
+    "emi": "emigrante estrangeiro franca suica luxemburgo alemanha representante fiscal representacao fiscal nif financas procuracao viver fora revisao de sentenca estrangeira divorcio no estrangeiro",
     "her": "heranca herdeiro herdeiros partilha partilhas testamento faleceu morreu obito inventario habilitacao casa dos pais irmaos",
     "fam": "divorcio divorciar filho filha filhos pensao de alimentos alimentos guarda responsabilidades parentais separacao ex-mulher ex-marido viajar",
     "trab": "despedido despedimento despedir salario salarios ordenado patrao chefe empresa empregador nao me paga nao pagam nao recebo vencimento recibos verdes contrato de trabalho horas extra ferias subsidio carta de despedimento",
