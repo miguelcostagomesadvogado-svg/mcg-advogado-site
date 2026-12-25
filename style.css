@@ -733,3 +733,7 @@ ul.checklist input:checked + span { color: var(--muted); text-decoration: line-t
 .rev-meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
 .rev-meta a { color: inherit; }
 .rev-meta { text-align: left; }
+
+/* Bloco «Base legal», escrito por _tools/baselegal/baselegal.py */
+.base-legal { padding-left: 1.2rem; }
+.base-legal li { margin: .35rem 0; text-align: left; }
