@@ -28,6 +28,10 @@ DIPLOMAS = {
     "lgt": ("Lei Geral Tributária (Decreto-Lei n.º 398/98)", DR + "legislacao-consolidada/decreto-lei/1998-34438775", r"Lei Geral Tributária"),
     "rjsp": ("Regime Jurídico dos Serviços de Pagamento e da Moeda Eletrónica (Decreto-Lei n.º 91/2018)", DR + "legislacao-consolidada/decreto-lei/2018-116936953", r"Decreto-Lei n\.º 91/2018"),
     "rgpd": ("Regulamento Geral sobre a Proteção de Dados (Regulamento (UE) 2016/679)", "https://eur-lex.europa.eu/eli/reg/2016/679/oj", r"Regulamento \(UE\) 2016/679"),
+    "p529": ("Portaria n.º 529/2026/1, de 23 de novembro (tarifas das inspeções técnicas de veículos)", DR + "detalhe/portaria/529-2026-1196996211", r"Portaria n\.º 529/2026/1"),
+    "l57": ("Lei n.º 57/2021, de 16 de agosto", DR + "detalhe/lei/57-2021-169602019", r"Lei n\.º 57/2021"),
+    "dl222": ("Decreto-Lei n.º 222/2026, de 9 de dezembro (leilão eletrónico na venda judicial)", DR + "detalhe/decreto-lei/222-2026-1202922852", r"Decreto-Lei n\.º 222/2026"),
+    "dr43a": ("Declaração de Retificação n.º 43-A/2026/1, de 9 de dezembro", DR + "detalhe/declaracao-retificacao/43-a-2026-1203684892", r"Declaração de Retificação n\.º 43-A/2026/1"),
     "dl233": ("Decreto-Lei n.º 233/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/233-2026-1206154011", r"Decreto-Lei n\.º 233/2026"),
     "dl234": ("Decreto-Lei n.º 234/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/234-2026-1206154012", r"Decreto-Lei n\.º 234/2026"),
 }
