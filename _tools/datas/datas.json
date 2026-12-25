@@ -175,9 +175,9 @@
   "revisto": "2026-12-25"
  },
  "blog/index.html": {
-  "fp": "b866a68692d2",
+  "fp": "f255f79b7395",
   "publicado": "2026-12-07",
-  "revisto": "2026-12-24"
+  "revisto": "2026-12-25"
  },
  "blog/inquilino-nao-paga-a-renda.html": {
   "fp": "30c11397a75b",
@@ -187,6 +187,11 @@
  "blog/pensao-de-alimentos-nunca-foi-atualizada.html": {
   "fp": "b974ca1c2595",
   "publicado": "2026-12-07",
+  "revisto": "2026-12-25"
+ },
+ "blog/representacao-fiscal-emigrantes.html": {
+  "fp": "33b8649e34d4",
+  "publicado": "2026-12-25",
   "revisto": "2026-12-25"
  },
  "blog/salarios-em-atraso-o-que-exigir.html": {
@@ -345,7 +350,7 @@
   "revisto": "2026-12-25"
  },
  "en/index.html": {
-  "fp": "c746680e9014",
+  "fp": "56c689990ff5",
   "publicado": "2026-11-30",
   "revisto": "2026-12-25"
  },
@@ -555,7 +560,7 @@
   "revisto": "2026-12-25"
  },
  "index.html": {
-  "fp": "29eb05b65127",
+  "fp": "79d563543975",
   "publicado": "2026-11-30",
   "revisto": "2026-12-25"
  },
