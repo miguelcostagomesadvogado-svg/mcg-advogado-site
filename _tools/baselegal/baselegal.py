@@ -34,6 +34,9 @@ DIPLOMAS = {
 # artigos conferidos no texto da lei, por página (aparecem no bloco)
 ARTIGOS = {
     "ferramentas/acidentes-de-trabalho.html": {"lat": "arts. 9.º, 18.º, 48.º, 71.º, 75.º, 76.º, 79.º, 179.º, 187.º e 188.º"},
+    "ferramentas/acidentes-de-viacao.html": {"cc": "arts. 496.º, 498.º, 562.º e 564.º", "soa": "arts. 37.º, 38.º e 39.º"},
+    "ferramentas/despedimento.html": {"ct": "arts. 134.º, 245.º, 263.º, 344.º, 345.º, 366.º, 389.º a 391.º e 396.º"},
+    "ferramentas/creditos-laborais.html": {"ct": "arts. 134.º, 218.º, 229.º, 231.º, 246.º, 262.º, 265.º, 266.º, 268.º, 269.º, 271.º e 337.º"},
 }
 # diplomas da área de cada página (por nome do ficheiro, sem pasta de língua)
 AREAS = [
