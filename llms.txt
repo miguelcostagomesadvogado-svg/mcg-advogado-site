@@ -72,7 +72,7 @@
 - Entre outras questões de contencioso.
 
 ## Calculadoras e situações frequentes
-- [Ferramentas jurídicas gratuitas (MCG Legal Tools)](https://mcgadvogado.pt/ferramentas/): calculadoras com fórmula, base legal e relatório em PDF; os cálculos são feitos no navegador e nada é guardado.
+- [Ferramentas jurídicas gratuitas (MCG Legal Tools)](https://mcgadvogado.pt/ferramentas/): calculadoras com fórmula, base legal e relatório em PDF; os cálculos são feitos no navegador e os dados introduzidos não são enviados ao site; só se a pessoa pedir o relatório por e-mail é que o e-mail e o relatório são tratados e guardados, nos termos da política de privacidade.
 - [Calculadora de acidentes de trabalho (Lei n.º 98/2009)](https://mcgadvogado.pt/ferramentas/acidentes-de-trabalho.html): incapacidade temporária, pensão por incapacidade permanente, capital de remição (Portaria n.º 11/2000), morte e agravamento do art. 18.º.
 - [Calculadora de despedimento e contas finais](https://mcgadvogado.pt/ferramentas/despedimento.html): compensação com os regimes de transição (Leis n.º 69/2013 e 13/2023), férias, subsídios, Natal, formação e conferência do recibo final.
 - [Calculadora de créditos laborais e horas extra](https://mcgadvogado.pt/ferramentas/creditos-laborais.html): horas extra/trabalho suplementar, feriados, trabalho noturno, isenção de horário, diferenças salariais, salários em atraso, férias e formação, mês a mês, com juros e prazo para reclamar.
