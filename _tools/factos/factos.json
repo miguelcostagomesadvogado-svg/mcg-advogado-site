@@ -15,7 +15,7 @@
   "Premium em prestações": "12 prestações de 130 € (1.560 €",
   "Personal Lawyer Super Premium": "5.000 €"
  },
- "semanal": {"numero": 3, "periodo": "14 a 18 de dezembro de 2026"},
+ "semanal": {"numero": 4, "periodo": "21 a 25 de dezembro de 2026"},
  "onde": {
   "consulta": ["index.html", "consulta-juridica.html", "quanto-custa-um-advogado.html", "advogado-online.html", "perguntas-frequentes.html", "llms.txt"],
   "excecao_acidentes": ["index.html", "consulta-juridica.html", "quanto-custa-um-advogado.html", "advogado-online.html", "perguntas-frequentes.html", "llms.txt"],

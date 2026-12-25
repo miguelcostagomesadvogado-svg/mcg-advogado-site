@@ -36,6 +36,8 @@ DIPLOMAS = {
     "dl218": ("Decreto-Lei n.º 218/2026, de 26 de novembro", DR + "detalhe/decreto-lei/218-2026-1200665673", r"Decreto-Lei n\.º 218/2026"),
     "dl219": ("Decreto-Lei n.º 219/2026, de 26 de novembro", DR + "detalhe/decreto-lei/219-2026-1200665674", r"Decreto-Lei n\.º 219/2026"),
     "dl233": ("Decreto-Lei n.º 233/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/233-2026-1206154011", r"Decreto-Lei n\.º 233/2026"),
+    "p583": ("Portaria n.º 583/2026/1, de 23 de dezembro (idade normal de acesso à pensão de velhice em 2028 e fator de sustentabilidade de 2027)", DR + "detalhe/portaria/583-2026-1207368194", r"Portaria n\.º 583/2026/1"),
+    "p581": ("Portaria n.º 581/2026/1, de 22 de dezembro (valor médio de construção para 2027)", DR + "detalhe/portaria/581-2026-1207010019", r"Portaria n\.º 581/2026/1"),
     "dl234": ("Decreto-Lei n.º 234/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/234-2026-1206154012", r"Decreto-Lei n\.º 234/2026"),
 }
 # artigos conferidos no texto da lei, por página (aparecem no bloco)

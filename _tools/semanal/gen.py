@@ -74,7 +74,7 @@ sem = rd("semanal.html")
 m = re.search(rf'<li><a href="semanal/[^"]*n{N}\.(?:pdf|html)"><b>N\.º {N}</b> · (.*?)</a> · (.*?)</li>', sem)
 periodo, topico = m.group(1), re.sub(r"<.*?>", "", m.group(2)).strip()
 topico = re.sub(r"\s*·\s*PDF$", "", topico)
-dp = re.search(rf'"issueNumber":"{N}","datePublished":"([\d-]+)"', sem).group(1)
+dp = re.search(rf'"issueNumber":\s*"{N}",\s*"datePublished":\s*"([\d-]+)"', sem).group(1)
 meses = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 a, mm, d = dp.split("-"); data_txt = f"{int(d)} de {meses[int(mm)-1]} de {a}"
 url = f"https://mcgadvogado.pt/semanal/n{N}.html"

@@ -1,0 +1,58 @@
+{
+"ops": [
+{
+"at": 7,
+"n": 1,
+"start": "T: Ano",
+"with": [
+"TH: Ano | Idade normal de acesso à pensão de velhice"
+]
+},
+{
+"at": 26,
+"n": 7,
+"start": "### 60 dias",
+"with": [
+"T: 60 dias | Para se opor a um despedimento individual comunicado por escrito",
+"T: 6 meses | Para impugnar um despedimento coletivo",
+"T: 1 ano | Para reclamar salários, férias e subsídios em dívida"
+]
+},
+{
+"at": 34,
+"n": 1,
+"start": "T: Nos primeiros",
+"with": [
+"#### Nos primeiros dias"
+]
+},
+{
+"at": 39,
+"n": 1,
+"start": "P: O trabalhador recebe",
+"keep": true,
+"with": [
+"#### Se o despedimento for ilícito"
+]
+},
+{
+"at": 45,
+"n": 1,
+"start": "P: O caso.",
+"with": [
+"P: O caso. Uma empresa comprou um carro elétrico novo por 47.323 euros. Passados 62 dias, outro condutor bateu-lhe por trás. A seguradora assumiu a responsabilidade e a reparação foi orçamentada em 24.874,89 euros, com peças de origem.",
+"P: A empresa recusou a reparação. Receava que um elétrico acidentado não voltasse a ficar como estava, e pediu em tribunal 58.136,76 euros e mais 70 euros por cada dia sem carro. Perdeu na primeira instância e na Relação, que entendeu que a reparação era possível e adequada.",
+"P: A regra é repor as coisas como estavam, e num carro isso é reparar (arts. 562.º e 566.º, n.º 1, do Código Civil). O dinheiro fica para quando a reparação não é possível, não repara tudo ou é excessivamente cara.",
+"P: Ficar sem carro por causa de um acidente é um dano que se indemniza. Mas quem recusa a reparação não o pode cobrar, porque a paragem passa a ser culpa sua."
+]
+},
+{
+"at": 46,
+"n": 1,
+"start": "T: As contas",
+"with": [
+"TH: As contas do processo | Valor"
+]
+}
+]
+}
