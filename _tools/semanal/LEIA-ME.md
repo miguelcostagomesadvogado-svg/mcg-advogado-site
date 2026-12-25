@@ -16,3 +16,6 @@ Esta pasta não é publicada no site (começa por `_`).
 5. No arquivo de `semanal.html`, a edição liga a `semanal/nN.html` e leva no fim ` · <a href="semanal/MCG_Semanal_nN.pdf">PDF</a>`;
    o `url` do `PublicationIssue` e a linha do `llms.txt` apontam para a página; acrescentar `semanal/nN.html` ao `sitemap.xml`.
 6. Abrir a página e ler do princípio ao fim: nada baralhado, tabelas certas, comentários dentro da caixa «O meu comentário».
+7. Página inicial: em `_tools/factos/factos.json`, atualizar `semanal.numero` e `semanal.periodo` e correr
+   `python3 -I _tools/factos/factos.py` (o botão «Ler o n.º N» passa a apontar para a edição nova).
+8. Antes de publicar: `python3 -I _tools/datas/datas.py` (datas de publicação e de revisão) e `python3 -I _tools/verificar.py`.

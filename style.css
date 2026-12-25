@@ -728,3 +728,8 @@ ul.checklist input:checked + span { color: var(--muted); text-decoration: line-t
 .btn-main { font-size: 1.08rem; padding: 1rem 1.7rem; box-shadow: 0 6px 18px rgba(20,34,59,.18); }
 .actions-fim { margin-top: 1.6rem; align-items: center; gap: 1.2rem; }
 @media (max-width: 560px) { .hero .actions .btn-main { flex: 1 1 100%; justify-content: center; text-align: center; } }
+
+/* Linha de datas (publicado / revisto), escrita por _tools/datas/datas.py */
+.rev-meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
+.rev-meta a { color: inherit; }
+.rev-meta { text-align: left; }

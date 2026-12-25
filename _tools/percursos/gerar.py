@@ -73,7 +73,8 @@ AREAS = {
         situacoes=[L("fui-despedido.html", "Fui despedido"),
                    L("salarios-em-atraso.html", "Tenho salários em atraso"),
                    L("falsos-recibos-verdes.html", "Passo recibos verdes, mas cumpro horário")],
-        contas=[L("ferramentas/despedimento.html", "Simulador: despedimento e contas finais")],
+        contas=[L("ferramentas/despedimento.html", "Simulador: despedimento e contas finais"),
+                L("ferramentas/creditos-laborais.html", "Simulador: horas extra e outros créditos laborais")],
         guias=[L("guias/despedimento.html", "Guia: despedimento, passo a passo"),
                L("blog/fui-despedido-prazos.html", "Artigo: que prazos tenho para reagir"),
                L("blog/salarios-em-atraso-o-que-exigir.html", "Artigo: salários em atraso, o que exigir"),
@@ -189,6 +190,7 @@ def menu(P, on, lang):
             f'<li><a href="{P}ferramentas/acidentes-de-viacao.html">Acidentes de viação</a></li>'
             f'<li><a href="{P}ferramentas/acidentes-de-viacao.html#proposta">Proposta da seguradora</a></li>'
             f'<li><a href="{P}ferramentas/despedimento.html">Despedimento e contas finais</a></li>'
+            f'<li><a href="{P}ferramentas/creditos-laborais.html">Créditos laborais e horas extra</a></li>'
             f'<li><a href="{P}calculadora-pensao-alimentos.html">Atualização da pensão de alimentos</a></li>'
             f'<li><a href="{P}ferramentas/">Todas as ferramentas</a></li></ul></div>'
             f'<div><h3>Guias práticos</h3><ul>'

@@ -1,0 +1,26 @@
+{
+ "_nota": "Fonte única dos factos comerciais do site. Alterar aqui e correr: python3 -I _tools/factos/factos.py",
+ "mes_valores": "2026-12",
+ "mes_avaliacoes": "2026-12",
+ "consulta": "100 €",
+ "excecao_acidentes": "Nos acidentes de trabalho e de viação, o primeiro contacto é sem compromisso e não há consulta inicial paga.",
+ "excecao_acidentes_en": "For work accidents and road traffic accidents, the first contact is without obligation and there is no paid initial consultation.",
+ "avaliacoes_google": {"nota": "5,0", "numero": 58},
+ "facebook_recomendam": "96%",
+ "avencas": {
+  "Essential": "240 €",
+  "Essential Plus Videoconferência": "480 €",
+  "Certified Translations": "600 €",
+  "Personal Lawyer Premium": "1.200 €",
+  "Premium em prestações": "12 prestações de 130 € (1.560 €",
+  "Personal Lawyer Super Premium": "5.000 €"
+ },
+ "semanal": {"numero": 3, "periodo": "14 a 18 de dezembro de 2026"},
+ "onde": {
+  "consulta": ["index.html", "consulta-juridica.html", "quanto-custa-um-advogado.html", "advogado-online.html", "perguntas-frequentes.html", "llms.txt"],
+  "excecao_acidentes": ["index.html", "consulta-juridica.html", "quanto-custa-um-advogado.html", "advogado-online.html", "perguntas-frequentes.html", "llms.txt"],
+  "excecao_acidentes_en": ["en/consulta-juridica.html", "en/quanto-custa-um-advogado.html", "en/advogado-online.html"],
+  "avencas": ["avencas.html", "llms.txt"],
+  "avaliacoes": ["index.html", "llms.txt"]
+ }
+}

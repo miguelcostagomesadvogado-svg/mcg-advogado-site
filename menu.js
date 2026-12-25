@@ -214,3 +214,25 @@
     if (/ferramentas\/[a-z-]+\.html|calculadora-pensao/.test(h)) return contar('simulador', caminho(a.href));
   }, true);
 })();
+
+/* Tempo relativo na linha de datas: «Revisto: há 2 dias (23 de dezembro de 2026)».
+   A data completa fica sempre no HTML (<time datetime>), para quem lê sem JavaScript. */
+(function () {
+  var en = (document.documentElement.lang || 'pt').toLowerCase().indexOf('en') === 0;
+  function rel(n) {
+    if (n === 0) return en ? 'today' : 'hoje';
+    if (n === 1) return en ? 'yesterday' : 'ontem';
+    if (n < 31) return en ? n + ' days ago' : 'há ' + n + ' dias';
+    var m = Math.floor(n / 30.44);
+    if (m < 12) return en ? (m === 1 ? '1 month ago' : m + ' months ago') : (m === 1 ? 'há 1 mês' : 'há ' + m + ' meses');
+    var a = Math.floor(n / 365.25);
+    return en ? (a === 1 ? '1 year ago' : a + ' years ago') : (a === 1 ? 'há 1 ano' : 'há ' + a + ' anos');
+  }
+  var ts = document.querySelectorAll('time.rev[datetime]');
+  for (var i = 0; i < ts.length; i++) {
+    var d = new Date(ts[i].getAttribute('datetime') + 'T12:00:00');
+    var n = Math.floor((Date.now() - d.getTime()) / 864e5);
+    if (isNaN(n) || n < 0) continue;
+    ts[i].textContent = rel(n) + ' (' + ts[i].textContent + ')';
+  }
+})();
