@@ -779,3 +779,8 @@ main .btn-gold { border-color: var(--brass); }
 .cmp-av td { text-align: left; max-width: none; }
 .cmp-av td b { font-weight: 600; white-space: nowrap; }
 @media (max-width: 640px) { .cmp-av { min-width: 0; } }
+
+/* cartões das avenças da página inicial: clicáveis, levam às condições de cada pacote */
+.ret-mini li a { display: grid; gap: .35rem; text-decoration: none; color: inherit; margin: -1.2rem -1.4rem; padding: 1.2rem 1.4rem; border-radius: var(--r); }
+.ret-mini li a:hover { background: var(--paper-2); }
+.ret-mini .go { font-style: normal; font-weight: 600; font-size: .95rem; color: var(--brass); margin-top: .2rem; }
