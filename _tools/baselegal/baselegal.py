@@ -32,6 +32,9 @@ DIPLOMAS = {
     "l57": ("Lei n.º 57/2021, de 16 de agosto", DR + "detalhe/lei/57-2021-169602019", r"Lei n\.º 57/2021"),
     "dl222": ("Decreto-Lei n.º 222/2026, de 9 de dezembro (leilão eletrónico na venda judicial)", DR + "detalhe/decreto-lei/222-2026-1202922852", r"Decreto-Lei n\.º 222/2026"),
     "dr43a": ("Declaração de Retificação n.º 43-A/2026/1, de 9 de dezembro", DR + "detalhe/declaracao-retificacao/43-a-2026-1203684892", r"Declaração de Retificação n\.º 43-A/2026/1"),
+    "l70": ("Lei n.º 70/2026, de 23 de novembro", DR + "detalhe/lei/70-2026-1196996209", r"Lei n\.º 70/2026"),
+    "dl218": ("Decreto-Lei n.º 218/2026, de 26 de novembro", DR + "detalhe/decreto-lei/218-2026-1200665673", r"Decreto-Lei n\.º 218/2026"),
+    "dl219": ("Decreto-Lei n.º 219/2026, de 26 de novembro", DR + "detalhe/decreto-lei/219-2026-1200665674", r"Decreto-Lei n\.º 219/2026"),
     "dl233": ("Decreto-Lei n.º 233/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/233-2026-1206154011", r"Decreto-Lei n\.º 233/2026"),
     "dl234": ("Decreto-Lei n.º 234/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/234-2026-1206154012", r"Decreto-Lei n\.º 234/2026"),
 }
