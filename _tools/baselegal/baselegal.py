@@ -24,6 +24,10 @@ DIPLOMAS = {
     "soa": ("Decreto-Lei n.º 291/2007, de 21 de agosto (seguro obrigatório de responsabilidade civil automóvel)", DR + "detalhe/decreto-lei/291-2007-640637", r"Decreto-Lei n\.º 291/2007"),
     "rgptc": ("Regime Geral do Processo Tutelar Cível (Lei n.º 141/2015)", DR + "legislacao-consolidada/lei/2015-70215261", r"Regime Geral do Processo Tutelar Cível"),
     "nrau": ("Novo Regime do Arrendamento Urbano (Lei n.º 6/2006)", DR + "legislacao-consolidada/lei/2006-34578375", r"Novo Regime do Arrendamento Urbano"),
+    "eoa": ("Estatuto da Ordem dos Advogados (Lei n.º 145/2015)", DR + "legislacao-consolidada/lei/2015-105332944", r"Estatuto da Ordem dos Advogados"),
+    "lgt": ("Lei Geral Tributária (Decreto-Lei n.º 398/98)", DR + "legislacao-consolidada/decreto-lei/1998-34438775", r"Lei Geral Tributária"),
+    "rjsp": ("Regime Jurídico dos Serviços de Pagamento e da Moeda Eletrónica (Decreto-Lei n.º 91/2018)", DR + "legislacao-consolidada/decreto-lei/2018-116936953", r"Decreto-Lei n\.º 91/2018"),
+    "rgpd": ("Regulamento Geral sobre a Proteção de Dados (Regulamento (UE) 2016/679)", "https://eur-lex.europa.eu/eli/reg/2016/679/oj", r"Regulamento \(UE\) 2016/679"),
     "dl233": ("Decreto-Lei n.º 233/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/233-2026-1206154011", r"Decreto-Lei n\.º 233/2026"),
     "dl234": ("Decreto-Lei n.º 234/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/234-2026-1206154012", r"Decreto-Lei n\.º 234/2026"),
 }
@@ -42,6 +46,12 @@ AREAS = [
     (r"(^|/)(defesa-criminal|constituido-arguido|vitima-de-crime|queixa-crime|violencia-domestica|arguido|fui-constituido-arguido-e-agora)\.html$", ["cp", "cpp"]),
     (r"(^|/)(arrendamento|inquilino-nao-paga|senhorio-quer-acabar-contrato|despejo|senhorios-rendas-em-atraso|inquilino-nao-paga-a-renda|senhorio-quer-acabar-contrato-tenho-de-sair)\.html$", ["cc", "nrau"]),
     (r"(^|/)revisao-de-sentenca-estrangeira\.html$", ["cpc"]),
+    (r"(^|/)(advogado-emigrantes-[a-z-]+|portugueses-no-estrangeiro|emigrantes-assuntos-em-portugal)\.html$", ["cc", "cpc", "lgt"]),
+    (r"(^|/)representacao-fiscal\.html$", ["lgt"]),
+    (r"(^|/)(advogado-online|avencas|colaboracoes|consulta-juridica|o-advogado|quanto-custa-um-advogado)\.html$", ["eoa"]),
+    (r"(^|/)perguntas-frequentes\.html$", ["eoa", "cc", "ct", "lat", "cp", "cpp", "nrau"]),
+    (r"(^|/)fraude-bancaria\.html$", ["rjsp"]),
+    (r"(^|/)condicoes-de-utilizacao\.html$", ["eoa", "rgpd"]),
 ]
 INI, FIM = "<!-- base-legal -->", "<!-- /base-legal -->"
 
@@ -96,10 +106,10 @@ def bloco(rel, chaves, en):
         arts = ARTIGOS.get(rel, {}).get(k)
         itens.append(f'<li><a href="{url}" rel="noopener">{nome}</a>' + (f": {arts}" if arts else "") + "</li>")
     if en:
-        t, intro, nota = ("Legal basis", "The rules explained on this page are set out in the following Portuguese legislation (official consolidated text in the Diário da República, in Portuguese):",
+        t, intro, nota = ("Legal basis", "The rules explained on this page are set out in the following Portuguese legislation (official text, in Portuguese):",
                           "General information. It does not replace the analysis of your specific case by a lawyer.")
     else:
-        t, intro, nota = ("Base legal", "As regras explicadas nesta página constam dos seguintes diplomas, no texto oficial do Diário da República:",
+        t, intro, nota = ("Base legal", "As regras explicadas nesta página constam dos seguintes diplomas, no texto oficial:",
                           "Informação geral. Não dispensa a análise do caso concreto por um advogado.")
     return (f'{INI}\n<section class="band" id="base-legal" aria-labelledby="h-base-legal"><div class="wrap narrow">\n'
             f'  <h2 id="h-base-legal">{t}</h2>\n  <p>{intro}</p>\n  <ul class="base-legal">{"".join(itens)}</ul>\n'
