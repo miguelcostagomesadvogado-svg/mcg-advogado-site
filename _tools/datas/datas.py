@@ -51,6 +51,7 @@ def impressao(h):
     t = re.sub(r"<(script|style)\b.*?</\1>", " ", t, flags=re.S)
     t = re.sub(r"<[^>]+>", " ", t)
     t = t.replace("&#8288;", "").replace("&nbsp;", " ")
+    t = re.sub(r"\d+ (avaliações no Google|Google reviews|reviews on Google)", r"N \1", t)  # o número de avaliações muda sem ser revisão da página
     t = re.sub(r"\s+", " ", t).strip()
     return hashlib.sha1(t.encode("utf8")).hexdigest()[:12]
 
