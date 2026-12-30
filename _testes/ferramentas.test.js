@@ -299,6 +299,16 @@ eq('PZ senhorio opõe-se à renovação: 30/6/2027 menos 120 dias', lim('renovac
 eq('PZ inquilino opõe-se à renovação: 30/6/2027 menos 90 dias', lim('renovacao-inquilino', '2027-06-30', { opcao: 1, futuro: true }), '2027-04-01');
 eq('PZ impostos: facto em 15/6/2018 → fim de 2018 + 8 anos', lim('impostos', '2018-06-15'), '2026-12-31');
 eq('PZ renda: última atualização a 1/2/2026 → a partir de 1/2/2027', lim('renda-atualizacao', '2026-02-01'), '2027-02-01');
+eq('PZ óbito às Finanças: óbito em março → fim de junho', lim('obito-financas', '2026-03-31'), '2026-06-30');
+eq('PZ óbito às Finanças: 10/10/2026 → 31/1/2027', lim('obito-financas', '2026-10-10'), '2027-01-31');
+eq('PZ óbito às Finanças: 5/11/2026 → 28/2/2027 (fevereiro)', lim('obito-financas', '2026-11-05'), '2027-02-28');
+eq('PZ compra online: recebida a 20/12/2026 + 14 dias', lim('compra-online', '2026-12-20'), '2027-01-03');
+eq('PZ garantia: entrega a 15/1/2024 + 3 anos', lim('garantia', '2024-01-15'), '2027-01-15');
+eq('PZ fatura de serviços: consumo até 31/8/2026 + 6 meses', lim('fatura-servicos', '2026-08-31'), '2027-02-28');
+eq('PZ Segurança Social: 20/1/2022 + 5 anos', lim('seguranca-social', '2022-01-20'), '2027-01-20');
+ok0('PZ fatura de serviços com consumo até 31/5/2026: já prescreveu a 30/12/2026', (x => x.estado === 'ja' && x.sentido === 'apartir' && x.dias === -30)(PZ.calcular('fatura-servicos', '2026-05-31', H)));
+ok0('PZ garantia de 3 anos já terminada: estado «passou»', PZ.calcular('garantia', '2023-06-01', H).estado === 'passou');
+ok0('PZ são 34 situações em 8 áreas, todas com fichas', PZ.LISTA.length === 34 && PZ.AREAS.length === 8 && PZ.AREAS.every(a => PZ.LISTA.some(f => f.area === a.id)));
 let pz = PZ.calcular('despedimento', '2026-10-01', H);
 ok0('PZ estado «passou» quando o limite já ficou para trás', pz.estado === 'passou' && pz.dias === -30);
 pz = PZ.calcular('despedimento', '2026-11-10', H);

@@ -19,16 +19,22 @@
     LAT: { de: 'da ', nome: 'Lei n.º 98/2009', url: DR + 'lei/2009-58661980' },
     RJSP: { de: 'do regime aprovado pelo ', nome: 'Decreto-Lei n.º 91/2018', url: DR + 'decreto-lei/2018-116936953' },
     LGT: { de: 'da ', nome: 'Lei Geral Tributária', url: DR + 'decreto-lei/1998-34438775' },
-    CE: { de: 'do ', nome: 'Código da Estrada', url: '' }
+    CE: { de: 'do ', nome: 'Código da Estrada', url: '' },
+    LSPE: { de: 'da ', nome: 'Lei n.º 23/96', url: 'https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1436&tabela=leis' },
+    DL24: { de: 'do ', nome: 'Decreto-Lei n.º 24/2014', url: 'https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2062&tabela=leis' },
+    DL84: { de: 'do ', nome: 'Decreto-Lei n.º 84/2021', url: 'https://data.dre.pt/eli/dec-lei/84/2021/10/18/p/dre' },
+    CIS: { de: 'do ', nome: 'Código do Imposto do Selo', url: 'https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/selo26.aspx' },
+    CRC: { de: 'do ', nome: 'Código dos Regimes Contributivos da Segurança Social', url: 'https://diariodarepublica.pt/dr/detalhe/lei/110-2009-490249' }
   };
   var AREAS = [
     { id: 'trabalho', nome: 'Trabalho' }, { id: 'acidentes', nome: 'Acidentes' }, { id: 'familia', nome: 'Família e heranças' },
-    { id: 'casa', nome: 'Casa e arrendamento' }, { id: 'tribunal', nome: 'Tribunal e multas' }, { id: 'crime', nome: 'Crime' },
-    { id: 'dividas', nome: 'Dívidas e dinheiro' }
+    { id: 'casa', nome: 'Casa e arrendamento' }, { id: 'consumo', nome: 'Compras e faturas' }, { id: 'tribunal', nome: 'Tribunal e multas' },
+    { id: 'crime', nome: 'Crime' }, { id: 'dividas', nome: 'Dívidas e dinheiro' }
   ];
   var PROC = 'Contagem seguida, sem descontar férias judiciais nem dilações: o prazo real pode ser mais longo, nunca mais curto. O prazo indicado na citação ou na notificação é o que vale.';
 
   /* tipo: 'dias' | 'uteis' | 'meses' | 'anos' | 'antes' (antecedência mínima) | 'fimano' (anos contados do fim do ano)
+           | 'fimmes' (até ao último dia do n.º mês seguinte)
      sentido: 'ate' (tem de agir até à data) | 'apartir' (acontece a partir da data) */
   var LISTA = [
     { id: 'despedimento', area: 'trabalho', titulo: 'Fui despedido e não concordo', tipo: 'dias', n: 60,
@@ -107,6 +113,12 @@
       norma: 'art. 2059.º, n.º 1', lei: 'CC',
       atencao: 'Os outros herdeiros podem pedir ao tribunal que lhe fixe um prazo mais curto para decidir.',
       reunir: ['Certidão de óbito', 'Habilitação de herdeiros, se existir', 'Relação dos bens e das dívidas que conhece'] },
+    { id: 'obito-financas', area: 'familia', titulo: 'Faleceu um familiar: participar a herança às Finanças', tipo: 'fimmes', n: 3,
+      pergunta: 'Data do óbito',
+      regra: 'A participação do óbito e dos bens da herança (Modelo 1 do Imposto do Selo) entrega-se nas Finanças até ao fim do terceiro mês seguinte ao do óbito.',
+      norma: 'art. 26.º, n.os 1 e 3', lei: 'CIS',
+      atencao: 'Quem participa é o cabeça de casal. O cônjuge, os filhos e os pais estão isentos do imposto, mas isso não dispensa, só por si, a participação. Com motivo justificado, o chefe de Finanças pode adiar o prazo até 60 dias.',
+      reunir: ['Certidão de óbito', 'Números de contribuinte do falecido e dos herdeiros', 'Testamento, se existir', 'Lista dos bens: imóveis, contas bancárias, veículos, quotas e ações'] },
 
     { id: 'renda-atualizacao', area: 'casa', titulo: 'Quando pode a renda ser atualizada', tipo: 'anos', n: 1, sentido: 'apartir',
       pergunta: 'Data de início do contrato ou da última atualização da renda',
@@ -140,8 +152,27 @@
       pergunta: 'Dia em que detetou o defeito',
       regra: 'Na compra de um imóvel, o defeito tem de ser denunciado ao vendedor até um ano depois de conhecido e dentro de cinco anos a contar da entrega da casa.',
       norma: 'arts. 916.º e 917.º', lei: 'CC',
-      atencao: 'Depois da denúncia, a ação tem de ser proposta em seis meses. Se comprou a um construtor ou a um vendedor profissional, podem aplicar-se regras de garantia diferentes.',
+      atencao: 'Depois da denúncia, a ação tem de ser proposta em seis meses. Se comprou a um construtor ou a outro vendedor profissional, a garantia é de cinco anos a contar da entrega e, nos defeitos estruturais, de dez anos nas compras feitas desde 1 de janeiro de 2022 (Decreto-Lei n.º 84/2021, art. 23.º, n.º 1).',
       reunir: ['Escritura ou contrato de compra', 'Fotografias e relatório técnico do defeito', 'Carta de denúncia ao vendedor'] },
+
+    { id: 'compra-online', area: 'consumo', titulo: 'Comprei pela Internet e quero devolver', tipo: 'dias', n: 14,
+      pergunta: 'Dia em que recebeu a encomenda (num serviço, o dia em que fez o contrato)',
+      regra: 'Nas compras feitas pela Internet, por telefone ou fora da loja, o consumidor pode desistir do contrato no prazo de 14 dias, sem ter de indicar o motivo.',
+      norma: 'art. 10.º, n.º 1', lei: 'DL24',
+      atencao: 'Se o vendedor não o informou deste direito, o prazo passa a 12 meses. Há compras sem direito de devolução, como os artigos feitos por medida. Nas compras feitas na loja, a devolução depende das condições da própria loja.',
+      reunir: ['Confirmação da encomenda e fatura', 'Comprovativo da data de entrega', 'Comunicação escrita ao vendedor, com data'] },
+    { id: 'garantia', area: 'consumo', titulo: 'Comprei um bem e avariou ou tem defeito', tipo: 'anos', n: 3,
+      pergunta: 'Dia em que o bem lhe foi entregue',
+      regra: 'O vendedor profissional responde por qualquer falta de conformidade que se manifeste nos três anos seguintes à entrega do bem.',
+      norma: 'art. 12.º, n.º 1', lei: 'DL84',
+      atencao: 'Nos bens usados, o prazo pode ser reduzido para 18 meses, por acordo. Depois de comunicar o defeito ao vendedor, tem dois anos para exercer os seus direitos.',
+      reunir: ['Fatura ou talão de compra', 'Fotografias ou vídeo do defeito', 'Reclamação escrita ao vendedor, com data'] },
+    { id: 'fatura-servicos', area: 'consumo', titulo: 'Recebi uma fatura antiga de água, luz, gás ou telecomunicações', tipo: 'meses', n: 6, sentido: 'apartir',
+      pergunta: 'Último dia do período de consumo que está a ser cobrado',
+      regra: 'Nos serviços públicos essenciais, o direito de cobrar o preço prescreve seis meses depois de o serviço ter sido prestado.',
+      norma: 'art. 10.º, n.º 1', lei: 'LSPE',
+      atencao: 'A prescrição não funciona sozinha: tem de a invocar por escrito junto da empresa, antes de pagar. Se pagou menos do que consumiu, por exemplo por estimativa, a empresa tem seis meses, a contar desse pagamento, para exigir a diferença.',
+      reunir: ['Fatura, com o período de consumo', 'Reclamação escrita à empresa, com data', 'Contrato do serviço'] },
 
     { id: 'contestar-acao', area: 'tribunal', titulo: 'Fui citado para uma ação em tribunal', tipo: 'dias', n: 30, processual: true,
       pergunta: 'Dia em que recebeu a citação',
@@ -220,7 +251,13 @@
       regra: 'As dívidas tributárias prescrevem no prazo de oito anos, contados, nos impostos periódicos, do fim do ano em que se verificou o facto tributário.',
       norma: 'art. 48.º, n.º 1', lei: 'LGT',
       atencao: 'A citação e outros atos interrompem ou suspendem a contagem. Não deixe de responder a uma notificação por achar que a dívida prescreveu.',
-      reunir: ['Notificações e citações recebidas', 'Certidão de dívida ou consulta no Portal das Finanças'] }
+      reunir: ['Notificações e citações recebidas', 'Certidão de dívida ou consulta no Portal das Finanças'] },
+    { id: 'seguranca-social', area: 'dividas', titulo: 'Tenho uma dívida antiga à Segurança Social', tipo: 'anos', n: 5, sentido: 'apartir',
+      pergunta: 'Data em que a contribuição devia ter sido paga',
+      regra: 'As contribuições e quotizações devidas à Segurança Social, e os respetivos juros, prescrevem cinco anos depois da data em que deviam ter sido pagas.',
+      norma: 'art. 187.º, n.º 1', lei: 'CRC',
+      atencao: 'Qualquer diligência de cobrança de que tenha tido conhecimento, como uma notificação ou a citação, interrompe o prazo. Não deixe de responder por achar que a dívida prescreveu.',
+      reunir: ['Notificações e citações recebidas', 'Extrato da situação contributiva, na Segurança Social Direta'] }
   ];
 
   function addMeses(d, n) {
@@ -254,6 +291,7 @@
       else if (f.tipo === 'meses') { limite = addMeses(d, n); como = n + ' meses a contar de ' + D.pt(d); }
       else if (f.tipo === 'anos') { limite = D.addAnos(d, n); como = (n === 1 ? '1 ano' : n + ' anos') + ' a contar de ' + D.pt(d); }
       else if (f.tipo === 'fimano') { limite = new Date(Date.UTC(d.getUTCFullYear() + n, 11, 31)); como = n + ' anos a contar do fim do ano de ' + d.getUTCFullYear(); }
+      else if (f.tipo === 'fimmes') { limite = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n + 1, 0)); como = 'último dia do ' + n + '.º mês seguinte ao de ' + D.pt(d); }
     }
     var dias = Math.round((limite - hoje) / DIA), estado;
     if (sentido === 'ate') estado = dias < 0 ? 'passou' : dias <= 15 ? 'urgente' : dias <= 60 ? 'atencao' : 'folga';
