@@ -273,5 +273,44 @@ igual('CL o mapa mensal bate com as parcelas (juros)', Object.values(r.mapa).red
 const codCL = P.descodificar(P.codificar({ f: 'cl', e: 'a@exemplo.pt', t: '2026-12-22T10:00:00Z', d: { cessou: false, admissao: '2020-01-01', horas: '40', dias: '5', dataRef: '2026-12-22', salarios: [{ de: '2020-01', base: '1040' }], extras: [{ de: '2025-03', ate: '', dias: '10', hdia: '3', hdesc: '8' }] } }));
 igual('CL link do relatório refaz o mesmo cálculo', CL.calcular(codCL.d).capital, 312);
 
+/* ---------- «Ainda vou a tempo?» (prazos) ---------- */
+js('regras-prazos.js');
+const PZ = MCG.regras.prazos, H = { hoje: '2026-12-30' };
+const lim = (id, d, o) => { const x = PZ.calcular(id, d, Object.assign({}, H, o || {})); return x.erro ? 'ERRO ' + x.erro : MCG.data.iso(x.limite); };
+const eq = (nome, a, b) => ok0(nome + ' (' + a + ')', a === b);
+eq('PZ despedimento: 1/12/2026 + 60 dias', lim('despedimento', '2026-12-01'), '2027-01-30');
+eq('PZ despedimento coletivo: 31/8/2026 + 6 meses (fevereiro não tem dia 31)', lim('despedimento-coletivo', '2026-08-31'), '2027-02-28');
+eq('PZ acordo de saída: 28/12/2026 + 7 dias', lim('acordo-saida', '2026-12-28'), '2027-01-04');
+eq('PZ créditos laborais: 28/2/2026 + 1 ano', lim('creditos-laborais', '2026-02-28'), '2027-02-28');
+eq('PZ créditos laborais: 29/2/2024 + 1 ano (ano comum)', lim('creditos-laborais', '2024-02-29'), '2025-02-28');
+eq('PZ nota de culpa: quarta 30/12/2026 + 10 dias úteis', lim('nota-de-culpa', '2026-12-30'), '2027-01-13');
+eq('PZ multa de trânsito: segunda 7/12/2026 + 15 dias úteis', lim('multa-transito', '2026-12-07'), '2026-12-28');
+eq('PZ justa causa: 15/12/2026 + 30 dias', lim('justa-causa', '2026-12-15'), '2027-01-14');
+eq('PZ acidente de trabalho, participação: 29/12/2026 + 48 horas', lim('at-participar', '2026-12-29'), '2026-12-31');
+eq('PZ acidente de trabalho, tribunal: alta a 10/3/2026 + 1 ano', lim('at-tribunal', '2026-03-10'), '2027-03-10');
+eq('PZ acidente de viação: 15/1/2024 + 3 anos', lim('viacao', '2024-01-15'), '2027-01-15');
+eq('PZ pensão de alimentos: 8/1/2022 + 5 anos', lim('pensao-alimentos', '2022-01-08'), '2027-01-08');
+eq('PZ herança: 20/5/2017 + 10 anos', lim('heranca', '2017-05-20'), '2027-05-20');
+eq('PZ queixa-crime: 31/8/2026 + 6 meses', lim('queixa-crime', '2026-08-31'), '2027-02-28');
+eq('PZ fraude bancária: 30/11/2025 + 13 meses', lim('fraude-bancaria', '2025-11-30'), '2026-12-30');
+eq('PZ contestar ação: 10/12/2026 + 30 dias seguidos, sem descontar férias judiciais', lim('contestar-acao', '2026-12-10'), '2027-01-09');
+eq('PZ embargos: 10/12/2026 + 20 dias', lim('embargos', '2026-12-10'), '2026-12-30');
+eq('PZ senhorio opõe-se à renovação: 30/6/2027 menos 120 dias', lim('renovacao-senhorio', '2027-06-30', { opcao: 1, futuro: true }), '2027-03-02');
+eq('PZ inquilino opõe-se à renovação: 30/6/2027 menos 90 dias', lim('renovacao-inquilino', '2027-06-30', { opcao: 1, futuro: true }), '2027-04-01');
+eq('PZ impostos: facto em 15/6/2018 → fim de 2018 + 8 anos', lim('impostos', '2018-06-15'), '2026-12-31');
+eq('PZ renda: última atualização a 1/2/2026 → a partir de 1/2/2027', lim('renda-atualizacao', '2026-02-01'), '2027-02-01');
+let pz = PZ.calcular('despedimento', '2026-10-01', H);
+ok0('PZ estado «passou» quando o limite já ficou para trás', pz.estado === 'passou' && pz.dias === -30);
+pz = PZ.calcular('despedimento', '2026-11-10', H);
+ok0('PZ estado «urgente» com 15 dias ou menos', pz.estado === 'urgente' && pz.dias === 10);
+pz = PZ.calcular('impostos', '2018-06-15', H);
+ok0('PZ impostos: ainda não prescreveu a 30/12/2026', pz.estado === 'ainda' && pz.sentido === 'apartir');
+ok0('PZ recusa datas futuras nos prazos que contam para a frente', !!PZ.calcular('despedimento', '2027-02-01', H).erro);
+ok0('PZ pede a duração do contrato na oposição à renovação', !!PZ.calcular('renovacao-senhorio', '2027-06-30', { hoje: '2026-12-30', futuro: true }).erro);
+ok0('PZ todas as fichas têm regra, norma, lei conhecida e pergunta', PZ.LISTA.every(f => f.regra && f.norma && PZ.LEIS[f.lei] && f.pergunta && PZ.AREAS.some(a => a.id === f.area)));
+ok0('PZ ids únicos', new Set(PZ.LISTA.map(f => f.id)).size === PZ.LISTA.length);
+// lado seguro: nenhum prazo «até» dá mais dias do que a regra seca
+ok0('PZ prazos em dias nunca dão tempo a mais', PZ.LISTA.filter(f => f.tipo === 'dias').every(f => { const x = PZ.calcular(f.id, '2026-06-01', H); return Math.round((x.limite - x.inicio) / 86400000) === f.n; }));
+
 console.log('\n' + (n - falhas) + '/' + n + ' testes passaram.');
 process.exit(falhas ? 1 : 0);
