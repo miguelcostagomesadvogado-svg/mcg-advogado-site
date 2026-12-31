@@ -81,18 +81,18 @@
   function resumo() {
     if (!ultimo) return null;
     var fr = frase(ultimo), f = ultimo.ficha;
-    return ['Ferramenta «Ainda vou a tempo?»', 'Situação: ' + f.titulo, 'Data indicada: ' + D.pt(ultimo.inicio), fr[0] + ' ' + fr[1] + '. ' + fr[2], 'Base: ' + f.norma + ', ' + ultimo.lei.de + ultimo.lei.nome].join('\n');
+    return ['Simulador «Ainda vou a tempo?»', 'Situação: ' + f.titulo, 'Data indicada: ' + D.pt(ultimo.inicio), fr[0] + ' ' + fr[1] + '. ' + fr[2], 'Base: ' + f.norma + ', ' + ultimo.lei.de + ultimo.lei.nome].join('\n');
   }
 
   /* 4) sugerir um prazo que falte */
   function sugestao() {
     var t = $('pz-sug').value.trim();
-    return 'Sugestão para a ferramenta «Ainda vou a tempo?»\n\nGostava de ver aqui o prazo para: ' + t;
+    return 'Sugestão para o simulador «Ainda vou a tempo?»\n\nGostava de ver aqui o prazo para: ' + t;
   }
   function ligarSug() {
     var ok = $('pz-sug').value.trim().length > 3, t = sugestao();
     $('pz-sug-wa').href = ok ? 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(t) : '#sugerir';
-    $('pz-sug-mail').href = ok ? 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Sugestão de prazo para a ferramenta') + '&body=' + encodeURIComponent(t) : '#sugerir';
+    $('pz-sug-mail').href = ok ? 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Sugestão de prazo para o simulador') + '&body=' + encodeURIComponent(t) : '#sugerir';
     $('pz-sug-wa').style.opacity = $('pz-sug-mail').style.opacity = ok ? '1' : '.55';
   }
   $('pz-sug').addEventListener('input', ligarSug); ligarSug();
