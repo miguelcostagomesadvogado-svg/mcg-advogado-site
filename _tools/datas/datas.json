@@ -144,6 +144,11 @@
   "publicado": "2026-11-30",
   "revisto": "2026-12-26"
  },
+ "blog/advogado-online-processo-sem-ir-ao-escritorio.html": {
+  "fp": "a23db8d2e7c7",
+  "publicado": "2026-12-31",
+  "revisto": "2026-12-31"
+ },
  "blog/divorcio-mutuo-consentimento-ou-sem-consentimento.html": {
   "fp": "0acb748d9e49",
   "publicado": "2026-12-24",
@@ -175,9 +180,9 @@
   "revisto": "2026-12-25"
  },
  "blog/index.html": {
-  "fp": "f255f79b7395",
+  "fp": "1f152bdbdd3d",
   "publicado": "2026-12-07",
-  "revisto": "2026-12-25"
+  "revisto": "2026-12-31"
  },
  "blog/inquilino-nao-paga-a-renda.html": {
   "fp": "30c11397a75b",
@@ -245,9 +250,9 @@
   "revisto": "2026-12-25"
  },
  "defesa-criminal.html": {
-  "fp": "8d83ad3ce6b0",
+  "fp": "5bb0a0ce1fed",
   "publicado": "2026-11-30",
-  "revisto": "2026-12-25"
+  "revisto": "2026-12-31"
  },
  "despejo.html": {
   "fp": "10d943f4556d",
@@ -425,9 +430,9 @@
   "revisto": "2026-12-25"
  },
  "familia-e-menores.html": {
-  "fp": "4c071b7a6d92",
+  "fp": "8e1f8e4c095c",
   "publicado": "2026-11-30",
-  "revisto": "2026-12-25"
+  "revisto": "2026-12-31"
  },
  "ferramentas/acidentes-de-trabalho.html": {
   "fp": "ee2e2ec878ad",
@@ -438,6 +443,11 @@
   "fp": "8cad4c3c9797",
   "publicado": "2026-12-21",
   "revisto": "2026-12-25"
+ },
+ "ferramentas/ainda-vou-a-tempo.html": {
+  "fp": "d2aff78be799",
+  "publicado": "2026-12-31",
+  "revisto": "2026-12-31"
  },
  "ferramentas/condicoes-de-utilizacao.html": {
   "fp": "7521075ec763",
@@ -545,9 +555,9 @@
   "revisto": "2026-12-26"
  },
  "heranca-em-portugal-vivo-fora.html": {
-  "fp": "1d29a2cdf1f4",
+  "fp": "6e78328937a0",
   "publicado": "2026-11-30",
-  "revisto": "2026-12-25"
+  "revisto": "2026-12-31"
  },
  "heranca-por-partilhar.html": {
   "fp": "1b85e41aab1f",
@@ -610,9 +620,9 @@
   "revisto": "2026-12-26"
  },
  "portugueses-no-estrangeiro.html": {
-  "fp": "969ecf242a28",
+  "fp": "ee7c433fa226",
   "publicado": "2026-11-30",
-  "revisto": "2026-12-25"
+  "revisto": "2026-12-31"
  },
  "quanto-custa-um-advogado.html": {
   "fp": "5dd5b05ba62e",

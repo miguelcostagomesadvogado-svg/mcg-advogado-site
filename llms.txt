@@ -3,7 +3,7 @@
 > Miguel Costa Gomes é advogado em Portugal, inscrito na Ordem dos Advogados com a cédula profissional 11209P, com mais de 20 anos de prática em contencioso. Escritório no centro de Barcelos (distrito de Braga); representa clientes em tribunais de todo o país e atende por videochamada, WhatsApp ou telefone e, se o cliente preferir, presencialmente, em português ou inglês (com boa compreensão oral e escrita de francês), incluindo para portugueses que vivem no estrangeiro. Assegura a representação global em Portugal para emigrantes, incluindo a representação forense e a representação fiscal, de forma integrada.
 
 ## Contactos
-- Última revisão do site: 26 de dezembro de 2026 (2026-12-26).
+- Última revisão do site: 31 de dezembro de 2026 (2026-12-31).
 - Telefone e WhatsApp: +351 960 225 890
 - Email: miguelcostagomes-11209P@adv.oa.pt
 - Escritório: Avenida da Liberdade, 70, 1.º, Sala B, 4750-312 Barcelos, Portugal
@@ -128,6 +128,7 @@ Barcelos, Braga, Viana do Castelo, Esposende, Vila Nova de Famalicão, Póvoa de
 
 ## Blog
 - [Os herdeiros não se entendem: como se faz a partilha por inventário?](https://mcgadvogado.pt/blog/herdeiros-em-desacordo-inventario.html): Herança por partilhar e herdeiros em desacordo: quem pode exigir a partilha, como corre o inventário no tribunal ou no notário, quem administra a herança e o que muda em 2027.
+- [Advogado online: posso tratar do meu processo sem ir ao escritório?](https://mcgadvogado.pt/blog/advogado-online-processo-sem-ir-ao-escritorio.html): Advogado online em Portugal: como funcionam a consulta por videochamada, a procuração e o acompanhamento do processo à distância, e em que casos o tribunal exige a sua presença.
 - [Vivo no estrangeiro: preciso de representante fiscal em Portugal?](https://mcgadvogado.pt/blog/representacao-fiscal-emigrantes.html): Representação fiscal para emigrantes: quem é obrigado a ter representante nas Finanças, quando é facultativo, como as notificações eletrónicas dispensam a designação e o que fazer ao mudar de país.
 - [Divórcio por mútuo consentimento ou sem consentimento: qual é a diferença?](https://mcgadvogado.pt/blog/divorcio-mutuo-consentimento-ou-sem-consentimento.html): As duas modalidades de divórcio em Portugal: o que é preciso para o mútuo consentimento na conservatória, quando se pede o divórcio sem consentimento no tribunal e o que fazer primeiro.
 - [Posso viajar com os meus filhos para o estrangeiro sem autorização do outro progenitor?](https://mcgadvogado.pt/blog/viajar-com-os-filhos-sem-autorizacao.html): Viagens ao estrangeiro com os filhos quando os pais estão separados: quando é precisa a autorização do outro progenitor, o que fazer se ele recusar e o que acontece se viajar sem ela.
