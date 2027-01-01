@@ -121,6 +121,14 @@ AREAS = {
         semanal=[L(SEMANAL[1], "N.º 1: herança em Portugal, vida no estrangeiro")],
         extra=[L("avencas.html", "Avenças para quem vive fora")],
     ),
+    "trib": dict(
+        nome="Tribunal", area="recebi-uma-carta-do-tribunal.html",
+        situacoes=[L("recebi-uma-carta-do-tribunal.html", "Recebi uma carta do tribunal")],
+        contas=[], guias=[], semanal=[],
+        extra=[L("constituido-arguido.html", "Fui constituído arguido"),
+               L("despejo.html", "Há um despejo em causa"),
+               L("portugueses-no-estrangeiro.html", "Vivo no estrangeiro e tenho assuntos em Portugal")],
+    ),
 }
 
 # Páginas que pertencem a mais de uma área: a área principal.
@@ -135,7 +143,7 @@ PAGINAS = {
 EDICOES = {0: ["fam", "trab", "crime"], 1: ["her", "emi", "trab"], 2: ["av", "trab", "arr"], 3: ["her", "fam", "at"]}
 
 MENU_GRUPOS = [("Acidentes", ["at", "av"]), ("Família", ["fam"]), ("Heranças", ["her"]), ("Trabalho", ["trab"]),
-               ("Crime", ["crime"]), ("Casa e arrendamento", ["arr"]), ("Emigrantes", ["emi"])]
+               ("Crime", ["crime"]), ("Casa e arrendamento", ["arr"]), ("Emigrantes", ["emi"]), ("Tribunal", ["trib"])]
 
 CHAVES = {
     "at": "acidente de trabalho acidente no trabalho seguradora deu-me alta dar alta teve alta junta medica incapacidade baixa medica carta da seguradora pensao remicao queda obra",
@@ -145,6 +153,7 @@ CHAVES = {
     "fam": "divorcio divorciar filho filha filhos pensao de alimentos alimentos guarda responsabilidades parentais separacao ex-mulher ex-marido viajar",
     "trab": "despedido despedimento despedir salario salarios ordenado patrao chefe empresa empregador nao me paga nao pagam nao recebo vencimento recibos verdes contrato de trabalho horas extra ferias subsidio carta de despedimento",
     "crime": "arguido crime queixa policia gnr psp acusacao furto agressao violencia vitima tribunal interrogatorio",
+    "trib": "carta do tribunal citacao notificacao injuncao execucao penhora agente de execucao testemunha contestacao contestar oposicao prazo aviso do correio carta registada processo",
     "arr": "renda rendas inquilino senhorio despejo arrendamento arrendado contrato casa oposicao a renovacao",
 }
 
@@ -326,6 +335,7 @@ def tipo_de(f):
     if f.startswith("guias/"): return "Guia"
     if f.startswith("ferramentas/") or f.startswith("calculadora"): return "Simulador"
     if f.startswith("semanal"): return "MCG Semanal"
+    if f == "recebi-uma-carta-do-tribunal.html": return "Situação"
     if any(f == a["area"] for a in AREAS.values()): return "Área"
     if area_de(f): return "Situação"
     return "Página"

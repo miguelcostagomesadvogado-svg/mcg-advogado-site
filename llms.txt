@@ -3,7 +3,7 @@
 > Miguel Costa Gomes é advogado em Portugal, inscrito na Ordem dos Advogados com a cédula profissional 11209P, com mais de 20 anos de prática em contencioso. Escritório no centro de Barcelos (distrito de Braga); representa clientes em tribunais de todo o país e atende por videochamada, WhatsApp ou telefone e, se o cliente preferir, presencialmente, em português ou inglês (com boa compreensão oral e escrita de francês), incluindo para portugueses que vivem no estrangeiro. Assegura a representação global em Portugal para emigrantes, incluindo a representação forense e a representação fiscal, de forma integrada.
 
 ## Contactos
-- Última revisão do site: 31 de dezembro de 2026 (2026-12-31).
+- Última revisão do site: 1 de janeiro de 2027 (2027-01-01).
 - Telefone e WhatsApp: +351 960 225 890
 - Email: miguelcostagomes-11209P@adv.oa.pt
 - Escritório: Avenida da Liberdade, 70, 1.º, Sala B, 4750-312 Barcelos, Portugal
@@ -93,6 +93,7 @@
 - [Fui despedido](https://mcgadvogado.pt/fui-despedido.html)
 - [Tenho salários em atraso](https://mcgadvogado.pt/salarios-em-atraso.html)
 - [Passo recibos verdes, mas cumpro horário](https://mcgadvogado.pt/falsos-recibos-verdes.html)
+- [Recebi uma carta do tribunal](https://mcgadvogado.pt/recebi-uma-carta-do-tribunal.html): que carta é (citação, injunção, execução, testemunha, processo-crime), que prazo tem e o que fazer desde o primeiro dia.
 - [Fui constituído arguido](https://mcgadvogado.pt/constituido-arguido.html)
 - [Fui vítima de um crime](https://mcgadvogado.pt/vitima-de-crime.html)
 - [O inquilino não paga a renda](https://mcgadvogado.pt/inquilino-nao-paga.html)

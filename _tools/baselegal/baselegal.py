@@ -20,6 +20,8 @@ DIPLOMAS = {
     "cp": ("Código Penal", DR + "legislacao-consolidada/decreto-lei/1995-34437675", r"Código Penal"),
     "cpp": ("Código de Processo Penal", DR + "legislacao-consolidada/decreto-lei/1987-34570075", r"Código de Processo Penal"),
     "cpc": ("Código de Processo Civil (Lei n.º 41/2013)", DR + "legislacao-consolidada/lei/2013-34580575", r"Código de Processo Civil"),
+    "inj": ("Decreto-Lei n.º 269/98, de 1 de setembro (injunção e ações para cobrança de dívidas)", DR + "detalhe/decreto-lei/269-1998-566629", r"Decreto-Lei n\.º 269/98"),
+    "aj": ("Lei n.º 34/2004, de 29 de julho (apoio judiciário)", DR + "detalhe/lei/34-2004-502394", r"Lei n\.º 34/2004"),
     "lat": ("Lei n.º 98/2009, de 4 de setembro (reparação de acidentes de trabalho e de doenças profissionais)", DR + "legislacao-consolidada/lei/2009-58661980", r"Lei n\.º 98/2009"),
     "soa": ("Decreto-Lei n.º 291/2007, de 21 de agosto (seguro obrigatório de responsabilidade civil automóvel)", DR + "detalhe/decreto-lei/291-2007-640637", r"Decreto-Lei n\.º 291/2007"),
     "rgptc": ("Regime Geral do Processo Tutelar Cível (Lei n.º 141/2015)", DR + "legislacao-consolidada/lei/2015-70215261", r"Regime Geral do Processo Tutelar Cível"),
@@ -42,6 +44,7 @@ DIPLOMAS = {
 }
 # artigos conferidos no texto da lei, por página (aparecem no bloco)
 ARTIGOS = {
+    "recebi-uma-carta-do-tribunal.html": {"cpc": "arts. 138.º, 227.º, 228.º, 230.º, 230.º-B, 245.º, 508.º, 567.º, 569.º, 728.º e 856.º", "inj": "arts. 1.º, 12.º, 14.º e 14.º-A do regime anexo", "aj": "art. 24.º", "cpp": "arts. 116.º e 287.º"},
     "ferramentas/acidentes-de-trabalho.html": {"lat": "arts. 9.º, 18.º, 48.º, 71.º, 75.º, 76.º, 79.º, 179.º, 187.º e 188.º"},
     "ferramentas/acidentes-de-viacao.html": {"cc": "arts. 496.º, 498.º, 562.º e 564.º", "soa": "arts. 37.º, 38.º e 39.º"},
     "ferramentas/despedimento.html": {"ct": "arts. 134.º, 245.º, 263.º, 344.º, 345.º, 366.º, 389.º a 391.º e 396.º"},
@@ -55,6 +58,7 @@ AREAS = [
     (r"(^|/)(familia-e-menores|divorcio|pensao-de-alimentos|responsabilidades-parentais|viagem-com-filhos-ao-estrangeiro|divorcio-mutuo-consentimento-ou-sem-consentimento|pensao-de-alimentos-nunca-foi-atualizada|viajar-com-os-filhos-sem-autorizacao|calculadora-pensao-alimentos)\.html$", ["cc", "rgptc"]),
     (r"(^|/)(partilhas-e-herancas|heranca-por-partilhar|herdeiros-em-desacordo|heranca-em-portugal-vivo-fora|heranca-emigrantes|habilitacao-de-herdeiros|venda-casa-heranca-sem-acordo-herdeiros|vivo-no-estrangeiro-heranca-em-portugal)\.html$", ["cc"]),
     (r"(^|/)inventario\.html$", ["cc", "cpc"]),
+    (r"(^|/)recebi-uma-carta-do-tribunal\.html$", ["cpc", "inj", "aj", "cpp"]),
     (r"(^|/)(defesa-criminal|constituido-arguido|vitima-de-crime|queixa-crime|violencia-domestica|arguido|fui-constituido-arguido-e-agora)\.html$", ["cp", "cpp"]),
     (r"(^|/)(arrendamento|inquilino-nao-paga|senhorio-quer-acabar-contrato|despejo|senhorios-rendas-em-atraso|inquilino-nao-paga-a-renda|senhorio-quer-acabar-contrato-tenho-de-sair)\.html$", ["cc", "nrau"]),
     (r"(^|/)revisao-de-sentenca-estrangeira\.html$", ["cpc"]),
