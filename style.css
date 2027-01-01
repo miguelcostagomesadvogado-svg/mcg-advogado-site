@@ -795,3 +795,14 @@ main .btn-gold { border-color: var(--brass); }
 @media (max-width: 1099px), (min-width: 1300px) and (max-width: 1359px) { .top nav .m-ext { display: none; } }
 @media (min-width: 1360px) { .top-in { max-width: 1480px; } }
 @media (min-width: 1300px) and (max-width: 1479px) { .top nav { gap: .6rem; font-size: .875rem; } .top nav .lang { padding-left: .6rem; } }
+/* Página inicial: passos da consulta recolhidos, com o texto completo a um toque */
+.flow-curto { gap: 0 3.5rem; }
+.flow-curto li { display: block; position: relative; padding: 0; border-top: 1px solid var(--line); }
+.flow-curto li::before { position: absolute; left: 0; top: 1.2rem; font-size: 1.15rem; }
+.flow-curto summary { cursor: pointer; list-style: none; position: relative; padding: .95rem 2rem .95rem 2.6rem; }
+.flow-curto summary::-webkit-details-marker { display: none; }
+.flow-curto summary::after { content: "+"; position: absolute; right: .25rem; top: .85rem; font-size: 1.3rem; color: var(--brass); }
+.flow-curto details[open] summary::after { content: "–"; }
+.flow-curto details > span { display: block; padding: 0 0 1.1rem 2.6rem; }
+/* A nota do Google aparece logo a seguir, na faixa dos números */
+@media (max-width: 760px) { .hero .hero-rating { display: none; } }
