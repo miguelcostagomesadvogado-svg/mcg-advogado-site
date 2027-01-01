@@ -60,7 +60,7 @@ for rel in D.paginas():
             erros.append(f"{rel}: lastmod do sitemap diferente do registo")
     base = re.search(r'<base href="([^"]+)"', h)
     pasta = "" if base else os.path.dirname(rel)
-    for href in re.findall(r'(?:href|src)="([^"#?]+)[^"]*"', h):
+    for href in re.findall(r'(?:href|src)="([^"#?]+)[^"]*"', re.sub(r"<!--.*?-->", "", h, flags=re.S)):
         if re.match(r"(https?:|mailto:|tel:|data:|//|javascript:)", href) or href.startswith("{"):
             continue
         alvo = os.path.normpath(os.path.join(pasta, href)) if not href.startswith("/") else href.lstrip("/")

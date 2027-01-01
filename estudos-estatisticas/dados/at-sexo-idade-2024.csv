@@ -1,0 +1,12 @@
+codigo,grupo,nao_mortais,taxa
+TOTAL,Total,127254,2489.2
+M,Homens,87214,3361.56
+F,Mulheres,40040,1590.28
+Y_LT18,Menos de 18 anos,45,1542.49
+Y18-24,18 a 24 anos,10805,3708.82
+Y25-34,25 a 34 anos,25758,2609.98
+Y35-44,35 a 44 anos,29383,2459.48
+Y45-54,45 a 54 anos,33006,2368.79
+Y55-64,55 a 64 anos,24650,2433.45
+Y_GE65,65 ou mais anos,3397,1476.48
+UNK,Idade desconhecida,210,

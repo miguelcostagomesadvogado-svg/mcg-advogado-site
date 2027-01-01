@@ -790,3 +790,8 @@ main .btn-gold { border-color: var(--brass); }
   .hero-text > .hero-h { order: -2; }
   .hero-text > .hero-facts { order: -1; }
 }
+
+/* Menu: «Estudos e Estatísticas»; só «Estudos» quando o nome inteiro não cabe na linha */
+@media (max-width: 1099px), (min-width: 1300px) and (max-width: 1359px) { .top nav .m-ext { display: none; } }
+@media (min-width: 1360px) { .top-in { max-width: 1480px; } }
+@media (min-width: 1300px) and (max-width: 1479px) { .top nav { gap: .6rem; font-size: .875rem; } .top nav .lang { padding-left: .6rem; } }

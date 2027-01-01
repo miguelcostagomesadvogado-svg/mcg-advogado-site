@@ -175,7 +175,7 @@ def area_de(f):
 def prefixo(f, s):
     """Prefixo das ligações: os guias têm <base> na raiz; as subpastas usam ../"""
     if "<base " in s or "/" not in f: return ""
-    return "../"
+    return "../" * f.count("/")
 
 
 def menu(P, on, lang):
@@ -215,12 +215,13 @@ def menu(P, on, lang):
             f'<li><a href="{P}guias/heranca-emigrantes.html">Herança para quem vive fora</a></li>'
             f'<li><a href="{P}guias/">Todos os guias</a></li></ul></div>'
             f'<div><h3>Ler e esclarecer</h3><ul>'
+            f'<li><a href="{P}estudos-estatisticas/">Estudos e Estatísticas</a></li>'
             f'<li><a href="{P}blog/">Artigos</a></li>'
             f'<li><a href="{P}perguntas-frequentes.html">Perguntas frequentes</a></li>'
             f'<li><a href="{P}semanal.html">MCG Semanal</a></li>'
             f'<li><a href="{P}consulta-juridica.html">Como funciona a consulta</a></li></ul></div>'
             f'</div></div></div></details>')
-    return (f'<nav aria-label="Menu">{precisa}{ferr}{a("o-advogado.html", "O advogado")}'
+    return (f'<nav aria-label="Menu">{precisa}{ferr}<a href="{P}estudos-estatisticas/" aria-label="Estudos e Estatísticas">Estudos<span class="m-ext"> e Estatísticas</span></a>{a("o-advogado.html", "O advogado")}'
             f'<a href="{casa}#honorarios">Honorários</a>{a("avencas.html", "Avenças")}'
             f'{a("semanal.html", "MCG Semanal")}<a href="{casa}#contactos">Contactos</a>{lang}</nav>')
 

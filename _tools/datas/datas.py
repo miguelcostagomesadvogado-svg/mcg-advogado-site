@@ -152,7 +152,7 @@ def iniciar():
 def linha(rel, h, pub, rev):
     en = rel.startswith("en/")
     tem_base = "<base " in h
-    prof = "" if (tem_base or "/" not in rel or en) else "../"
+    prof = "" if (tem_base or "/" not in rel or en) else "../" * rel.count("/")
     adv = f'{prof}o-advogado.html'
     p, r = por_extenso(pub, en), por_extenso(rev, en)
     t_pub = f'<time datetime="{pub}">{p}</time>'

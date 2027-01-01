@@ -1,0 +1,65 @@
+/* Estudos e Estatísticas: só o que o style.css do site não tem. Usa as cores do site. */
+.est-num { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .9rem; }
+.est-num li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1.1rem 1.2rem; display: grid; gap: .3rem; align-content: start; }
+.est-num b { font: 600 2.2rem/1.1 var(--f-body); color: var(--text); }
+.est-num span { font-size: .95rem; color: var(--muted); }
+.est-fig { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1.2rem 1.2rem 1rem; }
+.est-fig figcaption { font-size: .92rem; color: var(--muted); }
+.est-fig .t { display: block; font-weight: 600; font-size: 1.02rem; color: var(--text); margin-bottom: .15rem; }
+.est-fig svg { display: block; width: 100%; margin-block: 1rem; overflow: visible; }
+.est-fig svg text { font-family: var(--f-body); font-size: 14px; fill: var(--text); }
+.est-fig svg .m { fill: var(--muted); font-size: 13px; }
+.est-fig svg .g { stroke: var(--line); stroke-width: 1; }
+.est-fig .pt { fill: var(--brass); } .est-fig .out { fill: var(--muted); fill-opacity: .55; }
+.est-fig .lpt { stroke: var(--brass); } .est-fig .leu { stroke: var(--muted); }
+.est-fig .lpt, .est-fig .leu { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.est-fig .dpt { fill: var(--brass); stroke: var(--card); stroke-width: 2; } .est-fig .deu { fill: var(--muted); stroke: var(--card); stroke-width: 2; }
+.est-fig .z { fill: transparent; } .est-fig .z:hover { fill: var(--text); fill-opacity: .06; }
+.est-largo { display: block; } .est-estreito { display: none !important; }
+@media (max-width: 700px) { .est-largo { display: none !important; } .est-estreito { display: block !important; } }
+.est-leitura { min-height: 1.6em; font-size: .95rem; margin-top: .6rem; }
+.est-scroll { overflow-x: auto; }
+.article .est-scroll table { min-width: 0; }
+.article td.n, .article th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.est-det { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: .3rem 1rem; }
+.est-det summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.est-det summary::before { content: "+"; width: 1.3rem; color: var(--brass); font-size: 1.2rem; }
+.est-det[open] summary::before { content: "\2212"; }
+.ref-n { font-size: .85em; text-decoration: none; color: var(--brass); white-space: nowrap; }
+.est-fontes { padding-left: 1.4rem; display: grid; gap: .6rem; }
+.est-fontes li, .est-mail { overflow-wrap: anywhere; }
+.est-cita { background: #14223b; color: #f3efe4; border: 1px solid #2a3756; border-radius: var(--r); padding: clamp(1.4rem, 4vw, 2.2rem); }
+.article > .est-cita { margin-top: 1.3rem; }
+.est-cita p { display: grid; gap: .35rem; max-width: none; }
+.est-cita-nome { font: 400 clamp(1.45rem, 4.5vw, 2rem)/1.2 var(--f-display); color: #e3c27a; }
+.est-cita-ano, .est-cita-ed { color: #b9c0cf; font-size: .98rem; }
+.est-cita cite { font: italic 400 clamp(1.15rem, 3vw, 1.4rem)/1.4 var(--f-display); margin-block: .5rem; }
+.est-cita-url { overflow-wrap: anywhere; font-size: .95rem; }
+.est-cita-pe { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid #2a3756; }
+.est-cita-pe .small { color: #f3efe4; }
+.est-cita .est-botao { background: #c9a24f; border-color: #c9a24f; color: #14223b; }
+.est-cita .est-botao:focus-visible { outline-color: #f3efe4; }
+.article > .est-ficha { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); gap: .8rem 1.2rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+.est-ficha div { display: grid; gap: .1rem; } .est-ficha dt { font-size: .85rem; color: var(--muted); } .est-ficha dd { margin: 0; font-weight: 600; font-size: .95rem; }
+.est-filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .8rem; }
+.est-filtros label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
+.est-filtros select, .est-botao { font: inherit; font-weight: 400; font-size: 1rem; min-height: 46px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: .4rem .7rem; width: 100%; }
+.est-botao { width: auto; padding-inline: 1.1rem; font-weight: 600; cursor: pointer; }
+.est-filtros select:focus-visible, .est-botao:focus-visible, .est-det summary:focus-visible, .est-scroll:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.posts li.est-prep { border-left-color: var(--line); } .posts .est-prep b { font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; }
+.est-meta { font-size: .9rem; color: var(--muted); }
+.est-rascunho { max-width: none; background: var(--brass-hi); color: #14223b; text-align: center; padding: .5rem 1rem; font-size: .92rem; font-weight: 600; }
+[hidden] { display: none !important; }
+@media print { .est-filtros, .est-botao, .est-leitura { display: none; } }
+.est-num, .est-fig { margin: 0; }
+.article > .est-num, .article > .est-fig { margin-top: 1.1rem; }
+.article > h2 + .est-num, .article > h2 + .est-fig { margin-top: 1.3rem; }
+#citar { scroll-margin-top: 6rem; }
+.est-leg { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding: 0; margin: .7rem 0 0; font-size: .92rem; }
+.est-leg li { display: flex; align-items: center; gap: .45rem; margin: 0; } .est-leg i { width: 1.3rem; height: 3px; border-radius: 2px; background: var(--brass); } .est-leg .b { background: var(--muted); }
+.est-fig + .est-det { margin-top: .7rem; }
+.est-dic { display: grid; gap: 1.6rem; margin: 1.5rem 0 0; } .est-dic div { border-top: 1px solid var(--line); padding-top: 1.2rem; scroll-margin-top: 6rem; } .est-dic dt { font: 400 1.35rem/1.3 var(--f-display); } .est-dic dd { margin: .5rem 0 0; }
+.article > .est-atual { margin-top: .8rem; }
+
+/* Área do centro ainda sem publicações: mesmo cartão, sem ligação */
+.est-breve { display: grid; gap: .3rem; height: 100%; border: 1px dashed var(--line); border-radius: var(--r); padding: 1rem 1.15rem; }

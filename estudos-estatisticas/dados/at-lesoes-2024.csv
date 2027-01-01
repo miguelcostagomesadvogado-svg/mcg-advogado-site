@@ -1,0 +1,16 @@
+codigo,lesao,nao_mortais
+INJ010,Feridas e lesões superficiais,56386
+INJ030,"Entorses, distensões e luxações",43733
+INJ020,Fraturas,12231
+INJ060,Queimaduras e congelação,2454
+INJ050,Concussões e lesões internas,2361
+INJ120,Lesões múltiplas,1015
+INJ040,Amputações,981
+INJ090,"Efeitos do ruído, da vibração e da pressão",820
+INJ110,Choques,375
+INJ070,Envenenamentos e infeções,301
+INJ080,Afogamento e asfixia,10
+INJ100,"Efeitos de temperaturas extremas, luz e radiação",5
+OTH,Outras lesões,1430
+UNK,Lesão não especificada,5152
+TOTAL,Total,127254

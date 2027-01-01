@@ -1,0 +1,24 @@
+codigo,atividade,nao_mortais,taxa,mortais
+TOTAL,Todas as atividades,127254,2489.2,120
+A,"Agricultura, floresta e pesca",4182,2865.82,21
+B,Indústrias extrativas,597,3630.72,1
+C,Indústria transformadora,28883,3492.8,12
+D,Eletricidade e gás,168,745.9,0
+E,"Água, saneamento e resíduos",2236,5618.37,3
+F,Construção,22720,6319.77,39
+G,Comércio e reparação de veículos,16924,2243.23,13
+H,Transportes e armazenagem,7947,3385.32,13
+I,Alojamento e restauração,8917,2803.93,5
+J,Informação e comunicação,429,208.22,0
+K,Finanças e seguros,248,225.96,0
+L,Atividades imobiliárias,669,1224,0
+M,Consultoria e atividades técnicas,1888,716.95,1
+N,Atividades administrativas e serviços de apoio,8890,4832.81,7
+O,Administração pública e defesa,7268,2159.17,3
+P,Educação,1195,279.77,1
+Q,Saúde e apoio social,9899,1988.53,0
+R,Artes e desporto,892,1014.75,0
+S,Outros serviços,2157,1790.86,1
+T,Famílias empregadoras,445,,0
+U,Organismos internacionais,7,,0
+UNK,Atividade desconhecida,693,,0

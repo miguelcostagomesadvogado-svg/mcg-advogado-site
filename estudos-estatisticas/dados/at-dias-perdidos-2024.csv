@@ -1,0 +1,9 @@
+codigo,duracao,nao_mortais
+D4-6,4 a 6 dias,12402
+D7-13,7 a 13 dias,33005
+D14-20,14 a 20 dias,20459
+D21-M1,21 dias a 1 mês,16051
+M1-3,1 a 3 meses,29575
+M3-6,3 a 6 meses,10638
+D_GE183_PI,Incapacidade permanente ou 183 ou mais dias,5124
+TOTAL,Total dos não mortais,127254

@@ -1,0 +1,64 @@
+codigo,territorio,ano,valor,quebra_de_serie
+PT,Portugal,2009,3535.41,0
+PT,Portugal,2010,3381.08,0
+PT,Portugal,2011,3613.21,0
+PT,Portugal,2012,3562.49,0
+PT,Portugal,2013,3629.71,0
+PT,Portugal,2014,3628.02,0
+PT,Portugal,2015,3700.5,0
+PT,Portugal,2016,3615.35,0
+PT,Portugal,2017,3607.25,0
+PT,Portugal,2018,3375.48,0
+PT,Portugal,2019,3512.13,0
+PT,Portugal,2020,2813.75,1
+PT,Portugal,2021,3207.67,0
+PT,Portugal,2022,3160.28,0
+PT,Portugal,2023,2955.51,0
+PT,Portugal,2024,2951.26,0
+ES,Espanha,2009,3867.27,0
+ES,Espanha,2010,3558.52,0
+ES,Espanha,2011,3419.74,1
+ES,Espanha,2012,2923.51,0
+ES,Espanha,2013,2929.11,1
+ES,Espanha,2014,3023.27,0
+ES,Espanha,2015,3164.97,0
+ES,Espanha,2016,3229.07,0
+ES,Espanha,2017,3284.98,0
+ES,Espanha,2018,3291.89,0
+ES,Espanha,2019,2955.61,1
+ES,Espanha,2020,2383.77,1
+ES,Espanha,2021,2656.73,0
+ES,Espanha,2022,2706.53,0
+ES,Espanha,2023,2707.68,0
+ES,Espanha,2024,2641,0
+FR,França,2009,2848.13,0
+FR,França,2010,3278.73,0
+FR,França,2011,4537.23,0
+FR,França,2012,3247.51,0
+FR,França,2013,3122.2,0
+FR,França,2014,3392.49,1
+FR,França,2015,3497.97,0
+FR,França,2016,3415.37,0
+FR,França,2017,3326.27,1
+FR,França,2018,3436.82,0
+FR,França,2019,3332.52,0
+FR,França,2020,2607.4,1
+FR,França,2021,3364.26,0
+FR,França,2022,2732.82,1
+FR,França,2023,2643.9,0
+FR,França,2024,2549.77,0
+EU27_2020,União Europeia (27 países),2010,2021.24,0
+EU27_2020,União Europeia (27 países),2011,2013.85,0
+EU27_2020,União Europeia (27 países),2012,1863.19,0
+EU27_2020,União Europeia (27 países),2013,1871.61,0
+EU27_2020,União Europeia (27 países),2014,1840.1,0
+EU27_2020,União Europeia (27 países),2015,1821.24,0
+EU27_2020,União Europeia (27 países),2016,1821.38,0
+EU27_2020,União Europeia (27 países),2017,1807.45,0
+EU27_2020,União Europeia (27 países),2018,1791.46,0
+EU27_2020,União Europeia (27 países),2019,1742.44,0
+EU27_2020,União Europeia (27 países),2020,1470.31,1
+EU27_2020,União Europeia (27 países),2021,1627.18,0
+EU27_2020,União Europeia (27 países),2022,1550.69,0
+EU27_2020,União Europeia (27 países),2023,1499.97,0
+EU27_2020,União Europeia (27 países),2024,1464.1,0

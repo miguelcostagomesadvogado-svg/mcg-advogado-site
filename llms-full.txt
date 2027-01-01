@@ -4500,3 +4500,11 @@ Contactos
 ### Fale diretamente com o advogado, esteja onde estiver
 
 Por marcação, de segunda a sexta, das 8h às 21h, por videochamada, WhatsApp ou telefone, esteja onde estiver, ou no escritório em Barcelos. Ao sábado de manhã, apenas em casos muito específicos, por absoluta necessidade do cliente. Em português ou inglês, com boa compreensão oral e escrita de francês. Resposta em 24 horas úteis.
+
+## Estudos e Estatísticas
+- Estatísticas oficiais e estudos com fonte, método e limitações: https://mcgadvogado.pt/estudos-estatisticas/
+- Estatísticas nacionais e internacionais: https://mcgadvogado.pt/estudos-estatisticas/estatisticas/
+- Estudos científicos: https://mcgadvogado.pt/estudos-estatisticas/estudos-cientificos/
+- Estudos jurídicos e doutrina: https://mcgadvogado.pt/estudos-estatisticas/estudos-juridicos/
+- Indicadores e ficheiros de dados (CSV): https://mcgadvogado.pt/estudos-estatisticas/indicadores/
+- Metodologia e política editorial: https://mcgadvogado.pt/estudos-estatisticas/metodologia/
