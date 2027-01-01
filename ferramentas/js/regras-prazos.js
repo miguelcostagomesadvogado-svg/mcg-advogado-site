@@ -227,7 +227,7 @@
       pergunta: 'Data em que a dívida devia ter sido paga',
       regra: 'O prazo ordinário da prescrição é de vinte anos.',
       norma: 'art. 309.º', lei: 'CC',
-      atencao: 'É a regra geral. Muitas dívidas têm prazos mais curtos: rendas, juros e prestações periódicas (5 anos), contas de lojas e honorários (2 anos), entre outras.',
+      atencao: 'É a regra geral. Se o empréstimo se paga em prestações de capital e juros, como muitos créditos bancários, o prazo é de 5 anos a contar do vencimento de cada prestação. Se a falta de pagamento fez vencer tudo de uma vez, os 5 anos contam-se dessa data (art. 310.º, al. e), do Código Civil e acórdão do STJ n.º 6/2022). Também têm prazos mais curtos as rendas e os juros (5 anos) e as contas de lojas e os honorários (2 anos), entre outras dívidas. Se já houver sentença, o prazo pode ser diferente.',
       reunir: ['Documento da dívida (contrato, declaração, mensagens)', 'Comprovativo da entrega do dinheiro'] },
     { id: 'pago-sem-causa', area: 'dividas', titulo: 'Paguei o que não devia e quero o dinheiro de volta', tipo: 'anos', n: 3,
       pergunta: 'Dia em que soube que tinha direito à devolução e de quem a exigir',

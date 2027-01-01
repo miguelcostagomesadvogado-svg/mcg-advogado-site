@@ -37,6 +37,7 @@ AREAS = {
         contas=[L("ferramentas/acidentes-de-viacao.html", "Simulador: quanto vale a indemnização"),
                 L("ferramentas/acidentes-de-viacao.html#proposta", "Conferir a proposta da seguradora")],
         guias=[L("guias/acidente-de-viacao.html", "Guia: o que fazer, passo a passo"),
+               L("guias/reclamar-de-seguradora.html", "Guia: como reclamar de uma seguradora"),
                L("blog/indemnizacao-acidente-viacao.html", "Artigo: o que entra no cálculo da indemnização")],
         semanal=[L(SEMANAL[2], "N.º 2: acidente na estrada. E agora?")],
     ),

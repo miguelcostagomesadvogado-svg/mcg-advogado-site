@@ -24,6 +24,7 @@ DIPLOMAS = {
     "aj": ("Lei n.º 34/2004, de 29 de julho (apoio judiciário)", DR + "detalhe/lei/34-2004-502394", r"Lei n\.º 34/2004"),
     "lat": ("Lei n.º 98/2009, de 4 de setembro (reparação de acidentes de trabalho e de doenças profissionais)", DR + "legislacao-consolidada/lei/2009-58661980", r"Lei n\.º 98/2009"),
     "soa": ("Decreto-Lei n.º 291/2007, de 21 de agosto (seguro obrigatório de responsabilidade civil automóvel)", DR + "detalhe/decreto-lei/291-2007-640637", r"Decreto-Lei n\.º 291/2007"),
+    "rjcs": ("Regime Jurídico do Contrato de Seguro (Decreto-Lei n.º 72/2008, de 16 de abril)", DR + "detalhe/decreto-lei/72-2008-249804", r"Regime do contrato de seguro"),
     "rgptc": ("Regime Geral do Processo Tutelar Cível (Lei n.º 141/2015)", DR + "legislacao-consolidada/lei/2015-70215261", r"Regime Geral do Processo Tutelar Cível"),
     "nrau": ("Novo Regime do Arrendamento Urbano (Lei n.º 6/2006)", DR + "legislacao-consolidada/lei/2006-34578375", r"Novo Regime do Arrendamento Urbano"),
     "eoa": ("Estatuto da Ordem dos Advogados (Lei n.º 145/2015)", DR + "legislacao-consolidada/lei/2015-105332944", r"Estatuto da Ordem dos Advogados"),
@@ -66,6 +67,7 @@ AREAS = [
     (r"(^|/)representacao-fiscal\.html$", ["lgt"]),
     (r"(^|/)(advogado-online|avencas|colaboracoes|consulta-juridica|o-advogado|quanto-custa-um-advogado)\.html$", ["eoa"]),
     (r"(^|/)perguntas-frequentes\.html$", ["eoa", "cc", "ct", "lat", "cp", "cpp", "nrau"]),
+    (r"(^|/)reclamar-de-seguradora\.html$", ["rjcs", "soa", "cc"]),
     (r"(^|/)fraude-bancaria\.html$", ["rjsp"]),
     (r"(^|/)condicoes-de-utilizacao\.html$", ["eoa", "rgpd"]),
 ]
