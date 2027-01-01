@@ -116,7 +116,7 @@ Barcelos, Braga, Viana do Castelo, Esposende, Vila Nova de Famalicão, Póvoa de
 - [Texto integral das páginas principais, num só ficheiro](https://mcgadvogado.pt/llms-full.txt)
 - [Página inicial](https://mcgadvogado.pt/)
 - [O advogado: percurso e forma de trabalhar](https://mcgadvogado.pt/o-advogado.html)
-- [Colaborações: página para profissionais e entidades que queiram propor uma colaboração](https://mcgadvogado.pt/colaboracoes.html)
+- [Colaborações: artigos jurídicos para jornais, rádios, blogues, associações e profissionais](https://mcgadvogado.pt/colaboracoes.html)
 - [Marcar consulta](https://mcgadvogado.pt/#marcar)
 - [Informação legal e privacidade](https://mcgadvogado.pt/informacao-legal.html) (também em [inglês](https://mcgadvogado.pt/en/informacao-legal.html) e [francês](https://mcgadvogado.pt/informacao-legal-fr.html))
 - [English version](https://mcgadvogado.pt/en/)
