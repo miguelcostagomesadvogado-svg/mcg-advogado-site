@@ -1,0 +1,65 @@
+{
+"ops": [
+{
+"at": 7,
+"n": 1,
+"start": "T: Duração",
+"with": [
+"TH: Duração | Condição | Subsídio"
+]
+},
+{
+"at": 29,
+"n": 5,
+"start": "### 6648",
+"with": [
+"TH: Pensão por ano em 2026 | Aumento | Pensão por ano em 2027",
+"T: 6648,32 € | 3,4% | 6874,36 €"
+]
+},
+{
+"at": 35,
+"n": 1,
+"start": "T: O que conferir",
+"with": [
+"#### O que conferir"
+]
+},
+{
+"at": 40,
+"n": 1,
+"start": "P: Com incapacidade",
+"keep": true,
+"with": [
+"#### Pensão ou capital"
+]
+},
+{
+"at": 46,
+"n": 1,
+"start": "P: O caso.",
+"with": [
+"P: O caso. Um casal vivia em união de facto e comprou dois prédios em nome dos dois. Foi ela quem pagou tudo: o preço, as obras e a piscina. Mais tarde casaram e divorciaram-se. Ela pediu em tribunal o que tinha pago a mais.",
+"P: Perdeu na primeira instância e na Relação de Lisboa. O Supremo deu-lhe razão em parte e condenou o ex-companheiro a pagar metade do que ela gastou, com juros desde a citação.",
+"P: Pagar a parte do outro é pagar uma dívida dele. Não se presume que seja um presente: quem diz que foi doação tem de o provar.",
+"P: O que se entrega a pensar numa vida em comum não se considera definitivo. Acabada a relação, pode haver lugar a restituição por enriquecimento sem causa (art. 473.º do Código Civil)."
+]
+},
+{
+"at": 47,
+"n": 1,
+"start": "T: As contas",
+"with": [
+"TH: As contas do processo | Valor"
+]
+},
+{
+"at": 55,
+"n": 1,
+"start": "P: PODE",
+"with": [
+"V: PODE, EM REGRA"
+]
+}
+]
+}

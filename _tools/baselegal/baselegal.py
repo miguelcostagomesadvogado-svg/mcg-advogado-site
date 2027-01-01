@@ -42,6 +42,11 @@ DIPLOMAS = {
     "p583": ("Portaria n.º 583/2026/1, de 23 de dezembro (idade normal de acesso à pensão de velhice em 2028 e fator de sustentabilidade de 2027)", DR + "detalhe/portaria/583-2026-1207368194", r"Portaria n\.º 583/2026/1"),
     "p581": ("Portaria n.º 581/2026/1, de 22 de dezembro (valor médio de construção para 2027)", DR + "detalhe/portaria/581-2026-1207010019", r"Portaria n\.º 581/2026/1"),
     "dl234": ("Decreto-Lei n.º 234/2026, de 18 de dezembro", DR + "detalhe/decreto-lei/234-2026-1206154012", r"Decreto-Lei n\.º 234/2026"),
+    "l71c": ("Lei n.º 71-C/2026, de 30 de dezembro (licença parental)", "https://files.diariodarepublica.pt/gratuitos/1s/2026/12/25101.pdf", r"Lei n\.º 71-C/2026"),
+    "l71d": ("Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027)", "https://files.diariodarepublica.pt/gratuitos/1s/2026/12/25202.pdf", r"Lei n\.º 71-D/2026"),
+    "dl236b": ("Decreto-Lei n.º 236-B/2026, de 31 de dezembro (salário mínimo de 2027)", "https://files.diariodarepublica.pt/gratuitos/1s/2026/12/25203.pdf", r"Decreto-Lei n\.º 236-B/2026"),
+    "p620e": ("Portaria n.º 620-E/2026/1, de 31 de dezembro (indexante dos apoios sociais de 2027)", "https://files.diariodarepublica.pt/gratuitos/1s/2026/12/25203.pdf", r"Portaria n\.º 620-E/2026/1"),
+    "p620g": ("Portaria n.º 620-G/2026/1, de 31 de dezembro (atualização das pensões por acidente de trabalho)", "https://files.diariodarepublica.pt/gratuitos/1s/2026/12/25204.pdf", r"Portaria n\.º 620-G/2026/1"),
 }
 # artigos conferidos no texto da lei, por página (aparecem no bloco)
 ARTIGOS = {
