@@ -158,6 +158,19 @@ CHAVES = {
     "arr": "renda rendas inquilino senhorio despejo arrendamento arrendado contrato casa oposicao a renovacao",
 }
 
+# Ferramenta «Preparar a minha consulta»: assunto (ou situação) que cada página abre. Ver _tools/preparar/gerar.py.
+PREPARAR = "ferramentas/preparar-consulta-juridica.html"
+ASSUNTO = {
+    "acidentes-de-trabalho.html": "acidente-de-trabalho", "seguradora-deu-alta.html": "acidente-de-trabalho",
+    "incapacidade-permanente-acidente-de-trabalho.html": "acidente-de-trabalho", "acidentes-de-viacao.html": "acidente-de-viacao",
+    "fui-despedido.html": "trabalho", "salarios-em-atraso.html": "trabalho", "falsos-recibos-verdes.html": "trabalho",
+    "divorcio.html": "divorcio", "pensao-de-alimentos.html": "pensao", "viagem-com-filhos-ao-estrangeiro.html": "viagem",
+    "heranca-por-partilhar.html": "partilhar", "inventario.html": "partilhar", "herdeiros-em-desacordo.html": "desacordo",
+    "heranca-em-portugal-vivo-fora.html": "heranca-fora", "constituido-arguido.html": "arguido", "vitima-de-crime.html": "vitima",
+    "inquilino-nao-paga.html": "senhorio", "senhorio-quer-acabar-contrato.html": "inquilino",
+    "portugueses-no-estrangeiro.html": "assuntos", "representacao-fiscal.html": "fiscal",
+}
+
 INI, FIM = "<!-- percurso:inicio -->", "<!-- percurso:fim -->"
 IND_I, IND_F = "<!-- indice:inicio -->", "<!-- indice:fim -->"
 e = html.escape
@@ -219,7 +232,8 @@ def menu(P, on, lang):
             f'<li><a href="{P}blog/">Artigos</a></li>'
             f'<li><a href="{P}perguntas-frequentes.html">Perguntas frequentes</a></li>'
             f'<li><a href="{P}semanal.html">MCG Semanal</a></li>'
-            f'<li><a href="{P}consulta-juridica.html">Como funciona a consulta</a></li></ul></div>'
+            f'<li><a href="{P}consulta-juridica.html">Como funciona a consulta</a></li>'
+            f'<li><a href="{P}{PREPARAR}">Que documentos levar à consulta</a></li></ul></div>'
             f'</div></div></div></details>')
     return (f'<nav aria-label="Menu">{precisa}{ferr}<a href="{P}estudos-estatisticas/" aria-label="Estudos e Estatísticas">Estudos<span class="m-ext"> e Estatísticas</span></a>{a("o-advogado.html", "O advogado")}'
             f'<a href="{casa}#honorarios">Honorários</a>{a("avencas.html", "Avenças")}'
@@ -323,6 +337,10 @@ def listas(f, s):
         lis = "".join(f"<li>{e(x)}</li>" for x in LISTAS[f])
         s, n = re.subn(r'(<ul class="[^"]*\bdocs\b[^"]*">).*?(</ul>)', lambda m: m[1] + lis + m[2], s, count=1, flags=re.S)
         assert n == 1, f
+        s = re.sub(r'\n?<p class="small preparar-lig">.*?</p>', "", s)
+        lig = (f'\n<p class="small preparar-lig">Quer uma lista para copiar ou imprimir? '
+               f'<a href="{prefixo(f, s)}{PREPARAR}#{ASSUNTO[f]}">Abrir na ferramenta gratuita</a></p>')
+        s = re.sub(r'(<ul class="[^"]*\bdocs\b[^"]*">.*?</ul>)', lambda m: m[1] + lig, s, count=1, flags=re.S)
     s = s.replace('class="checklist ', 'class="').replace('<ul class="checklist">', "<ul>")
     def um(m):
         ul = m[2]
@@ -335,6 +353,7 @@ def listas(f, s):
 def tipo_de(f):
     if f.startswith("blog/"): return "Artigo"
     if f.startswith("guias/"): return "Guia"
+    if f == PREPARAR: return "Ferramenta"
     if f.startswith("ferramentas/") or f.startswith("calculadora"): return "Simulador"
     if f.startswith("semanal"): return "MCG Semanal"
     if f == "recebi-uma-carta-do-tribunal.html": return "Situação"
@@ -521,7 +540,8 @@ FAQ_LIG = [
     (r"tenho de ir a portugal|consulta a distancia|vender uma casa em portugal", "portugueses-no-estrangeiro.html", "Tratar de assuntos em Portugal a partir do estrangeiro"),
     (r"valores das avencas|avenca em prestacoes|premium e o super premium|qual me serve|desistir da avenca|reducao nos honorarios", "avencas.html", "Ver os pacotes de avença"),
     (r"quanto custa a analise|quando fico a saber quanto custa|pagar em prestacoes|descontado", "quanto-custa-um-advogado.html", "Quanto custa um advogado"),
-    (r"como funciona a consulta|como marco|que documentos devo enviar|como pago a consulta|deslocar ao escritorio|quanto custa a consulta", "consulta-juridica.html", "Como funciona a consulta"),
+    (r"que documentos devo enviar", PREPARAR, "Ver a lista de documentos por assunto"),
+    (r"como funciona a consulta|como marco|como pago a consulta|deslocar ao escritorio|quanto custa a consulta", "consulta-juridica.html", "Como funciona a consulta"),
     (r"advogado online|tribunal longe|videochamada|fora de barcelos", "advogado-online.html", "Advogado online: como funciona"),
 ]
 
