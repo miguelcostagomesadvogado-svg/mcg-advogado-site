@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Que documentos levar a uma consulta com um advogado | Miguel Costa Gomes</title>
+<meta name="description" content="Escolha o assunto, assinale os documentos que já tem e leve a lista para a consulta. Gratuito, sem registo e sem guardar os seus dados.">
+<link rel="canonical" href="https://mcgadvogado.pt/ferramentas/preparar-consulta-juridica.html">
+<link rel="alternate" hreflang="pt-PT" href="https://mcgadvogado.pt/ferramentas/preparar-consulta-juridica.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="MCG Advogado">
+<meta property="og:title" content="Que documentos levar a uma consulta com um advogado | Miguel Costa Gomes">
+<meta property="og:description" content="Escolha o assunto, assinale os documentos que já tem e leve a lista para a consulta. Gratuito, sem registo e sem guardar os seus dados.">
+<meta property="og:url" content="https://mcgadvogado.pt/ferramentas/preparar-consulta-juridica.html">
+<meta property="og:image" content="https://mcgadvogado.pt/img/miguel-costa-gomes-advogado.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14223b">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="ferramentas.css">
+<style>
+html { scroll-padding-top: 5.5rem; }
+.pc-assuntos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .6rem; }
+.pc-assunto, .pc-sit { display: block; width: 100%; min-height: 48px; padding: .7rem .95rem; font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.pc-assunto:hover, .pc-sit:hover { border-color: var(--brass); }
+.pc-assunto[aria-pressed="true"], .pc-sit[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+#pc button:focus-visible, #pc input:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+#pc h2:focus { outline: none; }
+#pc [hidden] { display: none !important; }
+.pc-sits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; }
+.pc-lista { display: grid; gap: .8rem; }
+.pc-lista h3, #pc-saida h3 { font-size: 1.15rem; }
+.pc-lista ul { list-style: none; margin: 0; padding: 0; }
+.calc .pc-lista label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem; align-items: start; margin: 0; padding: .75rem 0; min-height: 48px; border-top: 1px solid var(--line); font-weight: 400; font-size: 1rem; cursor: pointer; }
+.pc-lista li:first-child label { border-top: 0; }
+.pc-lista input { width: 1.35rem; height: 1.35rem; margin: .15rem 0 0; accent-color: var(--brass); }
+.pc-barra { display: grid; gap: .6rem; }
+.pc-conta { font-weight: 600; }
+.pc-trilho { height: 6px; border-radius: 3px; background: var(--paper-2); overflow: hidden; }
+.pc-trilho div { height: 100%; width: 0; background: var(--brass-hi); }
+#pc-saida { display: grid; gap: .5rem; user-select: text; }
+#pc-saida ul { margin: 0 0 .5rem; padding-left: 1.2rem; }
+.pc-fim { border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: .6rem; }
+#pc-aviso { min-height: 1.5em; font-weight: 600; }
+.pc-folha { display: none; }
+@media print {
+  body.pc-imprimir > *:not(.pc-folha) { display: none !important; }
+  body.pc-imprimir::before { display: none; }
+  body.pc-imprimir { background: #fff; color: #000; padding: 0; }
+  body.pc-imprimir .pc-folha { display: block; font-size: 10.5pt; line-height: 1.4; }
+  .pc-folha h1 { font-size: 19pt; margin-bottom: 3mm; }
+  .pc-folha h2 { font-size: 13pt; margin: 5mm 0 1mm; }
+  .pc-folha h3 { font-size: 11.5pt; margin: 3mm 0 1mm; }
+  .pc-folha ul { margin: 0; padding-left: 5mm; }
+  .pc-linha { border-bottom: 1px solid #777; height: 8mm; }
+  .pc-folha p { margin: 1.5mm 0; }
+  .pc-campo { break-inside: avoid; }
+  @page { margin: 15mm; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Preparar a minha consulta jurídica", "url": "https://mcgadvogado.pt/ferramentas/preparar-consulta-juridica.html", "description": "Escolha o assunto, assinale os documentos que já tem e leve a lista para a consulta. Gratuito, sem registo e sem guardar os seus dados.", "inLanguage": "pt-PT", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Miguel Costa Gomes", "jobTitle": "Advogado", "url": "https://mcgadvogado.pt/o-advogado.html"}, "publisher": {"@type": "Attorney", "@id": "https://mcgadvogado.pt/#escritorio", "name": "MCG Advogado", "alternateName": "MCG Advogado - Miguel Costa Gomes", "telephone": "+351960225890", "url": "https://mcgadvogado.pt/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tenho de juntar todos os documentos antes de falar com um advogado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Conte o que sabe e envie os documentos que tiver. Mesmo sem nenhum, a análise é feita o melhor possível com essa informação. Se recebeu uma carta com prazo, fale com um advogado logo que possível, porque o prazo conta na mesma."}}, {"@type": "Question", "name": "O que assinalo fica guardado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O que assinala fica só no seu navegador, não é enviado ao escritório e desaparece quando fecha a página. Se quiser guardar a lista, copie-a ou imprima-a."}}, {"@type": "Question", "name": "O número de documentos mostra se o meu caso é forte?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O número conta apenas as linhas que assinalou. O valor de cada documento só se avalia com a análise do caso."}}]}]}</script>
+<script type="application/ld+json" data-gerado="migalhas">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://mcgadvogado.pt/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://mcgadvogado.pt/ferramentas/"}, {"@type": "ListItem", "position": 3, "name": "Preparar a consulta", "item": "https://mcgadvogado.pt/ferramentas/preparar-consulta-juridica.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="../" aria-label="MCG Advogado, página inicial">
+    <span><b>MCG Advogado</b><small>Miguel Costa Gomes · C.P. 11209P</small></span>
+  </a>
+  <nav aria-label="Menu"><details class="mm" name="mm"><summary>O que precisa?</summary><div class="mm-panel"><div class="wrap"><div class="mm-search" role="search"><label for="mm-q">Procurar no site</label><input type="search" id="mm-q" autocomplete="off" placeholder="Por exemplo: carta da seguradora" data-indice="../pesquisa.json" data-raiz="../"><ul class="mm-results" id="mm-res" aria-live="polite" hidden></ul></div><div class="mm-grid"><div><h3>Acidentes</h3><ul><li><a href="../acidentes-de-trabalho.html">Tive um acidente de trabalho</a></li><li><a href="../seguradora-deu-alta.html">A seguradora deu-me alta, mas ainda tenho dores</a></li><li><a href="../incapacidade-permanente-acidente-de-trabalho.html">Ficou com incapacidade permanente: quanto vale</a></li><li><a href="../acidentes-de-viacao.html">Tive um acidente de viação ou fui atropelado</a></li></ul></div><div><h3>Família</h3><ul><li><a href="../divorcio.html">Quero divorciar-me</a></li><li><a href="../pensao-de-alimentos.html">A pensão de alimentos não é paga ou nunca foi atualizada</a></li><li><a href="../viagem-com-filhos-ao-estrangeiro.html">Quero viajar com os meus filhos para o estrangeiro</a></li><li><a href="../responsabilidades-parentais.html">Preciso de regular a guarda dos filhos</a></li></ul></div><div><h3>Heranças</h3><ul><li><a href="../heranca-por-partilhar.html">Há uma herança por partilhar</a></li><li><a href="../herdeiros-em-desacordo.html">Os herdeiros não se entendem</a></li><li><a href="../inventario.html">Vou avançar com o processo de inventário</a></li><li><a href="../heranca-em-portugal-vivo-fora.html">Herdei em Portugal, mas vivo fora</a></li></ul></div><div><h3>Trabalho</h3><ul><li><a href="../fui-despedido.html">Fui despedido</a></li><li><a href="../salarios-em-atraso.html">Tenho salários em atraso</a></li><li><a href="../falsos-recibos-verdes.html">Passo recibos verdes, mas cumpro horário</a></li></ul></div><div><h3>Crime</h3><ul><li><a href="../constituido-arguido.html">Fui constituído arguido</a></li><li><a href="../vitima-de-crime.html">Fui vítima de um crime</a></li><li><a href="../queixa-crime.html">Quero apresentar queixa-crime</a></li><li><a href="../violencia-domestica.html">É um caso de violência doméstica</a></li></ul></div><div><h3>Casa e arrendamento</h3><ul><li><a href="../inquilino-nao-paga.html">O inquilino não paga a renda</a></li><li><a href="../senhorio-quer-acabar-contrato.html">O senhorio quer acabar com o contrato</a></li><li><a href="../despejo.html">Há um despejo em causa</a></li></ul></div><div><h3>Emigrantes</h3><ul><li><a href="../portugueses-no-estrangeiro.html">Vivo no estrangeiro e tenho assuntos em Portugal</a></li><li><a href="../heranca-em-portugal-vivo-fora.html">Herdei em Portugal, mas vivo fora</a></li><li><a href="../representacao-fiscal.html">Preciso de representação nas Finanças</a></li><li><a href="../revisao-de-sentenca-estrangeira.html">Divorciei-me no estrangeiro</a></li></ul></div><div><h3>Tribunal</h3><ul><li><a href="../recebi-uma-carta-do-tribunal.html">Recebi uma carta do tribunal</a></li></ul></div></div><p class="mm-more"><a href="../#areas">Não encontra a sua situação? Descreva-a em poucas palavras</a></p></div></div></details><details class="mm" name="mm"><summary>Ferramentas e guias</summary><div class="mm-panel"><div class="wrap"><div class="mm-grid mm-grid-3"><div><h3>Simuladores e calculadoras</h3><ul><li><a href="../ferramentas/acidentes-de-trabalho.html">Acidentes de trabalho</a></li><li><a href="../ferramentas/acidentes-de-viacao.html">Acidentes de viação</a></li><li><a href="../ferramentas/acidentes-de-viacao.html#proposta">Proposta da seguradora</a></li><li><a href="../ferramentas/despedimento.html">Despedimento e contas finais</a></li><li><a href="../ferramentas/creditos-laborais.html">Créditos laborais e horas extra</a></li><li><a href="../calculadora-pensao-alimentos.html">Atualização da pensão de alimentos</a></li><li><a href="../ferramentas/">Todas as ferramentas</a></li></ul></div><div><h3>Guias práticos</h3><ul><li><a href="../guias/acidente-de-trabalho.html">Acidente de trabalho</a></li><li><a href="../guias/acidente-de-viacao.html">Acidente de viação</a></li><li><a href="../guias/despedimento.html">Despedimento</a></li><li><a href="../guias/divorcio.html">Divórcio</a></li><li><a href="../guias/heranca-emigrantes.html">Herança para quem vive fora</a></li><li><a href="../guias/">Todos os guias</a></li></ul></div><div><h3>Ler e esclarecer</h3><ul><li><a href="../estudos-estatisticas/">Estudos e Estatísticas</a></li><li><a href="../blog/">Artigos</a></li><li><a href="../perguntas-frequentes.html">Perguntas frequentes</a></li><li><a href="../semanal.html">MCG Semanal</a></li><li><a href="../consulta-juridica.html">Como funciona a consulta</a></li></ul></div></div></div></div></details><a href="../estudos-estatisticas/" aria-label="Estudos e Estatísticas">Estudos<span class="m-ext"> e Estatísticas</span></a><a href="../o-advogado.html">O advogado</a><a href="../#honorarios">Honorários</a><a href="../avencas.html">Avenças</a><a href="../semanal.html">MCG Semanal</a><a href="../#contactos">Contactos</a><a class="lang" href="../en/" hreflang="en" aria-label="Ver o site em inglês">English</a></nav>
+  <a class="btn btn-sm" href="tel:+351960225890">+351 960 225 890</a>
+  <a class="btn btn-cta" href="../#marcar">Marcar consulta</a>
+</div></header>
+
+<main id="conteudo">
+<section class="hero hero-area"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Início</a> <span aria-hidden="true">/</span> <a href="./">Ferramentas</a> <span aria-hidden="true">/</span> Preparar a consulta</nav>
+<p class="h1-kicker">Preparar a minha consulta jurídica · Gratuito, sem registo</p>
+<h1>Que documentos levar a uma consulta com um advogado</h1>
+<!-- datas:inicio --><!-- datas:fim -->
+<p class="lead">Escolha o assunto, assinale o que já tem e fique com a lista. O que assinala fica no seu navegador: não é enviado nem guardado.</p>
+<div class="aviso-destaque" role="note"><p class="aviso-t">Recebeu uma carta com prazo?</p><p>Não espere por ter todos os documentos. O prazo conta na mesma.</p></div>
+</div></section>
+
+<section class="band calc"><div class="wrap narrow calc-in" id="pc">
+<section class="card" id="pc-escolha">
+<h2>Qual é o assunto?</h2>
+<p class="sub">Escolha o mais parecido. Não precisa de saber o nome jurídico do problema.</p>
+<ul class="pc-assuntos">
+<!-- escolha:inicio -->
+<li><a class="pc-assunto" href="#trabalho">Trabalho</a></li>
+<li><a class="pc-assunto" href="#acidente-de-trabalho">Acidente de trabalho</a></li>
+<li><a class="pc-assunto" href="#acidente-de-viacao">Acidente de viação</a></li>
+<li><a class="pc-assunto" href="#contratos">Contratos e dívidas entre particulares</a></li>
+<li><a class="pc-assunto" href="#familia">Família</a></li>
+<li><a class="pc-assunto" href="#herancas">Heranças</a></li>
+<li><a class="pc-assunto" href="#arrendamento">Arrendamento</a></li>
+<li><a class="pc-assunto" href="#crime">Crime</a></li>
+<li><a class="pc-assunto" href="#estrangeiro">Vivo no estrangeiro</a></li>
+<!-- escolha:fim -->
+</ul>
+</section>
+
+<!-- listas:inicio -->
+<section class="card pc-area" id="trabalho" data-fim="consulta">
+<h2 tabindex="-1">Trabalho</h2>
+<div class="pc-lista" id="trabalho-geral" data-nome="Trabalho">
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Contrato de trabalho e adendas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Recibos de vencimento e extratos bancários</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Horários, escalas e registos de ponto</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Mensagens, e-mails e outras comunicações da empresa</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Carta de despedimento ou nota de culpa, se existir</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Envelope ou e-mail em que recebeu a decisão</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Acordo ou declaração de quitação que lhe tenham apresentado, antes de assinar</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Recibos verdes emitidos, se for o caso</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cronologia: a data, o que aconteceu e quem assistiu</span></span></label></li>
+</ul>
+<p class="small"><a href="../direito-do-trabalho.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<section class="card pc-area" id="acidente-de-trabalho" data-fim="contacto">
+<h2 tabindex="-1">Acidente de trabalho</h2>
+<div class="pc-lista" id="at-geral" data-nome="Acidente de trabalho">
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Participação do acidente e cartas da seguradora</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Prova de que comunicou o acidente ao empregador, como uma mensagem ou um e-mail</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Boletins de alta e relatórios clínicos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Exames e relatórios do seu médico</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Recibos de vencimento do último ano</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Contrato de trabalho, se existir</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Fotografias do local e das lesões</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Nomes e contactos dos colegas que viram o acidente</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativos das despesas com deslocações, consultas e medicamentos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Nome da seguradora do empregador, que consta do recibo de vencimento</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Relatórios de avaliação da incapacidade</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Propostas de indemnização recebidas</span></span></label></li>
+</ul>
+<p class="small"><a href="../acidentes-de-trabalho.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<section class="card pc-area" id="acidente-de-viacao" data-fim="contacto">
+<h2 tabindex="-1">Acidente de viação</h2>
+<div class="pc-lista" id="av-geral" data-nome="Acidente de viação">
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Declaração amigável ou auto da polícia</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Fotografias do local, dos veículos e das lesões</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Nomes e contactos das testemunhas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativo da participação à seguradora</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Relatórios médicos, desde a urgência até à alta</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Faturas e recibos das despesas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativos dos rendimentos que perdeu</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas e propostas da seguradora</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Matrícula e seguradora do outro veículo</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Orçamento da reparação ou relatório da peritagem do veículo</span></span></label></li>
+</ul>
+<p class="small"><a href="../acidentes-de-viacao.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<section class="card pc-area" id="contratos" data-fim="consulta">
+<h2 tabindex="-1">Contratos e dívidas entre particulares</h2>
+<div class="pc-lista" id="contratos-geral" data-nome="Contratos e dívidas entre particulares">
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Contrato ou acordo escrito, se existir</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Mensagens em que combinaram as condições</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativos de pagamento</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Faturas e recibos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas e notificações recebidas, com o envelope</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Propostas feitas para resolver o problema</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Fotografias, orçamentos ou relatórios que mostrem o defeito ou o prejuízo</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cronologia: a data e o que aconteceu</span></span></label></li>
+</ul>
+</div>
+</section>
+<section class="card pc-area" id="familia" data-fim="consulta">
+<h2 tabindex="-1">Família</h2>
+<div class="pc-lista" id="divorcio" data-nome="Família: Divórcio">
+<h3>Divórcio</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidão de casamento</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidões de nascimento dos filhos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Declarações de IRS e recibos de vencimento</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Extratos das contas bancárias</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Documentos da casa e dos carros</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Documentos dos créditos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Mensagens ou cartas relevantes</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Convenção antenupcial, se existir</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Lista de bens comuns e dívidas</span></span></label></li>
+</ul>
+<p class="small"><a href="../divorcio.html">Saiba mais sobre este assunto</a></p>
+</div>
+<div class="pc-lista" id="pensao" data-nome="Família: Pensão de alimentos">
+<h3>Pensão de alimentos</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Acordo ou sentença que fixou a pensão</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Extratos com os pagamentos recebidos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Recibos de propinas, livros e atividades</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Faturas das despesas de saúde e de educação</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Mensagens em que comunicou as despesas ao outro progenitor</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativos dos rendimentos de cada um</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas e notificações do tribunal</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Dados conhecidos sobre o emprego de quem deve</span></span></label></li>
+</ul>
+<p class="small"><a href="../pensao-de-alimentos.html">Saiba mais sobre este assunto</a></p>
+</div>
+<div class="pc-lista" id="viagem" data-nome="Família: Viagem com os filhos">
+<h3>Viagem com os filhos</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidões de nascimento dos filhos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Mensagens em que pediu a autorização e a resposta que recebeu</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Acordo ou sentença sobre as responsabilidades parentais, se existir</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Datas e destino da viagem</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Bilhetes ou reservas, se já existirem</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Morada e contactos no destino</span></span></label></li>
+</ul>
+<p class="small"><a href="../viagem-com-filhos-ao-estrangeiro.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<section class="card pc-area" id="herancas" data-fim="consulta">
+<h2 tabindex="-1">Heranças</h2>
+<div class="pc-lista" id="partilhar" data-nome="Heranças: Há uma herança por partilhar">
+<h3>Há uma herança por partilhar</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidão de óbito, ou a data e o local do óbito</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidões que provem o parentesco ou o casamento com o falecido</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Testamento ou escritura de doação por morte, se existirem</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Identificação e número de contribuinte dos herdeiros</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cadernetas prediais e certidões do registo predial</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Informação sobre as contas, os imóveis, os terrenos e os veículos do falecido</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativo da participação às Finanças, se já foi feita</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Contactos dos restantes herdeiros</span></span></label></li>
+</ul>
+<p class="small"><a href="../heranca-por-partilhar.html">Saiba mais sobre este assunto</a></p>
+</div>
+<div class="pc-lista" id="desacordo" data-nome="Heranças: Os herdeiros não se entendem">
+<h3>Os herdeiros não se entendem</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidão de óbito, ou a data e o local do óbito</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidões que provem o parentesco ou o casamento com o falecido</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Testamento ou escritura de doação por morte, se existirem</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Identificação e número de contribuinte dos herdeiros</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cadernetas prediais e certidões do registo predial</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Informação sobre as contas, os imóveis, os terrenos e os veículos do falecido</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativo da participação às Finanças, se já foi feita</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas e mensagens trocadas com os outros herdeiros</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Habilitação de herdeiros, se já foi feita</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Avaliações ou propostas de compra de imóveis, se existirem</span></span></label></li>
+</ul>
+<p class="small"><a href="../herdeiros-em-desacordo.html">Saiba mais sobre este assunto</a></p>
+</div>
+<div class="pc-lista" id="heranca-fora" data-nome="Heranças: Herdei em Portugal, mas vivo fora">
+<h3>Herdei em Portugal, mas vivo fora</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Documento de identificação português</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Certidão de óbito, ou a data e o local do óbito</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Informação sobre os bens em Portugal, mesmo incompleta</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Número de contribuinte português</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Morada atual no estrangeiro</span></span></label></li>
+</ul>
+<p class="small"><a href="../heranca-em-portugal-vivo-fora.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<section class="card pc-area" id="arrendamento" data-fim="consulta">
+<h2 tabindex="-1">Arrendamento</h2>
+<div class="pc-lista" id="senhorio" data-nome="Arrendamento: Sou senhorio">
+<h3>Sou senhorio</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Contrato de arrendamento e eventuais aditamentos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Recibos de renda eletrónicos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Extratos com as rendas recebidas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas e mensagens trocadas com o inquilino</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cópia das cartas enviadas e comprovativos de entrega</span></span></label></li>
+</ul>
+<p class="small"><a href="../inquilino-nao-paga.html">Saiba mais sobre este assunto</a></p>
+</div>
+<div class="pc-lista" id="inquilino" data-nome="Arrendamento: Sou inquilino">
+<h3>Sou inquilino</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Contrato de arrendamento e eventuais aditamentos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Carta do senhorio e envelope, com a data de receção</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativos de pagamento das rendas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas e mensagens trocadas com o senhorio</span></span></label></li>
+</ul>
+<p class="small"><a href="../senhorio-quer-acabar-contrato.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<section class="card pc-area" id="crime" data-fim="consulta">
+<h2 tabindex="-1">Crime</h2>
+<div class="pc-lista" id="arguido" data-nome="Crime: Fui constituído arguido">
+<h3>Fui constituído arguido</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Notificações recebidas, com as datas anotadas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Termo de identidade e residência</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cópia do que assinou</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Documentos que provem a sua versão dos factos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Mensagens e documentos sobre os factos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Nomes e contactos de testemunhas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativo da morada atual</span></span></label></li>
+</ul>
+<p class="small"><a href="../constituido-arguido.html">Saiba mais sobre este assunto</a></p>
+</div>
+<div class="pc-lista" id="vitima" data-nome="Crime: Fui vítima de um crime">
+<h3>Fui vítima de um crime</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Comprovativo da queixa, se já a apresentou</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Relatórios médicos e despesas</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Mensagens, fotografias e outros documentos</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Nomes e contactos de testemunhas</span></span></label></li>
+</ul>
+<p class="small"><a href="../vitima-de-crime.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<section class="card pc-area" id="estrangeiro" data-fim="consulta">
+<h2 tabindex="-1">Vivo no estrangeiro</h2>
+<div class="pc-lista" id="assuntos" data-nome="Vivo no estrangeiro: Tenho assuntos em Portugal">
+<h3>Tenho assuntos em Portugal</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Documento de identificação português e número de contribuinte</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Documentos do assunto, como sentenças, certidões e escrituras</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cadernetas prediais</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Recibos de IMI e de condomínio</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas recebidas em Portugal</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Morada atual no estrangeiro</span></span></label></li>
+</ul>
+<p class="small"><a href="../portugueses-no-estrangeiro.html">Saiba mais sobre este assunto</a></p>
+</div>
+<div class="pc-lista" id="fiscal" data-nome="Vivo no estrangeiro: Preciso de representação nas Finanças">
+<h3>Preciso de representação nas Finanças</h3>
+<ul>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Documento de identificação</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Número de contribuinte</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cadernetas prediais e escrituras</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Cartas e notificações das Finanças</span></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><span class="pc-t">Morada atual no estrangeiro</span></span></label></li>
+</ul>
+<p class="small"><a href="../representacao-fiscal.html">Saiba mais sobre este assunto</a></p>
+</div>
+</section>
+<!-- listas:fim -->
+
+<div class="pc-barra" id="pc-barra" hidden>
+<p class="pc-conta" id="pc-conta" aria-live="polite"></p>
+<div class="pc-trilho" aria-hidden="true"><div id="pc-nivel"></div></div>
+<p class="note">O número conta apenas linhas assinaladas. Não mede a força do caso.</p>
+<div class="actions"><button class="btn btn-gold" type="button" id="pc-ver">Ver a minha lista</button><button class="btn btn-line pc-recomecar" type="button">Recomeçar</button></div>
+</div>
+
+<section class="card" id="pc-resultado" hidden>
+<h2 id="pc-res-t" tabindex="-1">A minha lista</h2>
+<div id="pc-saida"></div>
+<div class="actions"><button class="btn btn-gold" type="button" id="pc-copiar">Copiar</button><button class="btn btn-line" type="button" id="pc-imprimir">Imprimir ou guardar em PDF</button><button class="btn btn-line pc-recomecar" type="button">Recomeçar</button></div>
+<p id="pc-aviso" role="status"></p>
+<p class="note">A folha impressa traz linhas para escrever à mão as datas, o que aconteceu e as suas perguntas.</p>
+<div class="pc-fim">
+<h3>Não tem todos os documentos?</h3>
+<p>Na dúvida, ou se não os conseguir juntar, conte o que sabe e envie os que tiver. Mesmo sem nenhum, a análise é feita o melhor possível com essa informação.</p>
+<p>Esta lista é meramente indicativa. Os documentos necessários dependem das circunstâncias de cada caso.</p>
+</div>
+<div class="pc-fim" id="pc-fim-consulta">
+<h3>Como funciona a consulta</h3>
+<p>100 €, valor final. Inclui a análise dos documentos e um parecer escrito. Se decidir avançar com o escritório, o valor é descontado nos honorários. A consulta não inclui representação, que é acordada à parte e por escrito.</p>
+<p><a href="../consulta-juridica.html">Saiba como funciona a consulta</a></p>
+</div>
+<div class="pc-fim" id="pc-fim-contacto" hidden>
+<h3>Fale connosco sem compromisso</h3>
+<p>Pode contar-nos o que se passou por WhatsApp ou por telefone, pelo +351 960 225 890.</p>
+<div class="actions"><a class="btn btn-gold" href="https://wa.me/351960225890">Contacto sem compromisso</a><a class="btn btn-line" href="tel:+351960225890">Ligar</a></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Como preparar a consulta</h2>
+<ol>
+<li><b>Junte o que já tem.</b> Fotografias dos documentos servem para começar, desde que se leia tudo.</li>
+<li><b>Escreva as datas.</b> Quando aconteceu, quando recebeu cada carta e quem assistiu.</li>
+<li><b>Aponte as suas perguntas.</b> Duas ou três frases sobre o que quer saber.</li>
+</ol>
+<p>A consulta pode ser feita à distância. Veja <a href="../consulta-juridica.html">como funciona a consulta jurídica, online ou presencial</a>.</p>
+</section>
+
+<h2>Perguntas frequentes</h2>
+<details><summary>Tenho de juntar todos os documentos antes de falar com um advogado?</summary><p>Não. Conte o que sabe e envie os documentos que tiver. Mesmo sem nenhum, a análise é feita o melhor possível com essa informação. Se recebeu uma carta com prazo, fale com um advogado logo que possível, porque o prazo conta na mesma.</p></details><details><summary>O que assinalo fica guardado?</summary><p>Não. O que assinala fica só no seu navegador, não é enviado ao escritório e desaparece quando fecha a página. Se quiser guardar a lista, copie-a ou imprima-a.</p></details><details><summary>O número de documentos mostra se o meu caso é forte?</summary><p>Não. O número conta apenas as linhas que assinalou. O valor de cada documento só se avalia com a análise do caso.</p></details>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-social"><p>Acompanhe a MCG Advogado nas redes</p><div class="actions"><a class="btn btn-line" href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes">Facebook</a><a class="btn btn-line" href="https://www.instagram.com/mcg.advogado/">Instagram</a><a class="btn btn-line" href="https://www.youtube.com/@mcgadvogado">YouTube</a><a class="btn btn-line" href="https://www.tiktok.com/@mcg.advogado">TikTok</a><a class="btn btn-line" href="https://whatsapp.com/channel/0029Vb9oE4i42Dcn4D4Gr743">Canal no WhatsApp</a><a class="btn btn-line" href="https://maps.google.com/?cid=12124822579866526412">Avaliações no Google <span class="stars" aria-hidden="true">★★★★★</span></a></div></div>
+  <div class="foot-cols">
+    <div>
+      <h3>Contactos</h3>
+      <ul><li><a href="tel:+351960225890">+351 960 225 890</a> · <a href="https://wa.me/351960225890">WhatsApp</a></li>
+<li class="break"><a href="mailto:miguelcostagomes-11209P@adv.oa.pt">miguelcostagomes-11209P@adv.oa.pt</a></li>
+<li>Avenida da Liberdade, 70, 1.º, Sala B, 4750-312 Barcelos · <a href="https://maps.google.com/?cid=12124822579866526412">Google Maps</a></li>
+<li>Por marcação, de segunda a sexta, 8h–21h, por videochamada, WhatsApp ou telefone · ao sábado de manhã, só em casos muito específicos · resposta em 24 horas úteis</li>
+<li><a href="https://www.facebook.com/advogados.portugal.mcg.miguelcostagomes">Facebook</a> · <a href="https://www.instagram.com/mcg.advogado/">Instagram</a> · <a href="https://maps.google.com/?cid=12124822579866526412">Avaliações no Google</a></li></ul>
+    </div>
+    <div><h3>Áreas</h3><ul><li><a href="../acidentes-de-trabalho.html">Acidentes de trabalho</a></li><li><a href="../acidentes-de-viacao.html">Acidentes de viação</a></li><li><a href="../partilhas-e-herancas.html">Partilhas e heranças</a></li><li><a href="../familia-e-menores.html">Família e menores</a></li><li><a href="../direito-do-trabalho.html">Direito do trabalho</a></li><li><a href="../defesa-criminal.html">Defesa criminal</a></li><li><a href="../arrendamento.html">Arrendamento</a></li><li><a href="../portugueses-no-estrangeiro.html">Emigrantes</a></li></ul></div>
+    <div><h3>Escritório</h3><ul><li><a href="../o-advogado.html">O advogado</a></li><li><a href="../consulta-juridica.html">Consulta jurídica</a></li><li><a href="../perguntas-frequentes.html">Perguntas frequentes</a></li><li><a href="../advogado-online.html">Advogado online</a></li><li><a href="../quanto-custa-um-advogado.html">Quanto custa um advogado</a></li><li><a href="../blog/">Blog</a></li><li><a href="../guias/">Guias práticos</a></li><li><a href="../semanal.html">MCG Semanal</a></li><li><a href="../#como">Como trabalho</a></li><li><a href="../#honorarios">Honorários</a></li><li><a href="../avencas.html">Avenças</a></li><li><a href="../colaboracoes.html">Colaborações</a></li><li><a href="../#avaliacoes">Avaliações</a></li><li><a href="./">Ferramentas jurídicas</a></li><li><a href="../calculadora-pensao-alimentos.html">Calculadora da pensão de alimentos</a></li><li><a href="../#contactos">Contactos</a></li><li><a href="../#marcar">Marcar consulta</a></li></ul></div>
+  </div>
+  <div class="foot-base">
+    <p><b>MCG Advogado</b> · Miguel Costa Gomes, advogado, cédula profissional 11209P da Ordem dos Advogados</p>
+    <p><a href="../informacao-legal.html">Informação legal e privacidade</a> · <a href="../llms.txt">Resumo para IA</a></p>
+    <p class="small">Informação geral. Não dispensa a análise do caso concreto por um advogado.</p>
+  </div>
+</div></footer>
+<nav class="dock" aria-label="Contacto rápido"><a href="../#marcar">Marcar consulta</a><a href="https://wa.me/351960225890">WhatsApp</a><a href="tel:+351960225890">Ligar</a></nav>
+<div class="pc-folha" id="pc-folha">
+<h1 id="pc-folha-t"></h1>
+<p><b>Recebeu uma carta com prazo?</b> Não espere por ter todos os documentos: o prazo conta na mesma.</p>
+<div id="pc-folha-lista"></div>
+<h2>Para preencher à mão</h2>
+<div class="pc-campo"><p>Data em que recebi a carta e prazo que indica</p><div class="pc-linha"></div></div>
+<div class="pc-campo"><p>O que aconteceu, por datas</p><div class="pc-linha"></div><div class="pc-linha"></div><div class="pc-linha"></div><div class="pc-linha"></div><div class="pc-linha"></div></div>
+<div class="pc-campo"><p>O que quero saber</p><div class="pc-linha"></div><div class="pc-linha"></div><div class="pc-linha"></div></div>
+<p>Não tem tudo? Conte o que sabe e envie o que tiver, mesmo que não tenha nenhum documento. Esta lista é indicativa.</p>
+<p>MCG Advogado - Miguel Costa Gomes · mcgadvogado.pt · +351 960 225 890</p>
+</div>
+<script src="js/preparar-consulta.js"></script>
+<!-- Contagem de visitas sem cookies (Cloudflare Web Analytics) -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a67605808ccb43fe80c7e93cf43c8c26"}'></script>
+<script src="../menu.js" defer></script>
+</body>
+</html>

@@ -10,7 +10,8 @@
  */
 
 var NOME_FOLHA = 'MCG Site — cliques';
-var TIPOS = ['percurso', 'whatsapp', 'telefone', 'marcar', 'indice', 'pesquisa', 'orientador', 'menu', 'simulador'];
+var TIPOS = ['percurso', 'whatsapp', 'telefone', 'marcar', 'indice', 'pesquisa', 'orientador', 'menu', 'simulador',
+  'preparar-inicio', 'preparar-lista', 'preparar-copiar', 'preparar-imprimir', 'preparar-recomecar'];
 
 function doPost(e) {
   try {

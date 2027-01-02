@@ -188,13 +188,19 @@
     try {
       var a = new URL(u, document.baseURI);
       if (a.hostname !== location.hostname) return '';
-      return (a.pathname + a.hash).replace(/[^a-zA-Z0-9\/\-_.#]/g, '').slice(0, 120);
+      /* Na ferramenta de preparar a consulta, o #assunto fica de fora: diria a área do problema. */
+      var cardinal = a.pathname.indexOf('preparar-consulta-juridica') !== -1 ? '' : a.hash;
+      return (a.pathname + cardinal).replace(/[^a-zA-Z0-9\/\-_.#]/g, '').slice(0, 120);
     } catch (e) { return ''; }
   }
   function contar(tipo, destino, passo) {
     var dados = { e: tipo, p: caminho(location.pathname), d: destino || '', n: passo || '' };
     try { navigator.sendBeacon(CONTADOR, JSON.stringify(dados)); } catch (e) {}
   }
+  /* Ações da ferramenta de preparar a consulta: só o nome da ação, sem assunto nem documentos. */
+  document.addEventListener('mcg:contar', function (ev) {
+    if (/^preparar-(inicio|lista|copiar|imprimir|recomecar)$/.test(ev.detail)) contar(ev.detail);
+  });
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href]');
     if (!a) return;

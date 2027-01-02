@@ -3,7 +3,7 @@
 Decisão do Dr. Miguel (22/12/2026): medir os cliques com um contador próprio, sem cookies, em vez do Google Analytics.
 
 ## O que conta
-Tipo de clique, página onde aconteceu, página de destino e, no bloco «Por onde continuar», o número do passo. Tipos: `percurso`, `whatsapp`, `telefone`, `marcar`, `indice`, `pesquisa`, `orientador`, `menu`, `simulador`.
+Tipo de clique, página onde aconteceu, página de destino e, no bloco «Por onde continuar», o número do passo. Tipos: `percurso`, `whatsapp`, `telefone`, `marcar`, `indice`, `pesquisa`, `orientador`, `menu`, `simulador`. Na ferramenta «Preparar a minha consulta»: `preparar-inicio`, `preparar-lista`, `preparar-copiar`, `preparar-imprimir` e `preparar-recomecar`, sem o assunto escolhido nem os documentos assinalados.
 
 Nunca envia o que a pessoa escreve (pesquisa, orientador, formulário), nem nomes, emails ou telefones. Não usa cookies nem identificadores. O Apps Script não recebe o endereço IP.
 
