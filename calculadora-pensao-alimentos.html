@@ -252,7 +252,7 @@
       var taxaAno=null;
       if(y>y0&&m===mesAtual){
         var r=IPC[y-1];
-        if(r===undefined){falta=true}
+        if(r===undefined){if(!falta) falta=y-1}
         else{taxaAno=r; if(!(r<0&&manterNeg)) valor=r2(valor*(1+r/100));}
       }
       if(!anos[y]){anos[y]={taxa:null,valor:valor,meses:0,dif:0};ordem.push(y)}
@@ -286,7 +286,7 @@
     $('r-5anos').textContent= (res.totDif>res.dif5+0.004)
       ? 'Considerando apenas as prestações vencidas nos últimos cinco anos, o total estimado é de '+eur.format(t5)+'.'
       : (res.totDif>0?'Todas as diferenças apuradas respeitam aos últimos cinco anos.':'Com os dados indicados, não se apuram diferenças em falta.');
-    $('r-aviso').innerHTML=res.falta?'<div class="alert">A taxa de inflação de '+(new Date().getFullYear())+' só é publicada pelo INE em janeiro do ano seguinte; a atualização correspondente não está incluída.</div>':'';
+    $('r-aviso').innerHTML=res.falta?'<div class="alert">A taxa de inflação de '+res.falta+' ainda não está na calculadora, porque o INE só publica o valor definitivo em meados de janeiro. A atualização de '+(res.falta+1)+' não está incluída neste resultado.</div>':'';
     var tb=$('tabela'); tb.innerHTML='';
     res.ordem.forEach(function(a){var o=res.anos[a]; if(!o.meses) return;
       var tr=document.createElement('tr');
